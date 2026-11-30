@@ -1,0 +1,869 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A Card Game That Changes on the Integers: Monotonic Sequence Games on N and Z"
+  description: >-
+    Formalizes the monotonic sequence game of Harary, Sagan, and West (1983) and Albert et al. (2009) on arbitrary linear orders and refutes Albert et al.'s Section 6 expectation on N and Z in both normal and misere play. Using an unconditional locally finite block-cap bisimulation, Sharp Half-Lemma S on N (cutting normal (6, 5) cap from 251 to 69), smallest-card lifting in both plays, and sharded P-only bit-packed certificates, proves 4/5 main results in pure-kernel Lean 4.35 + Mathlib (0 sorry, 0 native_decide, standard axioms): misere (5, 4) and normal (6, 5) are N on Q and P on N, Z; misere (6, 4) and normal (7, 5) are N on Q, N and P on Z. Also proves 93/101 grid cells (34/34 Q, 6/9 disagreements), all-Z winning second replies (a = 4..8), and finite decks Fin n (n >= 34, 55) across 191 compared theorems; 8/101 cells stay external and Conjecture 6 stays open (a >= 12). Unrefereed. https://mathdiscoveries.org/results/run-game-on-the-integers
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO", "cs.GT"]
+  msc2020: ["91A46", "05A05", "06A05"]
+
+sources:
+  - title: "A Card Game That Changes on the Integers: Monotonic Sequence Games on N and Z"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/run-game-on-the-integers"
+    type: paper
+    location: "https://mathdiscoveries.org/results/run-game-on-the-integers"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Companion version 2 preprint. Covers 4/5 headline main results unconditionally in pure-kernel
+      Lean 4 (Theorems 1, 2, 3 and Proposition 4) plus the pure-kernel core of Proposition 5
+      (93/101 extended grid cells including 34/34 on Q and 6/9 disagreements, all-Z second-move
+      winning-reply classification for a = 4..8, and exact large-finite-deck theorems Fin n for
+      n >= 34 and n >= 55; 191 compared theorems in this repository, 430/430 audited public
+      declarations in the companion verification archive). Of the remaining 8/101 grid cells, 4
+      are settled by full-state Python (along with the 320-entry n <= 20 table and bounded a = 9
+      replies) and 4 by archived fingerprint-hashed C++ logs without collision checks (along with
+      all-Z a = 9 gap classes and normal (6, 5) finite decks for n >= 251) in Section 4;
+      Conjecture 6 (period-4 pattern on Z for a >= 12) remains open. Generated and checked by AI
+      research agents built and directed by Tyler B. Hughes. No human mathematician has yet
+      refereed the proof.
+  - title: "Monotonic sequence games"
+    authors:
+      - "Michael H. Albert"
+      - "R. E. L. Aldred"
+      - "M. D. Atkinson"
+      - "C. C. Handley"
+      - "D. A. Holton"
+      - "D. J. McCaughan"
+      - "Bruce E. Sagan"
+    id: "doi:10.1017/CBO9780511807251.016"
+    type: paper
+    location: "https://arxiv.org/abs/math/0602630"
+    relationship: background
+    note: >-
+      Games of No Chance 3, MSRI Publications 56 (2009), pp. 309-328. Establishes Lemma S
+      (Proposition 7 and remark), finite-deck smallest-card lifting (Section 4.1), finite-chain
+      gap capping (Proposition 6), Q outcomes for d <= 5 (Theorem 9), and the Section 6
+      expectation on N and Z answered in the negative by this formalization.
+
+status:
+  scope: >-
+    All 191 compared theorems in comparator.json (and all RunGameZ modules in this repository)
+    compile cleanly under leanprover/lean4:v4.35.0 with Mathlib, zero sorry, zero native_decide,
+    and only standard axioms [propext, Classical.choice, Quot.sound]; all 430/430 public
+    declarations of the companion manuscript snapshot are axiom-audited in the downloadable
+    verification archive at mathdiscoveries.org. sorry_count does not count the sorry bodies of
+    the statements in Challenge.lean, which Solution.lean proves. Eight of 101 extended grid cells
+    and Conjecture 6 (a >= 12) lie outside Lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI research agents built and directed by Tyler B. Hughes"
+      tool_setup: "AI research agents produced the proofs and Lean 4.35 formalization; an independent blind cross-family OpenAI Codex audit verified statement fidelity of all 5 Lean-backed claims and the full abstract inventory against the Lean library and companion version 2 manuscript."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Statement-first pure-kernel formalization featuring an unconditional locally finite block-cap bisimulation, Sharp Half-Lemma S on N, and sharded P-only bit-packed kernel checkers."
+  spend_usd: "not tracked"
+  notes: "AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None on the 4 pure-kernel headline main results (Theorems 1, 2, 3 and Proposition 4). On Proposition 5 (lean_plus_cert), Lean certifies 93/101 grid cells (34/34 Q, 6/9 disagreements), all-Z second-move winning replies for a = 4..8, and large finite decks Fin n (n >= 34 for (5, 4), n >= 55 for (6, 4)); outside Lean, full-state Python covers 4/8 remaining grid cells, the 320-entry n <= 20 table, and bounded a = 9 replies, while archived fingerprint-hashed C++ logs (without collision checks) support 4/8 cells, all-Z a = 9 gap classes, and normal (6, 5) finite decks (n >= 251); Conjecture 6 (a >= 12) remains open."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review agents directed by Tyler B. Hughes"
+  notes: >-
+    All 5 Lean-backed claims (Theorems 1-3, Proposition 4, and Proposition 5's Lean core) and
+    the full abstract inventory passed an independent blind cross-family OpenAI Codex
+    statement-fidelity audit against the Lean library and companion version 2 manuscript,
+    together with axiom verification across all 191 compared theorems in Palomar CI and all
+    430/430 declarations in the companion verification archive. No human mathematician has yet
+    refereed the proof.
+
+alignment:
+  namespace: "RunGameZ"
+  statements:
+    - source: "hasIncRun_zero"
+      lean: "RunGameZ.hasIncRun_zero"
+      module: "Solution"
+      status: proved
+    - source: "hasDecRun_zero"
+      lean: "RunGameZ.hasDecRun_zero"
+      module: "Solution"
+      status: proved
+    - source: "not_hasIncRun_nil"
+      lean: "RunGameZ.not_hasIncRun_nil"
+      module: "Solution"
+      status: proved
+    - source: "not_hasDecRun_nil"
+      lean: "RunGameZ.not_hasDecRun_nil"
+      module: "Solution"
+      status: proved
+    - source: "not_isTerminal_nil"
+      lean: "RunGameZ.not_isTerminal_nil"
+      module: "Solution"
+      status: proved
+    - source: "hasIncRun_mono_len"
+      lean: "RunGameZ.hasIncRun_mono_len"
+      module: "Solution"
+      status: proved
+    - source: "hasDecRun_mono_len"
+      lean: "RunGameZ.hasDecRun_mono_len"
+      module: "Solution"
+      status: proved
+    - source: "hasIncRun_sublist"
+      lean: "RunGameZ.hasIncRun_sublist"
+      module: "Solution"
+      status: proved
+    - source: "hasDecRun_sublist"
+      lean: "RunGameZ.hasDecRun_sublist"
+      module: "Solution"
+      status: proved
+    - source: "isTerminal_sublist"
+      lean: "RunGameZ.isTerminal_sublist"
+      module: "Solution"
+      status: proved
+    - source: "le_listMax"
+      lean: "RunGameZ.le_listMax"
+      module: "Solution"
+      status: proved
+    - source: "listMax_le"
+      lean: "RunGameZ.listMax_le"
+      module: "Solution"
+      status: proved
+    - source: "exists_mem_listMax"
+      lean: "RunGameZ.exists_mem_listMax"
+      module: "Solution"
+      status: proved
+    - source: "incEnd_nil"
+      lean: "RunGameZ.incEnd_nil"
+      module: "Solution"
+      status: proved
+    - source: "decEnd_nil"
+      lean: "RunGameZ.decEnd_nil"
+      module: "Solution"
+      status: proved
+    - source: "le_incEnd_of_witness"
+      lean: "RunGameZ.le_incEnd_of_witness"
+      module: "Solution"
+      status: proved
+    - source: "le_decEnd_of_witness"
+      lean: "RunGameZ.le_decEnd_of_witness"
+      module: "Solution"
+      status: proved
+    - source: "exists_incEnd_witness"
+      lean: "RunGameZ.exists_incEnd_witness"
+      module: "Solution"
+      status: proved
+    - source: "exists_decEnd_witness"
+      lean: "RunGameZ.exists_decEnd_witness"
+      module: "Solution"
+      status: proved
+    - source: "incEnd_mono_card"
+      lean: "RunGameZ.incEnd_mono_card"
+      module: "Solution"
+      status: proved
+    - source: "decEnd_anti_card"
+      lean: "RunGameZ.decEnd_anti_card"
+      module: "Solution"
+      status: proved
+    - source: "sublist_append_singleton_cases"
+      lean: "RunGameZ.sublist_append_singleton_cases"
+      module: "Solution"
+      status: proved
+    - source: "incEnd_append_singleton"
+      lean: "RunGameZ.incEnd_append_singleton"
+      module: "Solution"
+      status: proved
+    - source: "decEnd_append_singleton"
+      lean: "RunGameZ.decEnd_append_singleton"
+      module: "Solution"
+      status: proved
+    - source: "hasIncRun_append_singleton_iff"
+      lean: "RunGameZ.hasIncRun_append_singleton_iff"
+      module: "Solution"
+      status: proved
+    - source: "hasDecRun_append_singleton_iff"
+      lean: "RunGameZ.hasDecRun_append_singleton_iff"
+      module: "Solution"
+      status: proved
+    - source: "isTerminal_append_singleton_iff"
+      lean: "RunGameZ.isTerminal_append_singleton_iff"
+      module: "Solution"
+      status: proved
+    - source: "erdos_szekeres_run"
+      lean: "RunGameZ.erdos_szekeres_run"
+      module: "Solution"
+      status: proved
+    - source: "misere_not_both"
+      lean: "RunGameZ.misere_not_both"
+      module: "Solution"
+      status: proved
+    - source: "not_misereWin_of_misereLoss"
+      lean: "RunGameZ.not_misereWin_of_misereLoss"
+      module: "Solution"
+      status: proved
+    - source: "misere_determinacy"
+      lean: "RunGameZ.misere_determinacy"
+      module: "Solution"
+      status: proved
+    - source: "misereLoss_iff_not_misereWin"
+      lean: "RunGameZ.misereLoss_iff_not_misereWin"
+      module: "Solution"
+      status: proved
+    - source: "normal_not_both"
+      lean: "RunGameZ.normal_not_both"
+      module: "Solution"
+      status: proved
+    - source: "not_normalWin_of_normalLoss"
+      lean: "RunGameZ.not_normalWin_of_normalLoss"
+      module: "Solution"
+      status: proved
+    - source: "normal_determinacy"
+      lean: "RunGameZ.normal_determinacy"
+      module: "Solution"
+      status: proved
+    - source: "normalLoss_iff_not_normalWin"
+      lean: "RunGameZ.normalLoss_iff_not_normalWin"
+      module: "Solution"
+      status: proved
+    - source: "exists_gt_all"
+      lean: "RunGameZ.exists_gt_all"
+      module: "Solution"
+      status: proved
+    - source: "exists_lt_all"
+      lean: "RunGameZ.exists_lt_all"
+      module: "Solution"
+      status: proved
+    - source: "noMinMax_exists_term_of_pred_term"
+      lean: "RunGameZ.noMinMax_exists_term_of_pred_term"
+      module: "Solution"
+      status: proved
+    - source: "not_terminal_of_not_pred_terminal_append"
+      lean: "RunGameZ.not_terminal_of_not_pred_terminal_append"
+      module: "Solution"
+      status: proved
+    - source: "normal_iff_misere_of_noMinMax"
+      lean: "RunGameZ.normal_iff_misere_of_noMinMax"
+      module: "Solution"
+      status: proved
+    - source: "normal_iff_misere_nil"
+      lean: "RunGameZ.normal_iff_misere_nil"
+      module: "Solution"
+      status: proved
+    - source: "misere_k_2_even_win"
+      lean: "RunGameZ.misere_k_2_even_win"
+      module: "Solution"
+      status: proved
+    - source: "misere_k_2_odd_loss"
+      lean: "RunGameZ.misere_k_2_odd_loss"
+      module: "Solution"
+      status: proved
+    - source: "normal_a_3_odd_win"
+      lean: "RunGameZ.normal_a_3_odd_win"
+      module: "Solution"
+      status: proved
+    - source: "normal_a_3_even_loss"
+      lean: "RunGameZ.normal_a_3_even_loss"
+      module: "Solution"
+      status: proved
+    - source: "exists_between_list_lt"
+      lean: "RunGameZ.exists_between_list_lt"
+      module: "Solution"
+      status: proved
+    - source: "exists_between_list_gt"
+      lean: "RunGameZ.exists_between_list_gt"
+      module: "Solution"
+      status: proved
+    - source: "cap_dead"
+      lean: "RunGameZ.cap_dead"
+      module: "Solution"
+      status: proved
+    - source: "cap_pos"
+      lean: "RunGameZ.cap_pos"
+      module: "Solution"
+      status: proved
+    - source: "cap_pos_iff"
+      lean: "RunGameZ.cap_pos_iff"
+      module: "Solution"
+      status: proved
+    - source: "cap_recurrence"
+      lean: "RunGameZ.cap_recurrence"
+      module: "Solution"
+      status: proved
+    - source: "cap_anti_left"
+      lean: "RunGameZ.cap_anti_left"
+      module: "Solution"
+      status: proved
+    - source: "cap_anti_right"
+      lean: "RunGameZ.cap_anti_right"
+      module: "Solution"
+      status: proved
+    - source: "cap_anti"
+      lean: "RunGameZ.cap_anti"
+      module: "Solution"
+      status: proved
+    - source: "hasIncRun_zero_cons_shift"
+      lean: "RunGameZ.hasIncRun_zero_cons_shift"
+      module: "Solution"
+      status: proved
+    - source: "hasDecRun_zero_cons_shift"
+      lean: "RunGameZ.hasDecRun_zero_cons_shift"
+      module: "Solution"
+      status: proved
+    - source: "isTerminal_zero_cons_shift"
+      lean: "RunGameZ.isTerminal_zero_cons_shift"
+      module: "Solution"
+      status: proved
+    - source: "misere_shift_zero_cons"
+      lean: "RunGameZ.misere_shift_zero_cons"
+      module: "Solution"
+      status: proved
+    - source: "nat_misere_lift"
+      lean: "RunGameZ.nat_misere_lift"
+      module: "Solution"
+      status: proved
+    - source: "misere_3_3_Z_0_1_neg1_all_term"
+      lean: "RunGameZ.misere_3_3_Z_0_1_neg1_all_term"
+      module: "Solution"
+      status: proved
+    - source: "misere_3_3_Q_0_1_neg1_half_safe"
+      lean: "RunGameZ.misere_3_3_Q_0_1_neg1_half_safe"
+      module: "Solution"
+      status: proved
+    - source: "misere_3_3_Z_first_wins"
+      lean: "RunGameZ.misere_3_3_Z_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_shift_zero_cons"
+      lean: "RunGameZ.normal_shift_zero_cons"
+      module: "Solution"
+      status: proved
+    - source: "nat_normal_lift"
+      lean: "RunGameZ.nat_normal_lift"
+      module: "Solution"
+      status: proved
+    - source: "hasIncRun_map_add"
+      lean: "RunGameZ.hasIncRun_map_add"
+      module: "Solution"
+      status: proved
+    - source: "hasDecRun_map_add"
+      lean: "RunGameZ.hasDecRun_map_add"
+      module: "Solution"
+      status: proved
+    - source: "isTerminal_map_add"
+      lean: "RunGameZ.isTerminal_map_add"
+      module: "Solution"
+      status: proved
+    - source: "misere_translate_int"
+      lean: "RunGameZ.misere_translate_int"
+      module: "Solution"
+      status: proved
+    - source: "misereWin_nil_iff_misereLoss_singleton_zero"
+      lean: "RunGameZ.misereWin_nil_iff_misereLoss_singleton_zero"
+      module: "Solution"
+      status: proved
+    - source: "misere_no_winning_reply_of_win"
+      lean: "RunGameZ.misere_no_winning_reply_of_win"
+      module: "Solution"
+      status: proved
+    - source: "misere_5_4_Q_first_wins"
+      lean: "RunGameZ.misere_5_4_Q_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_6_5_Q_first_wins"
+      lean: "RunGameZ.normal_6_5_Q_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_5_4_Z_second_wins"
+      lean: "RunGameZ.misere_5_4_Z_second_wins"
+      module: "Solution"
+      status: proved
+    - source: "not_misere_5_4_Z_first_wins"
+      lean: "RunGameZ.not_misere_5_4_Z_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_6_5_Z_second_wins"
+      lean: "RunGameZ.normal_6_5_Z_second_wins"
+      module: "Solution"
+      status: proved
+    - source: "not_normal_6_5_Z_first_wins"
+      lean: "RunGameZ.not_normal_6_5_Z_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_5_4_N_second_wins"
+      lean: "RunGameZ.misere_5_4_N_second_wins"
+      module: "Solution"
+      status: proved
+    - source: "not_misere_5_4_N_first_wins"
+      lean: "RunGameZ.not_misere_5_4_N_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_6_4_N_first_wins"
+      lean: "RunGameZ.misere_6_4_N_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "albert_et_al_2009_refuted"
+      lean: "RunGameZ.albert_et_al_2009_refuted"
+      module: "Solution"
+      status: proved
+    - source: "albert_et_al_2009_refuted_full"
+      lean: "RunGameZ.albert_et_al_2009_refuted_full"
+      module: "Solution"
+      status: proved
+    - source: "misere_5_4_and_6_4_N_contrast"
+      lean: "RunGameZ.misere_5_4_and_6_4_N_contrast"
+      module: "Solution"
+      status: proved
+    - source: "misere_6_4_Q_first_wins"
+      lean: "RunGameZ.misere_6_4_Q_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_7_5_Q_first_wins"
+      lean: "RunGameZ.normal_7_5_Q_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_6_4_Z_second_wins"
+      lean: "RunGameZ.misere_6_4_Z_second_wins"
+      module: "Solution"
+      status: proved
+    - source: "not_misere_6_4_Z_first_wins"
+      lean: "RunGameZ.not_misere_6_4_Z_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_7_5_Z_second_wins"
+      lean: "RunGameZ.normal_7_5_Z_second_wins"
+      module: "Solution"
+      status: proved
+    - source: "not_normal_7_5_Z_first_wins"
+      lean: "RunGameZ.not_normal_7_5_Z_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "thm_misere64_complete"
+      lean: "RunGameZ.thm_misere64_complete"
+      module: "Solution"
+      status: proved
+    - source: "normal_6_5_N_second_wins"
+      lean: "RunGameZ.normal_6_5_N_second_wins"
+      module: "Solution"
+      status: proved
+    - source: "not_normal_6_5_N_first_wins"
+      lean: "RunGameZ.not_normal_6_5_N_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "thm_normal65_complete"
+      lean: "RunGameZ.thm_normal65_complete"
+      module: "Solution"
+      status: proved
+    - source: "normal_7_5_N_first_wins"
+      lean: "RunGameZ.normal_7_5_N_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "prop_normal75_complete"
+      lean: "RunGameZ.prop_normal75_complete"
+      module: "Solution"
+      status: proved
+    - source: "misere_3_3_Q_first_wins"
+      lean: "RunGameZ.misere_3_3_Q_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_4_3_Q_first_wins"
+      lean: "RunGameZ.misere_4_3_Q_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_5_3_Q_first_wins"
+      lean: "RunGameZ.misere_5_3_Q_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_6_3_Q_first_wins"
+      lean: "RunGameZ.misere_6_3_Q_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_7_3_Q_first_wins"
+      lean: "RunGameZ.misere_7_3_Q_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_8_3_Q_first_wins"
+      lean: "RunGameZ.misere_8_3_Q_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_9_3_Q_first_wins"
+      lean: "RunGameZ.misere_9_3_Q_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_10_3_Q_first_wins"
+      lean: "RunGameZ.misere_10_3_Q_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_4_4_Q_first_wins"
+      lean: "RunGameZ.misere_4_4_Q_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_7_4_Q_first_wins"
+      lean: "RunGameZ.misere_7_4_Q_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_8_4_Q_first_wins"
+      lean: "RunGameZ.misere_8_4_Q_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_9_4_Q_first_wins"
+      lean: "RunGameZ.misere_9_4_Q_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_10_4_Q_first_wins"
+      lean: "RunGameZ.misere_10_4_Q_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_11_4_Q_first_wins"
+      lean: "RunGameZ.misere_11_4_Q_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_5_5_Q_first_wins"
+      lean: "RunGameZ.misere_5_5_Q_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_6_5_Q_first_wins"
+      lean: "RunGameZ.misere_6_5_Q_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_4_4_Q_first_wins"
+      lean: "RunGameZ.normal_4_4_Q_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_5_4_Q_first_wins"
+      lean: "RunGameZ.normal_5_4_Q_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_6_4_Q_first_wins"
+      lean: "RunGameZ.normal_6_4_Q_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_7_4_Q_first_wins"
+      lean: "RunGameZ.normal_7_4_Q_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_8_4_Q_first_wins"
+      lean: "RunGameZ.normal_8_4_Q_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_5_5_Q_first_wins"
+      lean: "RunGameZ.normal_5_5_Q_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_3_3_Q_first_wins"
+      lean: "RunGameZ.normal_3_3_Q_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_3_3_Z_first_wins"
+      lean: "RunGameZ.normal_3_3_Z_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_4_3_Q_second_wins"
+      lean: "RunGameZ.normal_4_3_Q_second_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_4_3_Z_second_wins"
+      lean: "RunGameZ.normal_4_3_Z_second_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_5_3_Q_first_wins"
+      lean: "RunGameZ.normal_5_3_Q_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_5_3_Z_first_wins"
+      lean: "RunGameZ.normal_5_3_Z_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_6_3_Q_second_wins"
+      lean: "RunGameZ.normal_6_3_Q_second_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_6_3_Z_second_wins"
+      lean: "RunGameZ.normal_6_3_Z_second_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_7_3_Q_first_wins"
+      lean: "RunGameZ.normal_7_3_Q_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_7_3_Z_first_wins"
+      lean: "RunGameZ.normal_7_3_Z_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_8_3_Q_second_wins"
+      lean: "RunGameZ.normal_8_3_Q_second_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_8_3_Z_second_wins"
+      lean: "RunGameZ.normal_8_3_Z_second_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_9_3_Q_first_wins"
+      lean: "RunGameZ.normal_9_3_Q_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_9_3_Z_first_wins"
+      lean: "RunGameZ.normal_9_3_Z_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_10_3_Q_second_wins"
+      lean: "RunGameZ.normal_10_3_Q_second_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_10_3_Z_second_wins"
+      lean: "RunGameZ.normal_10_3_Z_second_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_3_3_N_first_wins"
+      lean: "RunGameZ.misere_3_3_N_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_4_3_Z_first_wins"
+      lean: "RunGameZ.misere_4_3_Z_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_4_3_N_first_wins"
+      lean: "RunGameZ.misere_4_3_N_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_5_3_Z_first_wins"
+      lean: "RunGameZ.misere_5_3_Z_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_5_3_N_first_wins"
+      lean: "RunGameZ.misere_5_3_N_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_6_3_Z_first_wins"
+      lean: "RunGameZ.misere_6_3_Z_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_6_3_N_first_wins"
+      lean: "RunGameZ.misere_6_3_N_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_7_3_Z_first_wins"
+      lean: "RunGameZ.misere_7_3_Z_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_7_3_N_first_wins"
+      lean: "RunGameZ.misere_7_3_N_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_8_3_Z_first_wins"
+      lean: "RunGameZ.misere_8_3_Z_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_8_3_N_first_wins"
+      lean: "RunGameZ.misere_8_3_N_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_9_3_Z_first_wins"
+      lean: "RunGameZ.misere_9_3_Z_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_9_3_N_first_wins"
+      lean: "RunGameZ.misere_9_3_N_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_10_3_Z_first_wins"
+      lean: "RunGameZ.misere_10_3_Z_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_10_3_N_first_wins"
+      lean: "RunGameZ.misere_10_3_N_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_4_4_Z_first_wins"
+      lean: "RunGameZ.normal_4_4_Z_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_5_4_Z_first_wins"
+      lean: "RunGameZ.normal_5_4_Z_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_6_4_Z_first_wins"
+      lean: "RunGameZ.normal_6_4_Z_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_7_4_Z_first_wins"
+      lean: "RunGameZ.normal_7_4_Z_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_8_4_Z_first_wins"
+      lean: "RunGameZ.normal_8_4_Z_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_3_3_N_first_wins"
+      lean: "RunGameZ.normal_3_3_N_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_4_3_N_second_wins"
+      lean: "RunGameZ.normal_4_3_N_second_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_6_3_N_second_wins"
+      lean: "RunGameZ.normal_6_3_N_second_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_8_3_N_second_wins"
+      lean: "RunGameZ.normal_8_3_N_second_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_5_3_N_first_wins"
+      lean: "RunGameZ.normal_5_3_N_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_7_3_N_first_wins"
+      lean: "RunGameZ.normal_7_3_N_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_9_3_N_first_wins"
+      lean: "RunGameZ.normal_9_3_N_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_4_4_Z_first_wins"
+      lean: "RunGameZ.misere_4_4_Z_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_4_4_N_first_wins"
+      lean: "RunGameZ.misere_4_4_N_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_5_5_Z_first_wins"
+      lean: "RunGameZ.normal_5_5_Z_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_4_4_N_first_wins"
+      lean: "RunGameZ.normal_4_4_N_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_5_4_N_first_wins"
+      lean: "RunGameZ.normal_5_4_N_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_6_4_N_first_wins"
+      lean: "RunGameZ.normal_6_4_N_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_5_5_N_first_wins"
+      lean: "RunGameZ.normal_5_5_N_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_7_4_N_first_wins"
+      lean: "RunGameZ.normal_7_4_N_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_8_4_N_first_wins"
+      lean: "RunGameZ.normal_8_4_N_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "normal_10_3_N_second_wins"
+      lean: "RunGameZ.normal_10_3_N_second_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_5_5_Z_first_wins"
+      lean: "RunGameZ.misere_5_5_Z_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_5_5_N_first_wins"
+      lean: "RunGameZ.misere_5_5_N_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_7_4_Z_first_wins"
+      lean: "RunGameZ.misere_7_4_Z_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_8_4_Z_first_wins"
+      lean: "RunGameZ.misere_8_4_Z_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_8_4_Z_no_winning_reply"
+      lean: "RunGameZ.misere_8_4_Z_no_winning_reply"
+      module: "Solution"
+      status: proved
+    - source: "misere_7_4_N_first_wins"
+      lean: "RunGameZ.misere_7_4_N_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_4_4_Z_no_winning_reply"
+      lean: "RunGameZ.misere_4_4_Z_no_winning_reply"
+      module: "Solution"
+      status: proved
+    - source: "misere_5_4_Z_winning_replies"
+      lean: "RunGameZ.misere_5_4_Z_winning_replies"
+      module: "Solution"
+      status: proved
+    - source: "misere_7_4_Z_no_winning_reply"
+      lean: "RunGameZ.misere_7_4_Z_no_winning_reply"
+      module: "Solution"
+      status: proved
+    - source: "misere_6_4_Z_winning_replies"
+      lean: "RunGameZ.misere_6_4_Z_winning_replies"
+      module: "Solution"
+      status: proved
+    - source: "misere_5_4_fin_ge_34"
+      lean: "RunGameZ.misere_5_4_fin_ge_34"
+      module: "Solution"
+      status: proved
+    - source: "misere_6_4_fin_ge_55"
+      lean: "RunGameZ.misere_6_4_fin_ge_55"
+      module: "Solution"
+      status: proved
+    - source: "all_4_headline_theorems_complete"
+      lean: "RunGameZ.all_4_headline_theorems_complete"
+      module: "Solution"
+      status: proved
+    - source: "prop_grid_misere_d3_complete"
+      lean: "RunGameZ.prop_grid_misere_d3_complete"
+      module: "Solution"
+      status: proved
+    - source: "prop_grid_normal_d3_complete"
+      lean: "RunGameZ.prop_grid_normal_d3_complete"
+      module: "Solution"
+      status: proved
+    - source: "prop_grid_normal_d4_complete"
+      lean: "RunGameZ.prop_grid_normal_d4_complete"
+      module: "Solution"
+      status: proved
+    - source: "prop_grid_normal_d5_complete"
+      lean: "RunGameZ.prop_grid_normal_d5_complete"
+      module: "Solution"
+      status: proved
+    - source: "prop_grid_misere_d4_d5_proved"
+      lean: "RunGameZ.prop_grid_misere_d4_d5_proved"
+      module: "Solution"
+      status: proved
+    - source: "prop_second_moves_Z_4_to_8"
+      lean: "RunGameZ.prop_second_moves_Z_4_to_8"
+      module: "Solution"
+      status: proved
+    - source: "prop_finite_decks_misere_54_64"
+      lean: "RunGameZ.prop_finite_decks_misere_54_64"
+      module: "Solution"
+      status: proved
+    - source: "prop_grid_finite_lean_core"
+      lean: "RunGameZ.prop_grid_finite_lean_core"
+      module: "Solution"
+      status: proved
+
+acknowledgements: "Built on Lean 4 and Mathlib."

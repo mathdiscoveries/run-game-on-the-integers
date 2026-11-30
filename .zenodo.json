@@ -1,0 +1,35 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "https://orcid.org/0000-0001-6221-9014"
+    }
+  ],
+  "title": "A Card Game That Changes on the Integers: Monotonic Sequence Games on N and Z (Lean 4 Formalization)",
+  "description": "Pure-kernel Lean 4.35 + Mathlib formalization covering 4/5 headline main results (Theorems 1, 2, 3 and Proposition 4) plus 93/101 extended outcome-grid cells (34/34 on Q, 6/9 disagreements), complete all-Z second-move winning replies for a = 4..8, and exact large-finite-deck theorems Fin n for misere (5, 4) (n >= 34) and misere (6, 4) (n >= 55) (191 compared theorems in Challenge.lean / Solution.lean; 430/430 audited declarations in the companion verification archive, zero sorry, zero native_decide, standard axioms only). Refutes Albert et al.'s (2009) Section 6 expectation on N and Z in both normal and misere play via an unconditional locally finite block-cap bisimulation, Sharp Half-Lemma S on N, and sharded P-only kernel checkers. Outside Lean, 4/8 remaining grid cells are settled by full-state Python and 4/8 by archived fingerprint-hashed C++ logs (without collision checks); Conjecture 6 remains open for a >= 12. Generated and checked by AI research agents. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "monotonic sequence game",
+    "combinatorial game theory",
+    "Erdos-Szekeres theorem",
+    "misere play"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/run-game-on-the-integers",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "10.1017/CBO9780511807251.016",
+      "relation": "references",
+      "resource_type": "publication-section"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI research agents."
+}
