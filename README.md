@@ -20,3 +20,7 @@ lake build Challenge Solution
 ```
 
 Outside Lean, $4$ of the remaining $8$ grid cells, the $320$-entry $n \le 20$ finite-deck table, and bounded $a = 9$ replies are settled by full-state Python, while the $4$ C++-only cells, all-$\mathbb{Z}$ $a = 9$ gap classes, and normal $(6, 5)$ on finite decks ($n \ge 251$) are supported by archived fingerprint-hashed C++ logs (without collision checks) in Section 4 of the companion version 2 preprint; Conjecture 6 (period-$4$ pattern on $\mathbb{Z}$ for $a \ge 12$) remains open. No human mathematician has yet refereed the proof.
+
+## Prior Work and Antecedents
+
+- **Michael H. Albert, R. E. L. Aldred, M. D. Atkinson, C. C. Handley, et al.**, *"Monotonic sequence games"* (`doi:10.1017/CBO9780511807251.016`) — Games of No Chance 3, MSRI Publications 56 (2009), pp. 309-328. Establishes Lemma S (Proposition 7 and remark), finite-deck smallest-card lifting (Section 4.1), finite-chain gap capping (Proposition 6), Q outcomes for d <= 5 (Theorem 9), and the Section 6...
