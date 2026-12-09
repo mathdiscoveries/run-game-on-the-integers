@@ -67,12 +67,6 @@ mutual
         NormalLoss a d r
 end
 
-theorem hasIncRun_zero (r : List α) : HasIncRun 0 r := by sorry
-theorem hasDecRun_zero (r : List α) : HasDecRun 0 r := by sorry
-theorem not_hasIncRun_nil {a : ℕ} (ha : 1 ≤ a) : ¬ HasIncRun a ([] : List α) := by sorry
-theorem not_hasDecRun_nil {d : ℕ} (hd : 1 ≤ d) : ¬ HasDecRun d ([] : List α) := by sorry
-theorem not_isTerminal_nil {a d : ℕ} (ha : 1 ≤ a) (hd : 1 ≤ d) :
-    ¬ IsTerminal a d ([] : List α) := by sorry
 theorem hasIncRun_mono_len {a₁ a₂ : ℕ} {r : List α} (h : a₁ ≤ a₂) (hrun : HasIncRun a₂ r) :
     HasIncRun a₁ r := by sorry
 theorem hasDecRun_mono_len {d₁ d₂ : ℕ} {r : List α} (h : d₁ ≤ d₂) (hrun : HasDecRun d₂ r) :
@@ -86,8 +80,6 @@ theorem isTerminal_sublist {a d : ℕ} {r₁ r₂ : List α} (h : r₁.Sublist r
 theorem le_listMax {xs : List ℕ} {x : ℕ} (hx : x ∈ xs) : x ≤ listMax xs := by sorry
 theorem listMax_le {xs : List ℕ} {m : ℕ} (h : ∀ x ∈ xs, x ≤ m) : listMax xs ≤ m := by sorry
 theorem exists_mem_listMax {xs : List ℕ} (hne : xs ≠ []) : listMax xs ∈ xs := by sorry
-theorem incEnd_nil (v : α) : incEnd ([] : List α) v = 0 := by sorry
-theorem decEnd_nil (v : α) : decEnd ([] : List α) v = 0 := by sorry
 theorem le_incEnd_of_witness {r sub : List α} {v : α}
     (hsub : sub.Sublist r) (hpw : sub.Pairwise (· < ·)) (hlt : ∀ x ∈ sub, x < v) :
     sub.length ≤ incEnd r v := by sorry

@@ -4,7 +4,7 @@ version: "v0.4"
 project:
   name: "A Card Game That Changes on the Integers: Monotonic Sequence Games on N and Z"
   description: >-
-    Formalizes the monotonic sequence game of Harary, Sagan, and West (1983) and Albert et al. (2009) on arbitrary linear orders and refutes Albert et al.'s Section 6 expectation on N and Z in both normal and misere play. Using an unconditional locally finite block-cap bisimulation, Sharp Half-Lemma S on N (cutting normal (6, 5) cap from 251 to 69), smallest-card lifting in both plays, and sharded P-only bit-packed certificates, proves 4/5 main results in pure-kernel Lean 4.35 + Mathlib (0 sorry, 0 native_decide, standard axioms): misere (5, 4) and normal (6, 5) are N on Q and P on N, Z; misere (6, 4) and normal (7, 5) are N on Q, N and P on Z. Also proves 93/101 grid cells (34/34 Q, 6/9 disagreements), all-Z winning second replies (a = 4..8), and finite decks Fin n (n >= 34, 55) across 191 compared theorems; 8/101 cells stay external and Conjecture 6 stays open (a >= 12). Unrefereed. https://mathdiscoveries.org/results/run-game-on-the-integers
+    Formalizes the monotonic sequence game of Harary, Sagan, and West (1983) and Albert et al. (2009) on arbitrary linear orders and refutes Albert et al.'s Section 6 expectation on N and Z in both normal and misere play. Using an unconditional locally finite block-cap bisimulation, Sharp Half-Lemma S on N (cutting normal (6, 5) cap from 251 to 69), smallest-card lifting in both plays, and sharded P-only bit-packed certificates, proves 4/5 main results in pure-kernel Lean 4.35 + Mathlib (0 sorry, 0 native_decide, standard axioms): misere (5, 4) and normal (6, 5) are N on Q and P on N, Z; misere (6, 4) and normal (7, 5) are N on Q, N and P on Z. Also proves 93/101 grid cells (34/34 Q, 6/9 disagreements), all-Z winning second replies (a = 4..8), and finite decks Fin n (n >= 34, 55) across 184 compared theorems; 8/101 cells stay external and Conjecture 6 stays open (a >= 12). Unrefereed. https://mathdiscoveries.org/results/run-game-on-the-integers
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -29,13 +29,12 @@ sources:
       Lean 4 (Theorems 1, 2, 3 and Proposition 4) plus the pure-kernel core of Proposition 5
       (93/101 extended grid cells including 34/34 on Q and 6/9 disagreements, all-Z second-move
       winning-reply classification for a = 4..8, and exact large-finite-deck theorems Fin n for
-      n >= 34 and n >= 55; 191 compared theorems in this repository, 430/430 audited public
+      n >= 34 and n >= 55; 184 compared theorems in this repository, 430/430 audited public
       declarations in the companion verification archive). Of the remaining 8/101 grid cells, 4
       are settled by full-state Python (along with the 320-entry n <= 20 table and bounded a = 9
       replies) and 4 by archived fingerprint-hashed C++ logs without collision checks (along with
       all-Z a = 9 gap classes and normal (6, 5) finite decks for n >= 251) in Section 4;
-      Conjecture 6 (period-4 pattern on Z for a >= 12) remains open. Generated and checked by AI
-      research agents built and directed by Tyler B. Hughes. No human mathematician has yet
+      Conjecture 6 (period-4 pattern on Z for a >= 12) remains open. Generated and checked by AI systems built and directed by Tyler B. Hughes. No human mathematician has yet
       refereed the proof.
   - title: "Monotonic sequence games"
     authors:
@@ -55,10 +54,21 @@ sources:
       (Proposition 7 and remark), finite-deck smallest-card lifting (Section 4.1), finite-chain
       gap capping (Proposition 6), Q outcomes for d <= 5 (Theorem 9), and the Section 6
       expectation on N and Z answered in the negative by this formalization.
+  - title: "Computer-aided analysis of monotonic sequence games"
+    authors:
+      - "Frank Harary"
+      - "Bruce E. Sagan"
+      - "Douglas B. West"
+    id: "https://zbmath.org/?q=Harary+Sagan+West+monotonic+sequence+games"
+    type: paper
+    location: "Atti Accad. Peloritana Pericolanti Cl. Sci. Fis. Mat. Nat. 61 (1983), 67-78"
+    relationship: background
+    author_endorsement: n/a
+    note: "Harary, Sagan, and West (1983) introduced the monotonic sequence game on finite decks (original journal host gated; bibliographic details and historical attribution verified via CORE abstract and Albert et al. 2009)."
 
 status:
   scope: >-
-    All 191 compared theorems in comparator.json (and all RunGameZ modules in this repository)
+    All 184 compared theorems in comparator.json (and all RunGameZ modules in this repository)
     compile cleanly under leanprover/lean4:v4.35.0 with Mathlib, zero sorry, zero native_decide,
     and only standard axioms [propext, Classical.choice, Quot.sound]; all 430/430 public
     declarations of the companion manuscript snapshot are axiom-audited in the downloadable
@@ -73,15 +83,15 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI research agents built and directed by Tyler B. Hughes"
-      tool_setup: "AI research agents produced the proofs and Lean 4.35 formalization; an independent blind cross-family OpenAI Codex audit verified statement fidelity of all 5 Lean-backed claims and the full abstract inventory against the Lean library and companion version 2 manuscript."
+      framework: "AI systems built and directed by Tyler B. Hughes"
+      tool_setup: "AI systems produced the proofs and Lean 4.35 formalization; an independent blind cross-family OpenAI Codex audit verified statement fidelity of all 5 Lean-backed claims and the full abstract inventory against the Lean library and companion version 2 manuscript."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "Statement-first pure-kernel formalization featuring an unconditional locally finite block-cap bisimulation, Sharp Half-Lemma S on N, and sharded P-only bit-packed kernel checkers."
   spend_usd: "not tracked"
-  notes: "AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
+  notes: "AI systems built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "None on the 4 pure-kernel headline main results (Theorems 1, 2, 3 and Proposition 4). On Proposition 5 (lean_plus_cert), Lean certifies 93/101 grid cells (34/34 Q, 6/9 disagreements), all-Z second-move winning replies for a = 4..8, and large finite decks Fin n (n >= 34 for (5, 4), n >= 55 for (6, 4)); outside Lean, full-state Python covers 4/8 remaining grid cells, the 320-entry n <= 20 table, and bounded a = 9 replies, while archived fingerprint-hashed C++ logs (without collision checks) support 4/8 cells, all-Z a = 9 gap classes, and normal (6, 5) finite decks (n >= 251); Conjecture 6 (a >= 12) remains open."
@@ -94,33 +104,13 @@ review:
     All 5 Lean-backed claims (Theorems 1-3, Proposition 4, and Proposition 5's Lean core) and
     the full abstract inventory passed an independent blind cross-family OpenAI Codex
     statement-fidelity audit against the Lean library and companion version 2 manuscript,
-    together with axiom verification across all 191 compared theorems in Palomar CI and all
+    together with axiom verification across all 184 compared theorems in Palomar CI and all
     430/430 declarations in the companion verification archive. No human mathematician has yet
     refereed the proof.
 
 alignment:
   namespace: "RunGameZ"
   statements:
-    - source: "hasIncRun_zero"
-      lean: "RunGameZ.hasIncRun_zero"
-      module: "Solution"
-      status: proved
-    - source: "hasDecRun_zero"
-      lean: "RunGameZ.hasDecRun_zero"
-      module: "Solution"
-      status: proved
-    - source: "not_hasIncRun_nil"
-      lean: "RunGameZ.not_hasIncRun_nil"
-      module: "Solution"
-      status: proved
-    - source: "not_hasDecRun_nil"
-      lean: "RunGameZ.not_hasDecRun_nil"
-      module: "Solution"
-      status: proved
-    - source: "not_isTerminal_nil"
-      lean: "RunGameZ.not_isTerminal_nil"
-      module: "Solution"
-      status: proved
     - source: "hasIncRun_mono_len"
       lean: "RunGameZ.hasIncRun_mono_len"
       module: "Solution"
@@ -151,14 +141,6 @@ alignment:
       status: proved
     - source: "exists_mem_listMax"
       lean: "RunGameZ.exists_mem_listMax"
-      module: "Solution"
-      status: proved
-    - source: "incEnd_nil"
-      lean: "RunGameZ.incEnd_nil"
-      module: "Solution"
-      status: proved
-    - source: "decEnd_nil"
-      lean: "RunGameZ.decEnd_nil"
       module: "Solution"
       status: proved
     - source: "le_incEnd_of_witness"
