@@ -6,3 +6,4 @@ Authors: Tyler B. Hughes
 module
 
 public import RunGameZ.PaperDraft2
+public import RunGameZ.PaperDraft6

@@ -6,7 +6,7 @@
     }
   ],
   "title": "A Card Game That Changes on the Integers: Monotonic Sequence Games on N and Z (Lean 4 Formalization)",
-  "description": "Pure-kernel Lean 4.35 + Mathlib formalization covering 4/5 headline main results (Theorems 1, 2, 3 and Proposition 4) plus 93/101 extended outcome-grid cells (34/34 on Q, 6/9 disagreements), complete all-Z second-move winning replies for a = 4..8, and exact large-finite-deck theorems Fin n for misere (5, 4) (n >= 34) and misere (6, 4) (n >= 55) (184 compared theorems in Challenge.lean / Solution.lean; 430/430 audited declarations in the companion verification archive, zero sorry, zero native_decide, standard axioms only). Refutes Albert et al.'s (2009) Section 6 expectation on N and Z in both normal and misere play via an unconditional locally finite block-cap bisimulation, Sharp Half-Lemma S on N, and sharded P-only kernel checkers. Outside Lean, 4/8 remaining grid cells are settled by full-state Python and 4/8 by archived fingerprint-hashed C++ logs (without collision checks); Conjecture 6 remains open for a >= 12. Generated and checked by AI research agents. No human mathematician has yet refereed the proof.",
+  "description": "Pure-kernel Lean 4.35 + Mathlib formalization covering 4/5 headline main results (Theorems 1, 2, 3 and Proposition 4) plus 99/101 extended outcome-grid cells (34/34 on Q and 8 Lean-proved disagreements with Q, 8 of 9 in the reported computational grid), complete all-Z second-move winning replies for misere (a, 4) after opening 0 (a = 4..9), the complete 320-entry n <= 20 three-valued misere finite-deck table (Misere3Win/Misere3Loss/Misere3Draw), unconditional base-1 normal-play finite-deck stabilization (n >= cap1 a d 0 0; cap1 6 5 0 0 = 251), and exact large-finite-deck theorems on Fin n for misere (5, 4) (n >= 34), misere (6, 4) (n >= 55), and normal (6, 5) (n >= 90, hence n >= 251) (240 compared theorems proved in Solution.lean; 1,010 declarations explicitly listed in RunGameZ/Verify.lean axiom-checked with zero sorry, zero native_decide, standard axioms only). Refutes Albert et al.'s (2009) Section 6 expectation on N and Z in both normal and misere play via dense-order and unconditional locally finite block-cap bisimulations, Lemma S, Sharp Half-Lemma S on N, smallest-card lifting, and sharded P-only kernel checkers. Separately, for finite decks Fin n, proves base-1 normal-play root-cap stabilization, the two-sided sharp finite-deck reduction (SharpFin), and finite-deck certificate soundness. Outside Lean, only 2/101 grid cells remain unformalized due to certificate scale: misere (10, 4) on Z is settled by full-state Python search (companion archive at https://mathdiscoveries.org/results/run-game-on-the-integers), and misere (11, 4) on Z is supported as computational evidence by archived fingerprint-hashed C++ logs without collision checks; Conjecture 6 remains open for a >= 12. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -29,7 +29,17 @@
       "identifier": "10.1017/CBO9780511807251.016",
       "relation": "references",
       "resource_type": "publication-section"
+    },
+    {
+      "identifier": "10.46298/dmtcs.14855",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1017/9781009565486.005",
+      "relation": "references",
+      "resource_type": "publication-section"
     }
   ],
-  "notes": "Unrefereed. Generated and checked by AI research agents."
+  "notes": "Unrefereed. Generated and checked by AI systems."
 }

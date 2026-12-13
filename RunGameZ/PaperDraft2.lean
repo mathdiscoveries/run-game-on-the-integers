@@ -5,19 +5,28 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import RunGameZ
+public import RunGameZ.Defs
+public import RunGameZ.DenseGame
+public import RunGameZ.BlockGame
+public import RunGameZ.CertZ
+public import RunGameZ.CertN
+public import RunGameZ.Main
 public import RunGameZ.MaxLean
+public import RunGameZ.NormalBase1
+public import RunGameZ.SharpFinKernel
+public import RunGameZ.CertNormal65Fin
 
 /-!
 # Version 2 Headline Alignment Bundle for `RunGameZ`
 
-Additive pure-kernel version 2 facade bundling the complete Lean-proved core of
-Proposition 2 (`prop_grid_finite_lean_core`: 93/101 extended outcome-grid cells,
-all-`ℤ` second-move winning-reply classification for `a = 4..8`, and exact
-large-finite-deck theorems `∀ n ≥ 34, MisereWin 5 4 (Fin n)` and
-`∀ n ≥ 55, MisereWin 6 4 (Fin n)`) alongside the 4 complete pure-kernel main
-results (`albert_et_al_2009_refuted_full`, `thm_normal65_complete`,
-`thm_misere64_complete`, `prop_normal75_complete`).
+Additive pure-kernel facade from the earlier Draft 2/3 edition bundling the initial
+93/101 Lean-proved core of current preprint Proposition 5 (numbered Proposition 2 in
+earlier drafts; `prop_grid_finite_lean_core`, later extended to 99/101 cells in
+`RunGameZ.PaperDraft6`: 93/101 extended outcome-grid cells, all-`ℤ` second-move
+winning-reply classification for misère `(a, 4)` after opening `0` (`a = 4..8`), and exact large-finite-deck theorems
+`∀ n ≥ 34, MisereWin 5 4 (Fin n)` and `∀ n ≥ 55, MisereWin 6 4 (Fin n)`) alongside
+the 4 complete pure-kernel main results (`albert_et_al_2009_refuted_full`,
+`thm_normal65_complete`, `thm_misere64_complete`, `prop_normal75_complete`).
 
 All core files in `RunGameZ/` remain untouched.
 -/
@@ -26,12 +35,12 @@ All core files in `RunGameZ/` remain untouched.
 
 namespace RunGameZ
 
-/-- **Proposition 2 Lean-Proved Core (`prop_grid_finite`) — 100% Pure-Kernel Lean 4**:
+/-- **Proposition 5 Initial 93/101 Lean Core (early-draft Proposition 2; `prop_grid_finite_lean_core`) — 100% Pure-Kernel Lean 4**:
 Bundles all 93/101 pure-kernel grid cells (all 24 `misere (3..10, 3)`, all 24
 `normal (3..10, 3)`, all 15 `normal (4..8, 4)`, all 9 `normal (5..7, 5)`, all 8
 `misere (4..11, 4)` on `ℚ`, `misere (4..8, 4)` on `ℤ`, `misere (4..7, 4)` on `ℕ`,
 all 3 `misere (5, 5)`, and `misere (6, 5)` on `ℚ`; including 34/34 `ℚ` cells and
-6/9 disagreement cells), the complete all-`ℤ` second-move winning-reply
+6 Lean-proved disagreements with `ℚ`), the complete all-`ℤ` second-move winning-reply
 classification after opening `0` for `misere (a, 4)` (`a = 4..8`), and the exact
 large-finite-deck theorems `∀ n ≥ 34, MisereWin 5 4 (Fin n)` and
 `∀ n ≥ 55, MisereWin 6 4 (Fin n)`. -/

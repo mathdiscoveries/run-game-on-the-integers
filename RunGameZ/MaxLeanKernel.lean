@@ -31,15 +31,18 @@ pure kernel (`0 sorry`, `0 native_decide`, standard 3 axioms only).
 3. **Translation invariance on `ℤ` and two-move fiber realizations**:
    `misere_translate_int`, `misereWin_nil_iff_misereLoss_singleton_zero`,
    `matches_two_int_neg`, `matches_two_int_pos`.
-4. **Finite-deck realization on `Fin n`** (`matches_nil_fin`):
-   For all `n ≥ cap a d 0 0`, `Matches a d ([] : List (Fin n)) [((0, 0), .fin (cap a d 0 0))]`,
+4. **Finite-deck realization on `Fin n`** (`matches_nil_fin`, `matches_nil_fin_ge`):
+   For `2 ≤ a`, `2 ≤ d`, and `1 ≤ n`, `matches_nil_fin` proves the general min-based
+   realization `Matches a d ([] : List (Fin n)) [((0, 0), .fin (min n (cap a d 0 0)))]`;
+   for `2 ≤ a`, `2 ≤ d`, and `n ≥ cap a d 0 0`, `matches_nil_fin_ge` specializes this to
+   the capped singleton root block `Matches a d ([] : List (Fin n)) [((0, 0), .fin (cap a d 0 0))]`,
    allowing a single verified certificate to prove `∀ n ≥ cap a d 0 0, MisereWin a d []`.
 5. **Sharded `P`-only Misère Certificate Checker** (`checkPTreeMisere`, `pOnlyMisere_sound`):
    Stores only P-positions in `BinTree BlockPos` and bit-packed `Nat` winning-reply
    witnesses (using kernel-primitive `Nat.div`/`Nat.mod`), supporting arbitrary
    binary-tree sharding across small modules.
 6. **Exact Sharp Half-Lemma S (`SharpHalfN`) for Normal Play on `ℕ`** (`MatchesHalfN`,
-   `checkPTreeHalfN`, `pOnlyHalfN_sound`):
+   `checkPTreeHalfN`, `pOnlyHalfN_sound`, for `3 ≤ a`, `2 ≤ d`):
    On any `[LinearOrder α] [LocallyFiniteOrder α] [Nonempty α] [NoMaxOrder α]` (e.g. `ℕ`),
    every rising `(a - 1)`-run gives the opponent an immediate winning move via `exists_gt_all`.
    Hence labels with `f + 2 ≥ a` are misère-dead (cap `0`), while playing in `g = d - 2`
@@ -373,7 +376,8 @@ theorem misere_translate_int (a d : ℕ) (c : ℤ) :
         exact ih (y - c) hx hnt)
       r hl
 
-/-- On `ℤ`, First Player wins misère `(a, d)` iff `[0]` is a Second-Player losing position. -/
+/-- On `ℤ`, for `2 ≤ a` and `2 ≤ d`, First Player wins misère `(a, d)` from `[]` iff
+`[0]` is a losing position for the player to move (Second Player after the opening `0`). -/
 theorem misereWin_nil_iff_misereLoss_singleton_zero {a d : ℕ} (ha : 2 ≤ a) (hd : 2 ≤ d) :
     MisereWin a d ([] : List ℤ) ↔ MisereLoss a d ([0] : List ℤ) := by
   constructor
@@ -400,7 +404,7 @@ theorem misere_no_winning_reply_of_win {a d : ℕ} (ha : 3 ≤ a) (hd : 3 ≤ d)
         · have := hsub.length_le; simp at this; omega
     exact hall x (by simp [hx]) hnt
 
-/-- Exact `Matches` realization of `[0, x]` on `ℤ` when `x < 0` (`k = (-x - 1).toNat`). -/
+/-- Exact `Matches` realization of `[0, x]` on `ℤ` when `x < 0` (`3 ≤ a`, `3 ≤ d`, `k = (-x - 1).toNat`). -/
 theorem matches_two_int_neg {a d : ℕ} (ha : 3 ≤ a) (hd : 3 ≤ d) {x : ℤ} (hx : x < 0) :
     Matches a d ([0, x] : List ℤ)
       (stepBlock a d [((0, 1), .lowInf), ((1, 0), .highInf)] (0, 1) .lowInf
@@ -479,7 +483,7 @@ theorem matches_two_int_neg {a d : ℕ} (ha : 3 ≤ a) (hd : 3 ≤ d) {x : ℤ} 
     exact sizeMatches_cap_fin hfin hc
   exact matches_stepBlock (fg := (0, 1)) h1 hfib_x hbl hab
 
-/-- Exact `Matches` realization of `[0, x]` on `ℤ` when `x > 0` (`k = (x - 1).toNat`). -/
+/-- Exact `Matches` realization of `[0, x]` on `ℤ` when `x > 0` (`3 ≤ a`, `3 ≤ d`, `k = (x - 1).toNat`). -/
 theorem matches_two_int_pos {a d : ℕ} (ha : 3 ≤ a) (hd : 3 ≤ d) {x : ℤ} (hx : 0 < x) :
     Matches a d ([0, x] : List ℤ)
       (stepBlock a d [((0, 1), .lowInf), ((1, 0), .highInf)] (1, 0)
@@ -564,8 +568,10 @@ end IntTranslate
 
 section FinDeck
 
-/-- Initial empty-row realization on any finite deck `Fin n` (`1 ≤ n`):
-for all `n ≥ cap a d 0 0`, the root block stabilizes to `[((0, 0), .fin (cap a d 0 0))]`. -/
+/-- General min-based empty-row realization on any finite deck `Fin n` for `2 ≤ a`, `2 ≤ d`,
+and `1 ≤ n`: `Matches a d [] [((0, 0), .fin (min n (cap a d 0 0)))]`. For `2 ≤ a`, `2 ≤ d`,
+and `n ≥ cap a d 0 0`, `matches_nil_fin_ge` below specializes this to the capped singleton
+root block `[((0, 0), .fin (cap a d 0 0))]`. -/
 theorem matches_nil_fin {a d n : ℕ} (ha : 2 ≤ a) (hd : 2 ≤ d) (hn : 1 ≤ n) :
     Matches a d ([] : List (Fin n)) [((0, 0), .fin (min n (cap a d 0 0)))] := by
   refine ⟨by simp [SortedKeys], fun b hb => by
@@ -981,7 +987,7 @@ theorem matchesHalfN_not_terminal_step {a d : ℕ} (ha : 2 ≤ a) {r : List α} 
     · exact hm.2.1 hdec_r
     · have := hm.2.2.1 v hv; omega
 
-/-- Forward bisimulation for `SharpHalfN`: every move `v ∉ r` from a `MatchesHalfN`
+/-- Forward bisimulation for `SharpHalfN` (`3 ≤ a`, `2 ≤ d`): every move `v ∉ r` from a `MatchesHalfN`
 state either immediately hands the opponent a winning terminal move (`NormalWin`),
 or transitions to a state `pos' ∈ allHalfNMoves a d pos` preserving `MatchesHalfN`. -/
 theorem matchesHalfN_forward {a d : ℕ} (ha : 3 ≤ a) (_hd : 2 ≤ d)
@@ -1172,7 +1178,7 @@ theorem matchesHalfN_forward {a d : ℕ} (ha : 3 ≤ a) (_hd : 2 ≤ d)
     exact NormalWin.term y hy hty
 
 omit [NoMaxOrder α] in
-/-- Backward bisimulation for `SharpHalfN`: any legal safe move `(fg, bl, ab)` in
+/-- Backward bisimulation for `SharpHalfN` (`3 ≤ a`, `2 ≤ d`): any legal safe move `(fg, bl, ab)` in
 `halfNSplits` is realized by a concrete card `v ∉ r` that does not terminate
 immediately and preserves `MatchesHalfN`. -/
 theorem matchesHalfN_backward {a d : ℕ} (ha : 3 ≤ a) (_hd : 2 ≤ d)
@@ -1311,7 +1317,7 @@ theorem matchesHalfN_backward {a d : ℕ} (ha : 3 ≤ a) (_hd : 2 ≤ d)
       split_ifs <;> omega
 
 /-- Pure-kernel soundness of a sharded `P`-only `SharpHalfN` certificate for normal play
-`(a, d)` on any nonempty locally finite order with no maximum (in particular `ℕ`). -/
+`(a, d)` (`3 ≤ a`, `2 ≤ d`) on any nonempty locally finite order with no maximum (in particular `ℕ`). -/
 theorem pOnlyHalfN_sound {a d : ℕ} (ha : 3 ≤ a) (hd : 2 ≤ d)
     {pTable : BinTree BlockPos}
     (hall : ∀ i pos, pTable.get? i = some pos →
@@ -1415,7 +1421,7 @@ theorem pOnlyHalfN_win {a d : ℕ} (ha : 3 ≤ a) (hd : 2 ≤ d)
 
 end HalfNBisim
 
-/-- Empty-row realization of `MatchesHalfN` on `ℕ`. -/
+/-- Empty-row realization of `MatchesHalfN` on `ℕ` (`3 ≤ a`, `2 ≤ d`). -/
 theorem matchesHalfN_nil_nat {a d : ℕ} (ha : 3 ≤ a) (hd : 2 ≤ d) :
     MatchesHalfN a d ([] : List ℕ) [((0, 0), .highInf)] := by
   refine ⟨not_hasIncRun_nil (by omega), not_hasDecRun_nil (by omega), ?_,

@@ -91,6 +91,6 @@
    "inputRev": "v4.35.0",
    "inherited": true,
    "configFile": "lakefile.toml"}],
- "name": "deepcollatz",
+ "name": "run_game_on_the_integers",
  "lakeDir": ".lake",
  "fixedToolchain": false}

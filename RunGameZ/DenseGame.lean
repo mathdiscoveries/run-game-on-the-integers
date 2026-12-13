@@ -21,7 +21,7 @@ of nonempty live labels `(f, g)` (`f + 1 < a ∧ g + 1 < d`).
 Proves:
 - `fiber_dense_split`: every member of a fiber has smaller and larger siblings in
   the same fiber.
-- `matchesQ_append`: exact transition `MatchesQ a d r L → v ∈ Fiber r f g → MatchesQ a d (r ++ [v]) (stepQ a d L (f, g))`.
+- `matchesQ_append`: exact transition `MatchesQ a d r L → v ∈ Fiber r f g → f + 1 < a → g + 1 < d → MatchesQ a d (r ++ [v]) (stepQ a d L (f, g))`.
 - `denseCert_sound_win`, `denseCert_sound_loss`: pure-kernel soundness of a
   verified P/N strategy DAG certificate.
 - `misere_5_4_Q_first_wins : MisereWin 5 4 ([] : List ℚ)` (via 20-node certificate
@@ -341,8 +341,8 @@ theorem matchesQ_nil {a d : ℕ} (ha : 2 ≤ a) (hd : 2 ≤ d) :
     exact ⟨v, by simp, incEnd_nil v, decEnd_nil v⟩
 
 omit [Nonempty α] in
-/-- Exact dense-deck transition law: playing any card `v ∈ Fiber r f g` maps `L` to
-`stepQ a d L (f, g)`. -/
+/-- Exact dense-deck transition law: playing any card `v ∈ Fiber r f g` with live label
+`f + 1 < a` and `g + 1 < d` maps `L` to `stepQ a d L (f, g)`. -/
 theorem matchesQ_append {a d : ℕ} {r : List α} {L : DensePos} {f g : ℕ} {v : α}
     (hm : MatchesQ a d r L) (hv : v ∈ Fiber r f g) (hf : f + 1 < a) (hg : g + 1 < d) :
     MatchesQ a d (r ++ [v]) (stepQ a d L (f, g)) := by

@@ -24,7 +24,8 @@ unconditionally, with zero unproved cap assumptions.
 Key components:
 - `cap a d f g := Nat.choose ((a - f - 1) + (d - g - 1)) (a - f - 1) - 1` on live
   labels (`f + 1 < a ∧ g + 1 < d`), `0` on dead labels. Proves `cap_recurrence`
-  `cap a d f g = cap a d (f + 1) g + cap a d f (g + 1) + 1` and monotonicity `cap_anti`.
+  `cap a d f g = cap a d (f + 1) g + cap a d f (g + 1) + 1` on live labels (`f + 1 < a`,
+  `g + 1 < d`) and monotonicity `cap_anti`.
 - `BlockSize` (`fin n`, `lowInf`, `highInf`, `bothInf`), `BlockPos`, `insertBlock`,
   `splits`, `stepBlock`, `allBlockMoves`, `BlockCert`, `checkBlockCert`.
 - `SizeMatches` and `Matches`: exact relational invariant connecting a concrete
@@ -34,8 +35,8 @@ Key components:
   (`matches_append_forward`, `matches_append_backward`).
 - `blockCert_sound`: pure-kernel soundness of any verified `BlockCert`, proved by
   Erdős–Szekeres strong induction.
-- `matches_nil_int` and `matches_nil_nat`: initial empty-row realizations on `ℤ`
-  (`[((0, 0), .bothInf)]`) and `ℕ` (`[((0, 0), .highInf)]`).
+- `matches_nil_int` and `matches_nil_nat`: initial empty-row realizations (for `2 ≤ a`,
+  `2 ≤ d`) on `ℤ` (`[((0, 0), .bothInf)]`) and `ℕ` (`[((0, 0), .highInf)]`).
 -/
 
 @[expose] public section
@@ -1555,8 +1556,9 @@ private theorem checkBlockPEdges_spec
         · exact ⟨i, (fg, bl, ab, tp), by rw [hget, h.1]⟩
         · exact ih h.2 hmem
 
-/-- Pure-kernel soundness of a verified `BlockCert` on any nonempty locally finite linear order
-(covering both `ℤ` and `ℕ`), proved by Erdős–Szekeres strong induction. -/
+/-- Pure-kernel soundness of a verified `BlockCert` (`1 ≤ a`, `1 ≤ d`, non-terminal `Nodup` rows)
+on any nonempty locally finite linear order (covering both `ℤ` and `ℕ`), proved by Erdős–Szekeres
+strong induction. -/
 theorem blockCert_sound [Nonempty α] {a d : ℕ} (ha : 1 ≤ a) (hd : 1 ≤ d) {cert : BlockCert}
     (hcert : checkBlockCert a d cert = true) :
     ∀ n : ℕ, ∀ r : List α, r.Nodup → ¬ IsTerminal a d r →

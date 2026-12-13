@@ -28,12 +28,20 @@ linear order `α`:
   `(a - 1) * (d - 1) < r.length → IsTerminal a d r` for `Nodup` rows.
 - `MisereWin`, `MisereLoss`, `NormalWin`, `NormalLoss`: inductive winning and
   losing predicates, exclusivity (`misere_not_both`, `normal_not_both`), and
-  determinacy (`misere_determinacy`, `normal_determinacy`).
-- **Lemma S** (`normal_iff_misere_of_noMinMax`): on any nonempty linear order
-  with no least and no greatest element (covering both `ℤ` and `ℚ`), normal play
-  `(a, d)` has the exact same outcome as misère play `(a - 1, d - 1)`.
+  determinacy (`misere_determinacy`, `normal_determinacy`). Deck exhaustion: if no
+  unused card remains, `MisereLoss` holds vacuously (the player to move loses), while
+  neither `NormalWin` nor `NormalLoss` holds (`NormalLoss` requires an unused card), which
+  is why `normal_determinacy` assumes `[Infinite α]`. On `Fin n` with
+  `n ≥ (a - 1) * (d - 1) + 1`, `erdos_szekeres_run` rules out exhaustion before a run.
+- **Lemma S** (`normal_iff_misere_of_noMinMax`, `normal_iff_misere_nil`): on any nonempty
+  linear order with no least and no greatest element (covering both `ℤ` and `ℚ`) and all
+  `2 ≤ a`, `2 ≤ d`, the position-level equivalence `normal_iff_misere_of_noMinMax` proves
+  that normal play `(a, d)` and misère play `(a - 1, d - 1)` have the exact same winner and
+  loser from any duplicate-free row `r` (`r.Nodup`) that is nonterminal for the reduced game
+  `(a - 1, d - 1)` (`¬ IsTerminal (a - 1) (d - 1) r`); the empty-row specialization
+  `normal_iff_misere_nil` states the equivalence from `[]`.
 - **Smallest-card lifting on `ℕ`** (`nat_misere_lift`, Albert et al. §4.1):
-  if Second Player wins misère `(a, d)` on `ℕ` (with `2 ≤ d`), then First Player
+  if Second Player wins misère `(a, d)` on `ℕ` (with `1 ≤ a`, `2 ≤ d`), then First Player
   wins misère `(a + 1, d)` on `ℕ` by opening with `0`.
 - **Hand case `(3, 3)`**: First Player wins misère `(3, 3)` on `ℤ`
   (`misere_3_3_Z_first_wins`), after `[0, 1, -1]` every unused integer terminates
@@ -390,9 +398,9 @@ theorem isTerminal_append_singleton_iff {a d : ℕ} {r : List α} (hnt : ¬ IsTe
 
 /-! ### Erdős–Szekeres Termination Theorem -/
 
-/-- **Erdős–Szekeres Theorem for distinct rows**: any `Nodup` list of length strictly greater
-than `(a - 1) * (d - 1)` contains a strictly increasing subsequence of length `a` or a strictly
-decreasing subsequence of length `d`. -/
+/-- **Erdős–Szekeres Theorem for distinct rows** (`1 ≤ a`, `1 ≤ d`): any `Nodup` list of length
+strictly greater than `(a - 1) * (d - 1)` contains a strictly increasing subsequence of length `a`
+or a strictly decreasing subsequence of length `d`. -/
 theorem erdos_szekeres_run {a d : ℕ} (ha : 1 ≤ a) (hd : 1 ≤ d) {r : List α}
     (hnodup : r.Nodup) (hlen : (a - 1) * (d - 1) < r.length) :
     IsTerminal a d r := by
@@ -522,7 +530,7 @@ theorem not_misereWin_of_misereLoss {a d : ℕ} {r : List α} (hl : MisereLoss a
     ¬ MisereWin a d r :=
   fun hw => misere_not_both ⟨hw, hl⟩
 
-/-- **Misère determinacy**: every `Nodup` position is either a misère win or a misère loss. -/
+/-- **Misère determinacy** (`1 ≤ a`, `1 ≤ d`): every `Nodup` position is either a misère win or a misère loss. -/
 theorem misere_determinacy {a d : ℕ} (ha : 1 ≤ a) (hd : 1 ≤ d) {r : List α}
     (hnodup : r.Nodup) : MisereWin a d r ∨ MisereLoss a d r := by
   suffices ∀ n : ℕ, ∀ r : List α, r.Nodup → (a - 1) * (d - 1) + 1 - r.length ≤ n →
@@ -607,8 +615,8 @@ theorem not_normalWin_of_normalLoss {a d : ℕ} {r : List α} (hl : NormalLoss a
     ¬ NormalWin a d r :=
   fun hw => normal_not_both ⟨hw, hl⟩
 
-/-- **Normal determinacy** on any infinite linear order: every `Nodup` position is either
-a normal win or a normal loss. -/
+/-- **Normal determinacy** (`1 ≤ a`, `1 ≤ d`) on any infinite linear order: every `Nodup`
+position is either a normal win or a normal loss. -/
 theorem normal_determinacy [Infinite α] {a d : ℕ} (ha : 1 ≤ a) (hd : 1 ≤ d) {r : List α}
     (hnodup : r.Nodup) : NormalWin a d r ∨ NormalLoss a d r := by
   suffices ∀ n : ℕ, ∀ r : List α, r.Nodup → (a - 1) * (d - 1) + 1 - r.length ≤ n →
@@ -806,7 +814,8 @@ theorem normal_iff_misere_of_noMinMax [Nonempty α] [NoMinOrder α] [NoMaxOrder 
           · exact (hstep_ih x hx ht').1.mpr (hall x hx ht')
 
 /-- Empty-row specialization of Lemma S: on any `[LinearOrder α] [Nonempty α] [NoMinOrder α]
-[NoMaxOrder α]`, normal `(a, d)` and misère `(a - 1, d - 1)` agree from the empty row. -/
+[NoMaxOrder α]` with `2 ≤ a` and `2 ≤ d`, normal `(a, d)` and misère `(a - 1, d - 1)` agree
+from the empty row `[]`. -/
 theorem normal_iff_misere_nil [Nonempty α] [NoMinOrder α] [NoMaxOrder α]
     {a d : ℕ} (ha : 2 ≤ a) (hd : 2 ≤ d) :
     (NormalWin a d ([] : List α) ↔ MisereWin (a - 1) (d - 1) ([] : List α)) ∧

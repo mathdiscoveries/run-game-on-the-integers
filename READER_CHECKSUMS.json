@@ -1,0 +1,2611 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`.",
+  "files": [
+    {
+      "path": "README.md",
+      "source_sha256": "bdcf4dc2a333cdd4560916c35ba9cf53ba1e58bc8b240b387c9e07a769b3df8f",
+      "source_lines": 31,
+      "reader_sha256": "ff88b691978c95ddaba468521af5ccebb09116e7114e5c95a20cc517c0156dee",
+      "reader_lines": 33,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "RunGameZ/BlockGame.lean",
+      "source_sha256": "6557b26d699fbe74a81126bc4891711345843fd4010f58a2c039de7ef88f12fc",
+      "source_lines": 1661,
+      "reader_sha256": "6557b26d699fbe74a81126bc4891711345843fd4010f58a2c039de7ef88f12fc",
+      "reader_lines": 1661,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "751620cb8c4887f9265ebddf91833f40e61406904489d1b04f92a4c16692fb09",
+      "dossier_code_sha256": "f9e3d46045f9a3666f3c97a7905a0edad24b4129ee5b5211765c370f95896e58",
+      "dossier_doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "mod_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          115,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ],
+        [
+          130,
+          false,
+          "decl_doc"
+        ],
+        [
+          150,
+          false,
+          "decl_doc"
+        ],
+        [
+          192,
+          false,
+          "decl_doc"
+        ],
+        [
+          198,
+          false,
+          "decl_doc"
+        ],
+        [
+          289,
+          false,
+          "decl_doc"
+        ],
+        [
+          294,
+          false,
+          "decl_doc"
+        ],
+        [
+          304,
+          false,
+          "decl_doc"
+        ],
+        [
+          332,
+          false,
+          "mod_doc"
+        ],
+        [
+          505,
+          false,
+          "mod_doc"
+        ],
+        [
+          505,
+          false,
+          "decl_doc"
+        ],
+        [
+          699,
+          false,
+          "decl_doc"
+        ],
+        [
+          775,
+          false,
+          "decl_doc"
+        ],
+        [
+          850,
+          false,
+          "decl_doc"
+        ],
+        [
+          969,
+          false,
+          "decl_doc"
+        ],
+        [
+          1284,
+          false,
+          "decl_doc"
+        ],
+        [
+          1309,
+          false,
+          "decl_doc"
+        ],
+        [
+          1328,
+          false,
+          "mod_doc"
+        ],
+        [
+          1328,
+          false,
+          "decl_doc"
+        ],
+        [
+          1331,
+          false,
+          "decl_doc"
+        ],
+        [
+          1339,
+          false,
+          "decl_doc"
+        ],
+        [
+          1359,
+          false,
+          "decl_doc"
+        ],
+        [
+          1405,
+          false,
+          "decl_doc"
+        ],
+        [
+          1463,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "dossier_sha256s": [
+        "751620cb8c4887f9265ebddf91833f40e61406904489d1b04f92a4c16692fb09",
+        "f06be7aa8ed49ab0e43d7d2a27f2411cbf9de25606eb8d3ebc3727e888372d30"
+      ]
+    },
+    {
+      "path": "RunGameZ/CertFiniteDecks.lean",
+      "source_sha256": "64bc4a9c1c409db1d06feff0ae696d839fe238980b95bc6e6d43e550bd7d662e",
+      "source_lines": 450,
+      "reader_sha256": "64bc4a9c1c409db1d06feff0ae696d839fe238980b95bc6e6d43e550bd7d662e",
+      "reader_lines": 450,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "37081febd0354c1f86de47a27e7a5e66cadb95fc091749dd7443227e5db1752b",
+      "dossier_code_sha256": "c254ef5bf2f2d086eaaa967b54e73aac07910f2852678d5db992286a592cf6ac",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertGridD3.lean",
+      "source_sha256": "38e2c3feb4c67f36a04b59cd8d4d037a7c486d5975d962474b3f4fef3b0c1362",
+      "source_lines": 516,
+      "reader_sha256": "38e2c3feb4c67f36a04b59cd8d4d037a7c486d5975d962474b3f4fef3b0c1362",
+      "reader_lines": 516,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "36b0eda298687f43a2de586fe5cd597d643a5ca983348bc5c4ff91dd96c9b536",
+      "dossier_code_sha256": "a6f9f11a6782eb104ed9801bf580b6203eeba3585921230378d5c92f518c00d1",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertGridNormD3N.lean",
+      "source_sha256": "b6c96a2e7fffd257ca78d45a1a812e4d3fe68853ae24dcc82ebc08b30aa3340b",
+      "source_lines": 478,
+      "reader_sha256": "b6c96a2e7fffd257ca78d45a1a812e4d3fe68853ae24dcc82ebc08b30aa3340b",
+      "reader_lines": 478,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "803490f0dbf18a5a67751a7232f6e455c2ec4d762d6bb79d32dfe36625502925",
+      "dossier_code_sha256": "e2497df03e112b823ae3cebfa8c01b16bc8ee4fb1af02749b611c1b9eeefd6ee",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertGridSmallD4D5.lean",
+      "source_sha256": "6da623c5ef109e96e93c8f08ce36a06a391f7b4acaf29a8fda5979e029983cc1",
+      "source_lines": 488,
+      "reader_sha256": "6da623c5ef109e96e93c8f08ce36a06a391f7b4acaf29a8fda5979e029983cc1",
+      "reader_lines": 488,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "4f1b74ebcf6ed3ca025f22938bcb0970c127a8a88e649c3bb8b8ca78ba6a2ae4",
+      "dossier_code_sha256": "61fa59ca86c066ce65b627eb5c33095bb9623419799483f1e3f55cc9e96af5fc",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere55N.lean",
+      "source_sha256": "a6bcd05af6fe35de536f6032059db00f0cc3cb0c9aaefaabdb6cc478e917ae60",
+      "source_lines": 29,
+      "reader_sha256": "a6bcd05af6fe35de536f6032059db00f0cc3cb0c9aaefaabdb6cc478e917ae60",
+      "reader_lines": 29,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "d6739bac74fdfc369d1dc9680d0e258763eac1e4d0ba9cf2d21d99ebebba5c7b",
+      "dossier_code_sha256": "641cbaf427dd937b2ee2d892f7d05874c09a3d36e2d8dd57b5faabd092bcdf0e",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere55NShard0.lean",
+      "source_sha256": "6de5a4577ee1b036b14d60a15f7a2ff46cf2b480dd7528a45b6aeffce93b349d",
+      "source_lines": 274,
+      "reader_sha256": "6de5a4577ee1b036b14d60a15f7a2ff46cf2b480dd7528a45b6aeffce93b349d",
+      "reader_lines": 274,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "12de61333767dcdd574445def4b3e5c5cb7fa6d52a520d971b1a844d39a8d588",
+      "dossier_code_sha256": "38b11576d7add00b5e40e638fe70b26492d5a6eda2da04f9ce5e59360cbddf05",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere55NShard1.lean",
+      "source_sha256": "2804f24d1d0e1f43153969456246ca5749d08ad509b16a68724fdfc94a88a90a",
+      "source_lines": 274,
+      "reader_sha256": "2804f24d1d0e1f43153969456246ca5749d08ad509b16a68724fdfc94a88a90a",
+      "reader_lines": 274,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "264f790d748d8e9212a13599bbc52cc489635052e40c1256ba1a0cfff279df0b",
+      "dossier_code_sha256": "ae81bf34560f8040c38a7f82e1beb62645a3883c1010e3568a9a59dcf6908e7d",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere55NTable.lean",
+      "source_sha256": "9aa74cb871169636c595351a1d1dc465b394f18110c10b6521bbf073adb75895",
+      "source_lines": 533,
+      "reader_sha256": "9aa74cb871169636c595351a1d1dc465b394f18110c10b6521bbf073adb75895",
+      "reader_lines": 533,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "94ec9ca3594a21867ff1f67d2c4129d35eebb69ec6fe02aa124b1e3be11c7114",
+      "dossier_code_sha256": "72f71e22c59210464b1aad9a3b64e69ee2227b49d9122f04bda5248be862f80f",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere55Z.lean",
+      "source_sha256": "a4d503dbdb0fe1293d9e70ffdb25d5e066fb73465e488030d0f56f4808a167ef",
+      "source_lines": 29,
+      "reader_sha256": "a4d503dbdb0fe1293d9e70ffdb25d5e066fb73465e488030d0f56f4808a167ef",
+      "reader_lines": 29,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "bb28352d150b9514ef08902f94d0bf8467a3c7b8b42b85df695b956b24ec0a1a",
+      "dossier_code_sha256": "e781a3dd89d1ab6d0592c86af0747d4d769b59610b876bf0ed3d1b1103e2ea8a",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere55ZShard0.lean",
+      "source_sha256": "322f0df8a1cf43476cf68ea3fdf4b6a0ec2ae1c418bb8ceecc544ed1da44a566",
+      "source_lines": 198,
+      "reader_sha256": "322f0df8a1cf43476cf68ea3fdf4b6a0ec2ae1c418bb8ceecc544ed1da44a566",
+      "reader_lines": 198,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "8f0a455ffa23b17f09ee4082c5eace41b0819305326efc8893b18ddb28880ba0",
+      "dossier_code_sha256": "5966743e674131ef767135f8c44cc3733b7407dfb0f29bf0960136a6b9069492",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere55ZShard1.lean",
+      "source_sha256": "9eefe3978d02ca6348cc1c632b0b70f8b82e87efcf5c42ee4581e052b0759341",
+      "source_lines": 196,
+      "reader_sha256": "9eefe3978d02ca6348cc1c632b0b70f8b82e87efcf5c42ee4581e052b0759341",
+      "reader_lines": 196,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "4bf7e7b814fc84d2a700beaa0142760385ad7bd442868a9a539ef8007446d803",
+      "dossier_code_sha256": "611d8c438c0d7a4c9243992689bafdd8414a757730d22dc1041e2ee0b4ac31a0",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere55ZTable.lean",
+      "source_sha256": "40ba43005628e84fdca113570a129143fd73df580f6b595feba192902fc37daf",
+      "source_lines": 379,
+      "reader_sha256": "40ba43005628e84fdca113570a129143fd73df580f6b595feba192902fc37daf",
+      "reader_lines": 379,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "0f7d95f023a5c2818e3016825bb4fe1e597bdf13dc220d443957225eacd2c027",
+      "dossier_code_sha256": "54c6e9ed68f87d69261137456b611e609bcbb6bcd79b684f627f6ecd57aa176d",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere64Z.lean",
+      "source_sha256": "95ac3b05c7c7caf66109e70bf208bc1e55dd1f96120f6312d3477bc63f47e212",
+      "source_lines": 341,
+      "reader_sha256": "95ac3b05c7c7caf66109e70bf208bc1e55dd1f96120f6312d3477bc63f47e212",
+      "reader_lines": 341,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "fa747ba03ce8ea9121fe1d2541a4e22d793b3955f6b6f2789afe82cce1cac8b1",
+      "dossier_code_sha256": "a8ad83c65c967a31eb72c9a7e92ecc9f0c44696855fc8b746e87c6a15ee9f276",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere74N.lean",
+      "source_sha256": "51c98d9ad87a16aaee83bd85dcf4a84d14c1f920327f294a0b89ab14ba782603",
+      "source_lines": 55,
+      "reader_sha256": "51c98d9ad87a16aaee83bd85dcf4a84d14c1f920327f294a0b89ab14ba782603",
+      "reader_lines": 55,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "5d9eae70b9e2899e7e8d720ba8ef98e971deee0a2b86722de6406608841c4d27",
+      "dossier_code_sha256": "6fd926b88bf1765b0ee48c6a4edfad4f5e26f317408f3a7f0048b3d7f6caa9a9",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere74NShard0.lean",
+      "source_sha256": "714b4a28ba21cc5b5de9975740485751af1f6b0e8f053b6e307e883bce86db72",
+      "source_lines": 146,
+      "reader_sha256": "714b4a28ba21cc5b5de9975740485751af1f6b0e8f053b6e307e883bce86db72",
+      "reader_lines": 146,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "18805e6ae877d753a37ca9aafc6b91b11f9b20bb060acda7b03e00aaf2fb4420",
+      "dossier_code_sha256": "a56b0dcb5635d04d4e3841cff93cb1a5bd0d1527b0558de329357faafd227250",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere74NShard1.lean",
+      "source_sha256": "6a1476172877bbe41656da5fc1d357dc9ae38cfc1e92147fa19c120d22820f06",
+      "source_lines": 146,
+      "reader_sha256": "6a1476172877bbe41656da5fc1d357dc9ae38cfc1e92147fa19c120d22820f06",
+      "reader_lines": 146,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "e7c64ac1a9e42807668f5b7fc4f0347c5170681befd48821ff2d038811857188",
+      "dossier_code_sha256": "e489560c359d62766c376311c70231ae8ad02060663d26505a565455780e07f8",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere74NShard10.lean",
+      "source_sha256": "505311855cb0ebef7b83665ef8b108f334261a61dce550622388c27045b6740e",
+      "source_lines": 146,
+      "reader_sha256": "505311855cb0ebef7b83665ef8b108f334261a61dce550622388c27045b6740e",
+      "reader_lines": 146,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "a6028118c2dcaa218482985bc6599bd03bdb7cca080423d9fd3d82a60c03939c",
+      "dossier_code_sha256": "0bf674b8c494f4779eb065ee933eaf2c60e027452174d3f0a3eded1ade561ea9",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere74NShard11.lean",
+      "source_sha256": "aedc0aeff02364e254fbdd33fcfc49b07b8bb74fdd1fe933cc20c717376161f6",
+      "source_lines": 146,
+      "reader_sha256": "aedc0aeff02364e254fbdd33fcfc49b07b8bb74fdd1fe933cc20c717376161f6",
+      "reader_lines": 146,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "7551342c86dfd5a878eeffd287dccbe67e73d68076501d43054662799c7bf3bb",
+      "dossier_code_sha256": "c63bb18474ebeda93bea2d3e123c657a2dc691ee3c20a0b8f163391eb8dd343b",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere74NShard12.lean",
+      "source_sha256": "5f21c1791f1de55c5bb7567efacdb58768c469c40c7f944281309e6765590195",
+      "source_lines": 146,
+      "reader_sha256": "5f21c1791f1de55c5bb7567efacdb58768c469c40c7f944281309e6765590195",
+      "reader_lines": 146,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "60ae167f96918b7d4981a3600367a77ddc57acb003b826e1f4c3fc4d01b91e3a",
+      "dossier_code_sha256": "234436d9e7ade1d6e61b85e46a3e832097a0706a7d297c70760c6cfec230269e",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere74NShard13.lean",
+      "source_sha256": "0283ad965c2194530f0aa85bbd7a8e5622d38979c968279a7ecdcf3a6c16ce0d",
+      "source_lines": 146,
+      "reader_sha256": "0283ad965c2194530f0aa85bbd7a8e5622d38979c968279a7ecdcf3a6c16ce0d",
+      "reader_lines": 146,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "cfd0fda69e0f4636572284dfe6c62cdb2e4af855002e0b971a6db7cf169c2c42",
+      "dossier_code_sha256": "2ce1f45acf9a2b5b82992f31d713d9942321b96182d30284539a733b6301eac7",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere74NShard14.lean",
+      "source_sha256": "ae80e8b3465091ee5ccf640cbf8597ba7e5c04d8e90e6290a52ebbcd9d1a6396",
+      "source_lines": 146,
+      "reader_sha256": "ae80e8b3465091ee5ccf640cbf8597ba7e5c04d8e90e6290a52ebbcd9d1a6396",
+      "reader_lines": 146,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "99087183157110c59e7c9119d676d4a69f7f30a6297b56203d827a7b5b7aaf8a",
+      "dossier_code_sha256": "8d895b56ff9f8b3b9f0b117289e42cbbb52ba23ebe57ca6aa9041ec05c32bd4b",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere74NShard15.lean",
+      "source_sha256": "69635b7a06af17b77724e8d2f7e69ddbb54737bfc61df12e34bbe2996e13fb62",
+      "source_lines": 146,
+      "reader_sha256": "69635b7a06af17b77724e8d2f7e69ddbb54737bfc61df12e34bbe2996e13fb62",
+      "reader_lines": 146,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "1dc5c500d17947cd0a1880ac59ad56875cc68783d2c4c6e2468b1724c837b19c",
+      "dossier_code_sha256": "efb78966bd4b6ad346a4146ed8c40d70f0f68805251084cc4666db1c13c032eb",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere74NShard2.lean",
+      "source_sha256": "fc2dd942d1f213214c38dc67e5524d160928dab63c2df3ad7022addef99ae722",
+      "source_lines": 146,
+      "reader_sha256": "fc2dd942d1f213214c38dc67e5524d160928dab63c2df3ad7022addef99ae722",
+      "reader_lines": 146,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "bc2e4dc405a2dad17d698bf9a425ff8341af2e782dd485b9b672b7cabdf42dc8",
+      "dossier_code_sha256": "668f8caf95bf455531ca6bd31c16471f4ca6027457839e8a580e396b81dd0bd5",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere74NShard3.lean",
+      "source_sha256": "f2ed775a6e2d760ee1881a794fdafad1a6281ca87194c94bdab363745fc3c949",
+      "source_lines": 146,
+      "reader_sha256": "f2ed775a6e2d760ee1881a794fdafad1a6281ca87194c94bdab363745fc3c949",
+      "reader_lines": 146,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "a4b3d3534ccc7bca19d34ec001e345779b8a0bfc03d185b2d2b0e9f1e6a1dfdf",
+      "dossier_code_sha256": "eaf82af5995724c2e4d9ace27792f56054166532d7d9763c9c35d7da69507614",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere74NShard4.lean",
+      "source_sha256": "66b547e36dd252e9cfde596fcb722697582b15834fa0a0724207711032d46245",
+      "source_lines": 146,
+      "reader_sha256": "66b547e36dd252e9cfde596fcb722697582b15834fa0a0724207711032d46245",
+      "reader_lines": 146,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "645e08db85ac2b9e47b654f216242a4c04a2436de59cb27752576e5ec258dba7",
+      "dossier_code_sha256": "f19de03d1a26c7228d0da0a35958d238bae87b347ca01e8079ea38f5f0ec9f7a",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere74NShard5.lean",
+      "source_sha256": "a7d932eee324b01152b325b676da5fc077f2e40793ab66e48839372dbd80f66a",
+      "source_lines": 146,
+      "reader_sha256": "a7d932eee324b01152b325b676da5fc077f2e40793ab66e48839372dbd80f66a",
+      "reader_lines": 146,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "1ab8ea57a0d4077bb627d651f65b7effe8869ff34e6babc6bc950964db7f5af1",
+      "dossier_code_sha256": "dde991054bff056d8d84c555b1e06b27954411ddb257410942033959a8a54abb",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere74NShard6.lean",
+      "source_sha256": "ae5d116dc981e4d2d8c73afa76867efba3ddd59f524a9b2002f0731e9229e7a8",
+      "source_lines": 146,
+      "reader_sha256": "ae5d116dc981e4d2d8c73afa76867efba3ddd59f524a9b2002f0731e9229e7a8",
+      "reader_lines": 146,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "39e248a1afc3ba6980a08d95bb15dd34bbab39d7acde4dd6fe434d18e892c98b",
+      "dossier_code_sha256": "1831bd7e0b175334c058f77885bf07cb49a70601297b01f62cba5b32bc537815",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere74NShard7.lean",
+      "source_sha256": "8c7277c5e80439abeea9ae1f711b6df15e90222e84c25d61cc41d7ed8a4051f0",
+      "source_lines": 146,
+      "reader_sha256": "8c7277c5e80439abeea9ae1f711b6df15e90222e84c25d61cc41d7ed8a4051f0",
+      "reader_lines": 146,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "a785220b13a3b30ac7b05c20110944e7023a9a880038e8f38d1b894ed5a5a747",
+      "dossier_code_sha256": "1ebbc70e661d4a5dce494bc8fada08f5d1309fb56db7b64a4dd6b4497e5897d8",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere74NShard8.lean",
+      "source_sha256": "ac9767deb0703ba838b74254290c16f4d220269e74ce175c5bc19825d3b8a3b3",
+      "source_lines": 146,
+      "reader_sha256": "ac9767deb0703ba838b74254290c16f4d220269e74ce175c5bc19825d3b8a3b3",
+      "reader_lines": 146,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "b807a5472a22c79276a2c0b801fc4f4f447fdb3f55c6394a5a52c7142444081f",
+      "dossier_code_sha256": "163560149ae8ff430c385ca6f6697ed14fe15378946c9fe7e228f36d8ac522de",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere74NShard9.lean",
+      "source_sha256": "99ec3cdb3a96a36e9a8c2c6c7a4ccc77d842b4d16322882537a998f581d530f3",
+      "source_lines": 146,
+      "reader_sha256": "99ec3cdb3a96a36e9a8c2c6c7a4ccc77d842b4d16322882537a998f581d530f3",
+      "reader_lines": 146,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "836f82beec04bee1c200e7efbdce55904134f31319b5890b84c1be3042b351b7",
+      "dossier_code_sha256": "e535121f37d3dde9196db5709808447c00161ac1f194193f8a8dd3d815155c48",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere74NTable.lean",
+      "source_sha256": "5482e04237b831f4359467763586b7d75cbd9ecc0fe25e4a6f5332165f266013",
+      "source_lines": 28,
+      "reader_sha256": "5482e04237b831f4359467763586b7d75cbd9ecc0fe25e4a6f5332165f266013",
+      "reader_lines": 28,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "043d17b53cbd60941de38851394b416399285420412fba7e9ac31e657eb22d37",
+      "dossier_code_sha256": "c27e3acb2bb4b488477a9f98111438a691f38b4e14008774fbdf105cad8d1035",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere74NTable0.lean",
+      "source_sha256": "0eaee54a796dff77c62274946cae413a36fb3421b0c3e61ebde4e845650f1574",
+      "source_lines": 532,
+      "reader_sha256": "0eaee54a796dff77c62274946cae413a36fb3421b0c3e61ebde4e845650f1574",
+      "reader_lines": 532,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "03ed36086fdc8faf823dbaafbad4bb5ded26543a05c39ac9455616ce3ba14ee6",
+      "dossier_code_sha256": "f70daefb2538feffb2f081851d0041717b46407485404d3c8777e992abfa6b28",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere74NTable1.lean",
+      "source_sha256": "a812146ff57e6d48fe2ea1e447380d84051cc626ad405445f04751b0c6b1d462",
+      "source_lines": 532,
+      "reader_sha256": "a812146ff57e6d48fe2ea1e447380d84051cc626ad405445f04751b0c6b1d462",
+      "reader_lines": 532,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "fcb8fc22ba65efc49df85683c9f5cd6f264df7af75e7b82393152672753def61",
+      "dossier_code_sha256": "9cad1a170fe788620cf0d663edab8f8f2cfbae65391bbe632cd948dd272059f9",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere74NTable2.lean",
+      "source_sha256": "603964904083ccc668b68971f4180e467517ea5b0085611b685b01a8d0cf1468",
+      "source_lines": 532,
+      "reader_sha256": "603964904083ccc668b68971f4180e467517ea5b0085611b685b01a8d0cf1468",
+      "reader_lines": 532,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "e747d319b30fd9b7875c54f028fa66842130b4bf9f3ac9884a3a10d9b2040c3f",
+      "dossier_code_sha256": "e11da6bc2925759ad85b17c0557edf0198c9f9bdb63ca73b563e93b36fcee246",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere74NTable3.lean",
+      "source_sha256": "23342f2dfc135fc1c2cd17bfd9b0bc0ddb41a883a59793147ff99fc681091122",
+      "source_lines": 532,
+      "reader_sha256": "23342f2dfc135fc1c2cd17bfd9b0bc0ddb41a883a59793147ff99fc681091122",
+      "reader_lines": 532,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "bc30430100a5e8b7e37b4a032c4ad2ac3a279a95cf14cdc2dbf09d349b439e98",
+      "dossier_code_sha256": "ab35dfee259dc85789a8cfb1f09a45597cd4b0c4fc6c474a37168c618362315e",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere74Z.lean",
+      "source_sha256": "6c685f0778d2b7fd7f1fc82288ca5123dc3686f5d5255391d0419b1131cdcacc",
+      "source_lines": 39,
+      "reader_sha256": "6c685f0778d2b7fd7f1fc82288ca5123dc3686f5d5255391d0419b1131cdcacc",
+      "reader_lines": 39,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "35bff33ad6b5c289b2ac1e6ca787971df1a3af95b1d2c472cd088fb79e0cf00d",
+      "dossier_code_sha256": "9447645dd4a4685044666fbbe68c2190b96ae96000415a70d7fb65f3936562e9",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere74ZShard0.lean",
+      "source_sha256": "e211f538a212e83e715cc8d765c4e6d3809b4db9cb771f5512ec19d513d0b778",
+      "source_lines": 146,
+      "reader_sha256": "e211f538a212e83e715cc8d765c4e6d3809b4db9cb771f5512ec19d513d0b778",
+      "reader_lines": 146,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "b26730236dc2ed71e4caffc63fdfbea1d1751ede901b1b6a8eaee8acf775eb13",
+      "dossier_code_sha256": "b8b6ef9e9a99344b18f38a753e03fccc9c27a9ce205b3d0e292f94b61519e7ce",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere74ZShard1.lean",
+      "source_sha256": "70e34fa1ccf9427f7ddc88c05782b12ba152ade1289620f507160394060220c1",
+      "source_lines": 146,
+      "reader_sha256": "70e34fa1ccf9427f7ddc88c05782b12ba152ade1289620f507160394060220c1",
+      "reader_lines": 146,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "d9e9071da83590516c487f902b4aa9280a177805e419a5ac233a699713122458",
+      "dossier_code_sha256": "837579e2421e148f9b86a704a5d103e6ed46789064d6b3f1562571bb02c8b64b",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere74ZShard2.lean",
+      "source_sha256": "192bd9039311ca4bb03f96dda6ad4f3e261bd8b5db0ff63c63cbcc33bf87aed6",
+      "source_lines": 146,
+      "reader_sha256": "192bd9039311ca4bb03f96dda6ad4f3e261bd8b5db0ff63c63cbcc33bf87aed6",
+      "reader_lines": 146,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "a6ceb5cde1de95daa44ead4efa08c941eed07c7347f4a7176109fa5976f27a63",
+      "dossier_code_sha256": "46fa6f9e71d9f2e03b7b244a350fe8724b87667c0b97182d56d0c0f5ff75fdf2",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere74ZShard3.lean",
+      "source_sha256": "bfbee465ed9c3d1523641a9c653c67381b258a2c3632ab606eed34523e25c4c2",
+      "source_lines": 146,
+      "reader_sha256": "bfbee465ed9c3d1523641a9c653c67381b258a2c3632ab606eed34523e25c4c2",
+      "reader_lines": 146,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "87c5dcaf7937557a3f59d399517b2da58158f8eb35270386a91a697679748e7a",
+      "dossier_code_sha256": "b014108d528d5232beaf8befd4be1ed01276185aee2a77a46877a8ab2a3b8e59",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere74ZShard4.lean",
+      "source_sha256": "eb33b6c19396bff9ce4b17e8ee5a437596557d16f41cdfb4fbcd1a8e4551a694",
+      "source_lines": 146,
+      "reader_sha256": "eb33b6c19396bff9ce4b17e8ee5a437596557d16f41cdfb4fbcd1a8e4551a694",
+      "reader_lines": 146,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "168df7d62e18df6d0b8f6ff51c843cea3091943da719d2b59a66d7d163b7aaa9",
+      "dossier_code_sha256": "acf1fc064683abd1b284e6339110df044899294be11b9c39d2873e7210ee08ea",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere74ZShard5.lean",
+      "source_sha256": "3aac1bdf019a8c778c0245aa7615023fabb2bae5efdb53c796a54d014b6dfade",
+      "source_lines": 146,
+      "reader_sha256": "3aac1bdf019a8c778c0245aa7615023fabb2bae5efdb53c796a54d014b6dfade",
+      "reader_lines": 146,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "5486619091ce2477711ea305ee99944a5dcc156befaaa46ad99d49e39faa856a",
+      "dossier_code_sha256": "91200749835e395a48d7b2fc9ba318f245f8bc549e242c9b102c6a374bb8a81f",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere74ZShard6.lean",
+      "source_sha256": "6a08ba7b9b0cfde61b43d60e213ddc2c286163d87a50c9496fb9fc73a0551993",
+      "source_lines": 146,
+      "reader_sha256": "6a08ba7b9b0cfde61b43d60e213ddc2c286163d87a50c9496fb9fc73a0551993",
+      "reader_lines": 146,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "0edd5fe7191846911b624188a78708a172c7656883590a25cdb54dff0c79b620",
+      "dossier_code_sha256": "f92bd4a5a1b8820eb61b407f99363a6728c56a93e2451f8f5c955416fc6aa8e9",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere74ZShard7.lean",
+      "source_sha256": "807c5a5dd835055d0a753bf582a3f51f292a0add4715e4c93e2f0c99a70a1df5",
+      "source_lines": 146,
+      "reader_sha256": "807c5a5dd835055d0a753bf582a3f51f292a0add4715e4c93e2f0c99a70a1df5",
+      "reader_lines": 146,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "39fa621dadef01f579d02af23fbadbec70634b4c9ac196016865a639d2d6f179",
+      "dossier_code_sha256": "aad0cb4ed7ddb23c9e1d8e6fc383c77022a752c0cf8fed0284a37a45d55f5f18",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere74ZTable.lean",
+      "source_sha256": "f5497edd84742949b596198dc6f49cac95f61e5827815b6a634927998e2697e1",
+      "source_lines": 22,
+      "reader_sha256": "f5497edd84742949b596198dc6f49cac95f61e5827815b6a634927998e2697e1",
+      "reader_lines": 22,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "2d2c2b5013ef65fe80dd039def398641626fe22f1d0bff661b2c0e51d76c7f12",
+      "dossier_code_sha256": "a99d47257c03040eec2941ff5c388097521f0f2ab31ac282d2f51f0b8a40e04a",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere74ZTableL.lean",
+      "source_sha256": "d1dcac86da736d0158aa3e1dae1312b88516818ac2ef5f6c79ef997ecbac823f",
+      "source_lines": 532,
+      "reader_sha256": "d1dcac86da736d0158aa3e1dae1312b88516818ac2ef5f6c79ef997ecbac823f",
+      "reader_lines": 532,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "f6fe445a5b8f3b28b58b2bfdecdb088ac74fcc984c9a4f8220241c3b68a8d018",
+      "dossier_code_sha256": "95754ae2aa45b1809bdbcd35a3c7decbd3c5666f622e7cde13f2a8cd3d7645dd",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere74ZTableR.lean",
+      "source_sha256": "d9996da347bf6443a4a5f1df0062ff0afbe7279f283a275cf2f98cfee8de950c",
+      "source_lines": 532,
+      "reader_sha256": "d9996da347bf6443a4a5f1df0062ff0afbe7279f283a275cf2f98cfee8de950c",
+      "reader_lines": 532,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "caea944f5f6c16d62e6c5e744576523eae7d008fed38db23a9b184883e842ee9",
+      "dossier_code_sha256": "0ad16ee33f9cb28ab5342bd03f3d6075373ac22722aee377500d3bb0d1ca1e79",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere84Z.lean",
+      "source_sha256": "76242e449f61d486acbf61cc64fd5fdc28a80da71c9bfb0615fd541c76078adc",
+      "source_lines": 59,
+      "reader_sha256": "76242e449f61d486acbf61cc64fd5fdc28a80da71c9bfb0615fd541c76078adc",
+      "reader_lines": 59,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "3489100e8c16ddc509f515fb8c32a4ad08c53db9f8bbdd1686a4ac934b087d5f",
+      "dossier_code_sha256": "25cb15a5faed0f1b68346545f97aadba5540469140f164303e5183273d80728e",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere84ZShard0.lean",
+      "source_sha256": "2dfecdbb13f3722e93ac134fca3d39b6abb2d078b9c9a727888adbb141738e0c",
+      "source_lines": 156,
+      "reader_sha256": "2dfecdbb13f3722e93ac134fca3d39b6abb2d078b9c9a727888adbb141738e0c",
+      "reader_lines": 156,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "0e2b0b186a6b4e5ebf8b7480c155481357e4c130d06bc49998470083bbb682ff",
+      "dossier_code_sha256": "ec19a5e85b3a2dfc6413157efad0957ccfa02890bb9d60f28d6c3e280886e9c3",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere84ZShard1.lean",
+      "source_sha256": "72e5b0ba8c22e6350c5f2f7d86dd7e63e842de28c39b403f073a072264ca050b",
+      "source_lines": 157,
+      "reader_sha256": "72e5b0ba8c22e6350c5f2f7d86dd7e63e842de28c39b403f073a072264ca050b",
+      "reader_lines": 157,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "a5b6dc5fdbf77549ca4ceae03270f89cf9382f83947ff565c8cb4b9f6683e4b9",
+      "dossier_code_sha256": "cf16c4b1f789d8c2605507f7d9b64b18a71564280ed87ddd1c3f160c11050530",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere84ZShard10.lean",
+      "source_sha256": "8eb00f305c9249e552ef24c7a16275bc075e510292c1ccecd4f7690a01817d8a",
+      "source_lines": 156,
+      "reader_sha256": "8eb00f305c9249e552ef24c7a16275bc075e510292c1ccecd4f7690a01817d8a",
+      "reader_lines": 156,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "b2c17000da2add010e59e484d7ab60aecd274e749b9ac64d197f2ba5fe128d6b",
+      "dossier_code_sha256": "3649593ed8dbbdf1391c21b6dd359cb33f63e8244e9be6d58f12ad6e9e295c3b",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere84ZShard11.lean",
+      "source_sha256": "c18ad15a8440d2ce5d52956f9acb86c6126c59fe4719e62b57e881544e07ba1b",
+      "source_lines": 157,
+      "reader_sha256": "c18ad15a8440d2ce5d52956f9acb86c6126c59fe4719e62b57e881544e07ba1b",
+      "reader_lines": 157,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "432286a960cdc43dab8f59f36b70c8088a2b8b59b3bbe7ef401cbd4d4a37f48d",
+      "dossier_code_sha256": "92bbd32a45ea683bbee80f7433bed7d88a0546f649d03988eb31fbd25d4f4126",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere84ZShard12.lean",
+      "source_sha256": "5d47a40d88809af8d16c6dffc840d7ff7c43d0041b8cd30fa84781eed19fabc8",
+      "source_lines": 157,
+      "reader_sha256": "5d47a40d88809af8d16c6dffc840d7ff7c43d0041b8cd30fa84781eed19fabc8",
+      "reader_lines": 157,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "2a1ac1429076f46a4dc4e5c151811b4ef0efbdb0612404ef717b79342af10908",
+      "dossier_code_sha256": "f94476562fd10b7ceca0f4af59ccc5e6e6831c33cad09b65e48cab82a8c61156",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere84ZShard13.lean",
+      "source_sha256": "d684bd2dd6fa7d2d901163f04a1f7ba4207c22f2e52ae755d1f0136ed3addc97",
+      "source_lines": 156,
+      "reader_sha256": "d684bd2dd6fa7d2d901163f04a1f7ba4207c22f2e52ae755d1f0136ed3addc97",
+      "reader_lines": 156,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "9ef07170fdec1f894d0aee2298c05751fff5bcc35de86cad34f1d947540773c5",
+      "dossier_code_sha256": "60b0cc40dc035ad9a90593fbe2190d390a31b2eb37a954358fe06786c3fb1b7f",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere84ZShard14.lean",
+      "source_sha256": "0f62517fe472dcc10f64db428ac1cf3feb80eba9a067ce4943c997335a763f4c",
+      "source_lines": 157,
+      "reader_sha256": "0f62517fe472dcc10f64db428ac1cf3feb80eba9a067ce4943c997335a763f4c",
+      "reader_lines": 157,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "ec9b8ca4ff9a389e316d24db3119430adac32dd66ec7493d1d3538afc73fdf22",
+      "dossier_code_sha256": "230a087084a9f6d3208ac17677a5e028f046d76561027107f286826ecaf75a45",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere84ZShard15.lean",
+      "source_sha256": "de58b50ced87a6f1a528d763aa9aece7ad80bf5ebefcf881d2889f36910c7680",
+      "source_lines": 155,
+      "reader_sha256": "de58b50ced87a6f1a528d763aa9aece7ad80bf5ebefcf881d2889f36910c7680",
+      "reader_lines": 155,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "b96b01c04132eb1cadfea2a7295ac6c4a7cb53a175de7560ebf8878e45f676b1",
+      "dossier_code_sha256": "23574a5e42cea3d897f10240319b2cd6765e1030f02558d11a0836c2531138df",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere84ZShard2.lean",
+      "source_sha256": "14bceb8d54baff1ebbe01c41829a9f9528b53b6862a971295af03ad6eb0443e1",
+      "source_lines": 156,
+      "reader_sha256": "14bceb8d54baff1ebbe01c41829a9f9528b53b6862a971295af03ad6eb0443e1",
+      "reader_lines": 156,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "5b6d785cad45ec892cc4c0fc26239e041f1341860c861e11d17f3139500b37b0",
+      "dossier_code_sha256": "8017304c35ed20fabe9bc1a850a8a4b05b3997bdce5ef3b2b1aaab37fb36a270",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere84ZShard3.lean",
+      "source_sha256": "e231ee2a9196a41a004da8ac809a8ad0dcab687b22c26dea1bb1ed7fcd85b3c4",
+      "source_lines": 157,
+      "reader_sha256": "e231ee2a9196a41a004da8ac809a8ad0dcab687b22c26dea1bb1ed7fcd85b3c4",
+      "reader_lines": 157,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "385e25a34dac391f0f1ac60501b8466340261a74d4128105177a88258ffea6f2",
+      "dossier_code_sha256": "4d0421da2f592a3a18f8b60e8ad31189dd20c12f410692b8788010e3714d766f",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere84ZShard4.lean",
+      "source_sha256": "a6559718698128f3bfd63d3827838ba3b347fcf669066dba6f85c8931ccfc347",
+      "source_lines": 157,
+      "reader_sha256": "a6559718698128f3bfd63d3827838ba3b347fcf669066dba6f85c8931ccfc347",
+      "reader_lines": 157,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "9ee57df23a5492fc178626d2f85064f40c24781f51d742e1a84013e43e6329b8",
+      "dossier_code_sha256": "ee5d749d44361a88f8011421ce4a95df9bbab76fb8fcd35745127476a0b296f4",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere84ZShard5.lean",
+      "source_sha256": "ca0fdf9a96f84cd57f4fd708c2dea1191f2a8577eed8b64bb92836abf183a457",
+      "source_lines": 156,
+      "reader_sha256": "ca0fdf9a96f84cd57f4fd708c2dea1191f2a8577eed8b64bb92836abf183a457",
+      "reader_lines": 156,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "c1614caed39e233ba4fd66e8195377d529578a01c1e3c94774457ba5aa6733f0",
+      "dossier_code_sha256": "53060247ba8aab896d1198f651e1959078f50f56b86e73b719f1da2471b069a3",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere84ZShard6.lean",
+      "source_sha256": "1f9ebae7d81b6b1965263772534788a4c7bcdfd1b49a01d881cb31a776ec16fe",
+      "source_lines": 157,
+      "reader_sha256": "1f9ebae7d81b6b1965263772534788a4c7bcdfd1b49a01d881cb31a776ec16fe",
+      "reader_lines": 157,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "b0025e622cb7494ac4078f56e331ee7f40332bb83f2a5e5a4bad98c1490a1166",
+      "dossier_code_sha256": "ae35dfe5d675879ab4d5e6b92c4258b70189c32a3100bdd1f2e0f65089fb5a8f",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere84ZShard7.lean",
+      "source_sha256": "242b619556037121f6a6447170d378b9e67077bfbf15f20ad9a5cc8c0a814e0c",
+      "source_lines": 155,
+      "reader_sha256": "242b619556037121f6a6447170d378b9e67077bfbf15f20ad9a5cc8c0a814e0c",
+      "reader_lines": 155,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "6018ba9b3a5c692fdaaad7db105529230a14087b5aad8ceaea0b436a71946031",
+      "dossier_code_sha256": "b8ec8c8d1d1712975747a5625499654376bb7563cc96a79b09864a8e7430891c",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere84ZShard8.lean",
+      "source_sha256": "54dc631171fcf95db01f55fd8ea2c799543540c4ccae61e8fecfc4a129dbbb21",
+      "source_lines": 156,
+      "reader_sha256": "54dc631171fcf95db01f55fd8ea2c799543540c4ccae61e8fecfc4a129dbbb21",
+      "reader_lines": 156,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "15471b02e8bc4413743e265e56cb5944779fb922f2f73563a36efbb59048d729",
+      "dossier_code_sha256": "adb5d0e57c75ed79b78c6eb05b6bf5d8d5736a84287c02b8c8c67cd1f0ba5b3b",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere84ZShard9.lean",
+      "source_sha256": "fbe405a3d936a4e61c711b7e7eb0b398114c2ae83dece25f3c8b8f30f7341133",
+      "source_lines": 156,
+      "reader_sha256": "fbe405a3d936a4e61c711b7e7eb0b398114c2ae83dece25f3c8b8f30f7341133",
+      "reader_lines": 156,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "ca45ab2ad3081950da6cfec71777ec0389748dd5ec4125dfe086afc9da8e7608",
+      "dossier_code_sha256": "d325fcb1392e8878762c9e8d5f04e156fe4571a4509f61d37892b8244d5ab207",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere84ZTable.lean",
+      "source_sha256": "4926ff15d3020d5cb683d0c877b058aeab5619bd6ceaf58b6f90762a4a47aa04",
+      "source_lines": 28,
+      "reader_sha256": "4926ff15d3020d5cb683d0c877b058aeab5619bd6ceaf58b6f90762a4a47aa04",
+      "reader_lines": 28,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "ae07357adddfc77891a707f13f5d1e395d23441c30af279d1d4f4955d9a0584b",
+      "dossier_code_sha256": "bc50b57c310b8229625642418d6062b9b36449193d43802a23c43bb9249ded9e",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere84ZTable0.lean",
+      "source_sha256": "1491e51768c166277d28664c121adf9b3adf5364f3841ef003edfb2cb43c90e7",
+      "source_lines": 572,
+      "reader_sha256": "1491e51768c166277d28664c121adf9b3adf5364f3841ef003edfb2cb43c90e7",
+      "reader_lines": 572,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "24880c1ad6b7f0e13de123fb073a27c4ecd8a7c2acc2d0afdef25e297aa61777",
+      "dossier_code_sha256": "36d46f0265e260974f0d84b47dc9f11cc443e1bff2c0e894596a4e4fb4990791",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere84ZTable1.lean",
+      "source_sha256": "a36ea42e5af6205dd4223a14f0a5e7b4ac698fade99a66ae7bd31d84a09fe975",
+      "source_lines": 570,
+      "reader_sha256": "a36ea42e5af6205dd4223a14f0a5e7b4ac698fade99a66ae7bd31d84a09fe975",
+      "reader_lines": 570,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "af39d6ca4ab15dcb35506103df74d7dab6c9b8115dc95c5d67fc600b7d3cce65",
+      "dossier_code_sha256": "a0bd0d9e10a01516436aa9625e7dd89a36689a9f191e7d7fcc74e24a850eeff9",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere84ZTable2.lean",
+      "source_sha256": "3e7c98c4ea39db71397c8ca7565737382757420e2dbe688ee891ea83b0de8ca8",
+      "source_lines": 572,
+      "reader_sha256": "3e7c98c4ea39db71397c8ca7565737382757420e2dbe688ee891ea83b0de8ca8",
+      "reader_lines": 572,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "06e022e44dc1d7e268990670faaf7f9014d7d343184f4069194aa32367dfcb7c",
+      "dossier_code_sha256": "a9ca2abcbee58f90571bb6c1bea0e809caa268cb3d77ffcbbc72fe06d9b68184",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertMisere84ZTable3.lean",
+      "source_sha256": "0d340e3f14271accb0f09cb46126c157d8620b0c9eb69e80f2fb7efce462e275",
+      "source_lines": 570,
+      "reader_sha256": "0d340e3f14271accb0f09cb46126c157d8620b0c9eb69e80f2fb7efce462e275",
+      "reader_lines": 570,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "e2a3e23fa292cc098dd782133620b1e47bea647ddab7b8759f939123e5373098",
+      "dossier_code_sha256": "57ccd5a988894688ec3ddcd2e0050a445d17b392076c8748f882eec78c9e6242",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertN.lean",
+      "source_sha256": "7dc42194a3291f2700f0a56fc876012cb36892d36f9522ac9e360f28566f03d1",
+      "source_lines": 482,
+      "reader_sha256": "7dc42194a3291f2700f0a56fc876012cb36892d36f9522ac9e360f28566f03d1",
+      "reader_lines": 482,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "cddfe81514f63ca74f8015e7e7cdc0570692c37cd2b8bb968565705f90533bbb",
+      "dossier_code_sha256": "b201cd824c015d4b003b8abc33d25c6400d6d10fa50fe2bc30b4bd00bea5647d",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          444,
+          false,
+          "decl_doc"
+        ],
+        [
+          448,
+          false,
+          "decl_doc"
+        ],
+        [
+          450,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "RunGameZ/CertNormal103N.lean",
+      "source_sha256": "4963005f5aa188a48103804895c0c0a0c10d8a8ffc4df3d5bcadcc5c91ed8d3d",
+      "source_lines": 32,
+      "reader_sha256": "4963005f5aa188a48103804895c0c0a0c10d8a8ffc4df3d5bcadcc5c91ed8d3d",
+      "reader_lines": 32,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "6cc562f7331e2375cf3464f4dfda3e557995cd2951920ef233f4347e3df5ef5f",
+      "dossier_code_sha256": "fb6e202deeb40d116dca3f144bd3c826c8317490037494b4fbba4409027c48d3",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertNormal103NShard0.lean",
+      "source_sha256": "e7a27852e678112e71c4e18d2215450e1b30f2f9c17b4271c611d85a978d71e9",
+      "source_lines": 108,
+      "reader_sha256": "e7a27852e678112e71c4e18d2215450e1b30f2f9c17b4271c611d85a978d71e9",
+      "reader_lines": 108,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "3b2e16362c31461ace3972153d2cc5058fe3ea1cdcf87e51bedf00c5ed375f71",
+      "dossier_code_sha256": "1156f063000a23627edaa7219de5d3ffece06765583f4f974b03f5013f5692fb",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertNormal103NShard1.lean",
+      "source_sha256": "8c6961f9b93f5236bb60a688e8f68b3927be24348bcc0f115520c0191d241e7e",
+      "source_lines": 106,
+      "reader_sha256": "8c6961f9b93f5236bb60a688e8f68b3927be24348bcc0f115520c0191d241e7e",
+      "reader_lines": 106,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "80e5f97849c5679d7e78fffa923cf2fff16b058c4132b060afc2ccc5740a2a00",
+      "dossier_code_sha256": "e667986b56493944a1064ebe510193d438ec4c7e1e913fe5729b0771b23ee903",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertNormal103NShard2.lean",
+      "source_sha256": "f985c4f725b0aef68a4913ea070765bfb9a984fb4a267fc0a03270576748d9f0",
+      "source_lines": 106,
+      "reader_sha256": "f985c4f725b0aef68a4913ea070765bfb9a984fb4a267fc0a03270576748d9f0",
+      "reader_lines": 106,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "031e42cdf89bd948bdde9d20c9a7f9944715b2eb368508ee5319b201987ffb67",
+      "dossier_code_sha256": "ece3ca2932fead00521d81b20ed6d70f33d88b53d4953daf007b6b6295ca27c9",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertNormal103NShard3.lean",
+      "source_sha256": "c7e7b0a45f652aabb6f23a5a0d657468f18300a2d5c1971ba44400937ac65c3a",
+      "source_lines": 106,
+      "reader_sha256": "c7e7b0a45f652aabb6f23a5a0d657468f18300a2d5c1971ba44400937ac65c3a",
+      "reader_lines": 106,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "bc33a5f96cd76580d4b9e4503f4d91a0495bcf2e55eca7f5d9fb9a20fd6316ee",
+      "dossier_code_sha256": "4609ca0423889fbcaec5026c3e93bec851b45cf9676efd305f635482ec10fd7e",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertNormal103NTable.lean",
+      "source_sha256": "98fbc71d0f574806dd38afdf06c64ad77f9eb21b40ec18879b2a74fe6748e1b5",
+      "source_lines": 22,
+      "reader_sha256": "98fbc71d0f574806dd38afdf06c64ad77f9eb21b40ec18879b2a74fe6748e1b5",
+      "reader_lines": 22,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "53984aef0b54a641b8e5907e73dd2c36caaf0531afcc5d72e3011ed9fd1ae5ff",
+      "dossier_code_sha256": "e45724b8b970af9d945f6daa30f168c0919caaa4523532ae3d8a8dcd794b127e",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertNormal103NTableL.lean",
+      "source_sha256": "e9483075afac7c76bd11ff65b9be0d57de94fd47a1d9c50059ad0f02fe0c22d8",
+      "source_lines": 196,
+      "reader_sha256": "e9483075afac7c76bd11ff65b9be0d57de94fd47a1d9c50059ad0f02fe0c22d8",
+      "reader_lines": 196,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "9e3e0190c80107cae2c6b749210a20f06bd0106638d8d55d29cbc4cc68f66c1d",
+      "dossier_code_sha256": "ce61189a41df1669e14ad9cb509eddd44345a4b875a3bbd0c6d28576a9973f2a",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertNormal103NTableR.lean",
+      "source_sha256": "99e44fbf2acf79967fbcc90600a2b722d7ce6c8a719f50cc596d015cd113b990",
+      "source_lines": 194,
+      "reader_sha256": "99e44fbf2acf79967fbcc90600a2b722d7ce6c8a719f50cc596d015cd113b990",
+      "reader_lines": 194,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "63c89aad4cce7bf755795927b8380c4eed9afaec3bf628fdd5aeab7328102a1f",
+      "dossier_code_sha256": "dff74e6a206efff583fcc4c4a29858aaf921e5e2d9998a383b122a1c94340f43",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertNormal65N.lean",
+      "source_sha256": "4c3926b2b7a32cf839890011b43ae82570124657936fe2a358e3d326fb79d346",
+      "source_lines": 50,
+      "reader_sha256": "4c3926b2b7a32cf839890011b43ae82570124657936fe2a358e3d326fb79d346",
+      "reader_lines": 50,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "5dc5beaa45d57f2e2ed88d0a6a8585b111f94b678d95c70481f43fefb55ff98b",
+      "dossier_code_sha256": "da8065174b9166640fd00461031a94a7ff6273dacb43fa6401032d6e28fb8158",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertNormal65NShard0.lean",
+      "source_sha256": "00541fea94ced6be85597fb1842e788bde6b629c8c73fd6b884178c440d4a54f",
+      "source_lines": 274,
+      "reader_sha256": "00541fea94ced6be85597fb1842e788bde6b629c8c73fd6b884178c440d4a54f",
+      "reader_lines": 274,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "60b4f76d0838f9fb2e1db336dbd19e0210826a2e2a4f290df191e21aa9447fca",
+      "dossier_code_sha256": "f8727571e219f84e55c5bc10767897ded72a25a76d0e24567f10c0b81df94cb3",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertNormal65NShard1.lean",
+      "source_sha256": "8b7c6a1a04f80287312ab38376bcb612d6ecd410df0158a72075194e3df4a012",
+      "source_lines": 274,
+      "reader_sha256": "8b7c6a1a04f80287312ab38376bcb612d6ecd410df0158a72075194e3df4a012",
+      "reader_lines": 274,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "f002782ac1c32898b856826d34962478b4bd020146b4dd79d343eb54b353974d",
+      "dossier_code_sha256": "26df8e80be33497c24f79dd99a0b9479cefa65c975589a53e1a24bb51860b6dd",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertNormal65NShard2.lean",
+      "source_sha256": "79cb8619faa7cc2d9346ca8837cee4a36f619ca7d48bb72c049aa389da459003",
+      "source_lines": 274,
+      "reader_sha256": "79cb8619faa7cc2d9346ca8837cee4a36f619ca7d48bb72c049aa389da459003",
+      "reader_lines": 274,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "5f081aded6f51b5b967d780654005b1cd1da723668de4b60155f3c88481a87ce",
+      "dossier_code_sha256": "e28f2bc736567e0d4f1420b7b1430a6c4269378ee6eff727a84375b1629d3268",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertNormal65NShard3.lean",
+      "source_sha256": "455f48c25470e9743d854a92de279eb65e6607a9f0ffa33ae601040c48f6c1e2",
+      "source_lines": 274,
+      "reader_sha256": "455f48c25470e9743d854a92de279eb65e6607a9f0ffa33ae601040c48f6c1e2",
+      "reader_lines": 274,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "6ef44fe481a1e99e2f62fb79375b8cb50a4b55477e4966177bad2609f51f680c",
+      "dossier_code_sha256": "ea441b4498c47d3df5c6f9c05b9e065f12c6449d0212768bb3d3eff820add55a",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertNormal65NTable.lean",
+      "source_sha256": "5264669094eeef0bfe21703a16cecdc98f5e3dfd6829ec97a7ed0d4af6fcb1c8",
+      "source_lines": 22,
+      "reader_sha256": "5264669094eeef0bfe21703a16cecdc98f5e3dfd6829ec97a7ed0d4af6fcb1c8",
+      "reader_lines": 22,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "99b577313256001b1f2e00004fd7fae53b6b1c001dd9374660a7fb0a5b3e55ab",
+      "dossier_code_sha256": "3a75556fa4ef47c2db7299c32920a9aaadbf93f4d30ad80275cd63a5fba16b16",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertNormal65NTableL.lean",
+      "source_sha256": "f5e328efb853feede95937aaf1e1f93718ac4e04cf81fe69bbd77b1ccbe183a5",
+      "source_lines": 530,
+      "reader_sha256": "f5e328efb853feede95937aaf1e1f93718ac4e04cf81fe69bbd77b1ccbe183a5",
+      "reader_lines": 530,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "01a45877860ad26ee2c1c8191360a5e8d922bc32b77b5850b3ebe4d2a5896b68",
+      "dossier_code_sha256": "c6b7285dbabd2694d140c1eb816c9b5ee066753ac8bb3bcdb43e58369102fdd2",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertNormal65NTableR.lean",
+      "source_sha256": "28c7a4079ef2d61dd438db4f332bab3da33206ff7464a9928371a76b64ec8b8e",
+      "source_lines": 530,
+      "reader_sha256": "28c7a4079ef2d61dd438db4f332bab3da33206ff7464a9928371a76b64ec8b8e",
+      "reader_lines": 530,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "72b9ebde824bcbc4eddd1df0ab9e93434f8bbfec442b377cafd02e142de51cca",
+      "dossier_code_sha256": "ada2fc283c27cfbb9a679caf48969d1ef560db51c0328ca0c01896e0597b4944",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertNormal74N.lean",
+      "source_sha256": "4d5cfa6b1d633589180df5d32cd56f027a601b19eb42fa68969b0e4afa85433d",
+      "source_lines": 29,
+      "reader_sha256": "4d5cfa6b1d633589180df5d32cd56f027a601b19eb42fa68969b0e4afa85433d",
+      "reader_lines": 29,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "254c34caa0006c32ef115f0d3d24a010bb0dd4652e430abb4d83a5b9145fa82a",
+      "dossier_code_sha256": "00f37b811fbdc89321fe3b54e813a0c841c846a172e10c486cb1a89b37d1fa48",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertNormal74NShard0.lean",
+      "source_sha256": "3dcb02c95743d23724b2fe5ba92882b59e8241c241c99212a0a83b524f8e1a10",
+      "source_lines": 240,
+      "reader_sha256": "3dcb02c95743d23724b2fe5ba92882b59e8241c241c99212a0a83b524f8e1a10",
+      "reader_lines": 240,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "6945e16a9d9412d075163926385e21e372450bd32cf756f90d206463891a6487",
+      "dossier_code_sha256": "31d9e99180ce48639bb5a6ff20fde421a6efc9cff5933a4438f23296ef62b8a2",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertNormal74NShard1.lean",
+      "source_sha256": "3778282a4325da64b47c86604fc551cd3b28ac951ac5730263b5be11f44c4498",
+      "source_lines": 240,
+      "reader_sha256": "3778282a4325da64b47c86604fc551cd3b28ac951ac5730263b5be11f44c4498",
+      "reader_lines": 240,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "cc5b194663d482b30014649667411bafbcddb2bdb84fccbf28774aeaf08ef19d",
+      "dossier_code_sha256": "82bce996f9b8ad0ec2c1e9fb905074c9c7270ca5e3995d1c772f497fb8d4dc48",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertNormal74NTable.lean",
+      "source_sha256": "e6e0373e37e59df292c2aaab131bd85f17838a563fb34b578c6f3a311af24517",
+      "source_lines": 465,
+      "reader_sha256": "e6e0373e37e59df292c2aaab131bd85f17838a563fb34b578c6f3a311af24517",
+      "reader_lines": 465,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "f5cc8086894a703a14cbd8dd20dd3edc6c521fc8f3085dcf95f5d3632b57c49f",
+      "dossier_code_sha256": "74c7f32e519adef1f5f2e566933948ee50596fe0a902fd8ab689f7611d19d18b",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertNormal84N.lean",
+      "source_sha256": "aaad1f583521d5b537ba34fcd440945923ac9dd6da687eaf040454e503653856",
+      "source_lines": 33,
+      "reader_sha256": "aaad1f583521d5b537ba34fcd440945923ac9dd6da687eaf040454e503653856",
+      "reader_lines": 33,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "d85dba934177e9d2f2e6caa1d297784c78011f3a53bd1eb314d83f4856813d23",
+      "dossier_code_sha256": "edf1738637990859d453ca9be5ef91a71282c8ddb453562fb0a84812a429e8df",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertNormal84NShard0.lean",
+      "source_sha256": "844f1d9494ca0221a03be27271dbfa9b82225b1e0beeb43c819ea2b02541d46f",
+      "source_lines": 274,
+      "reader_sha256": "844f1d9494ca0221a03be27271dbfa9b82225b1e0beeb43c819ea2b02541d46f",
+      "reader_lines": 274,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "c673605c67c9c070c4581baa9be8174c3bc986b59cf5687239dba8621b3ff731",
+      "dossier_code_sha256": "9a5c5dd0eb56d04e78c0ba6dd4f21247b46a3072091a4817a512a643917f6e6d",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertNormal84NShard1.lean",
+      "source_sha256": "c018b3fb64f53ca23a6f5980c4495d03696f62a1399a9c11e0631952d9af8290",
+      "source_lines": 274,
+      "reader_sha256": "c018b3fb64f53ca23a6f5980c4495d03696f62a1399a9c11e0631952d9af8290",
+      "reader_lines": 274,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "761ea65c3743833599dbde721905e25b1c9f306a20bd137e323a1da3842c7a8a",
+      "dossier_code_sha256": "97a8b6059f4cd09f346e42ac1d833f8b3832d9cca4b7a089f383236f1b72bbb8",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertNormal84NShard2.lean",
+      "source_sha256": "89a83db63d40465f83578d0f3c9dd4e35079337ed47461b3d0efabc8201eac16",
+      "source_lines": 274,
+      "reader_sha256": "89a83db63d40465f83578d0f3c9dd4e35079337ed47461b3d0efabc8201eac16",
+      "reader_lines": 274,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "cea67dc4aeb7d366892514597f565c844329dda381e02cddb10e579f0e804e48",
+      "dossier_code_sha256": "bcc4524c4411fab1e7940dfc10b9f768a792780d8dd6dce20246af9c90639fa2",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertNormal84NShard3.lean",
+      "source_sha256": "7c97891852cebabfe9c372331c38836abadcbc9e12de20e8ffd31ab97663a2ad",
+      "source_lines": 274,
+      "reader_sha256": "7c97891852cebabfe9c372331c38836abadcbc9e12de20e8ffd31ab97663a2ad",
+      "reader_lines": 274,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "5cc40d3707c00f4d8cd827f859c1694c104ca103e98b50bc9c0ffddd3ac2f249",
+      "dossier_code_sha256": "df33937b18efc76c9e419f7b27fdb9b02faca992d3f694cf500e5f1d326a60d3",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertNormal84NTable.lean",
+      "source_sha256": "0d34bf79f3d6d70a0d0b770fc635bdcd78f8d95a88e610673941fab85b66470c",
+      "source_lines": 22,
+      "reader_sha256": "0d34bf79f3d6d70a0d0b770fc635bdcd78f8d95a88e610673941fab85b66470c",
+      "reader_lines": 22,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "bb9b1cab3e9e0729c85382e8b253d870aab68c8ead8451ba0dd79d5e232bb54c",
+      "dossier_code_sha256": "8a0d84c9d5568902f90309178654f40659d508d35b2c63248ad5ccac043daf50",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertNormal84NTableL.lean",
+      "source_sha256": "c1fb9090651b9ae3d9250e490a1d337fd6c3e1360e27762d4e73809b8ca4bb6e",
+      "source_lines": 530,
+      "reader_sha256": "c1fb9090651b9ae3d9250e490a1d337fd6c3e1360e27762d4e73809b8ca4bb6e",
+      "reader_lines": 530,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "cf293fc4d0e73a881c4d41f1bf5dc49dfc7cec610fd06aad3aa3e5d9caa6ea09",
+      "dossier_code_sha256": "3dd8d1f167a89804e33c9f74ffb908573cf0748f7975689bfcbb974d0004478a",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertNormal84NTableR.lean",
+      "source_sha256": "5405d66b6291ea7feac52c40bd7dc8b9864ccd8ea5642b6c80a4b0975c753375",
+      "source_lines": 530,
+      "reader_sha256": "5405d66b6291ea7feac52c40bd7dc8b9864ccd8ea5642b6c80a4b0975c753375",
+      "reader_lines": 530,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "cbe6c36091c5866f7d3cf93a64f1d1b7785cc35cd02194bc6febb3b37336fe6c",
+      "dossier_code_sha256": "63e73a69cf9dad95936e8a1cccfa7e3646997baaffb3928399a79b015b54a6e9",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertQGrid.lean",
+      "source_sha256": "68a4020b092019cbf67ecc813e871cccd2d140579dc1b30a699817500ac21eb5",
+      "source_lines": 772,
+      "reader_sha256": "68a4020b092019cbf67ecc813e871cccd2d140579dc1b30a699817500ac21eb5",
+      "reader_lines": 772,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "1ab1d4a40af9f6fac125798dcdb3ccb1787642419a4ec2efa19bebc79d15fccb",
+      "dossier_code_sha256": "d72448546f925a817974813e43c246a738f564f42222fd8399c81ea5f6ff329f",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertSecondMoves54.lean",
+      "source_sha256": "78812faf45b5c5cf760c770fae675defa613fd82f6bde093b3f9735114284b35",
+      "source_lines": 347,
+      "reader_sha256": "78812faf45b5c5cf760c770fae675defa613fd82f6bde093b3f9735114284b35",
+      "reader_lines": 347,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "ce499ec8098746b7f1844b052035748b93618171058f330db9d96bb5175c655a",
+      "dossier_code_sha256": "53eae6bcee7880caf13223a9e3b5b2d3231e86293ccf508677f9fb099292a8dc",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertSecondMoves64.lean",
+      "source_sha256": "b0c8ffeb8be5c9853f0ebd86e350d6c255ffe196831ae76ce6dae1b7ebccf537",
+      "source_lines": 103,
+      "reader_sha256": "b0c8ffeb8be5c9853f0ebd86e350d6c255ffe196831ae76ce6dae1b7ebccf537",
+      "reader_lines": 103,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "78439e30b0d64e2c7b880be46e36d53e03a331ca00c31b35b609d851b1754e7c",
+      "dossier_code_sha256": "adedbb62902141cc16e24b122a828e1a3c076afeb3cadfa85d680dfe5828afbd",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertSecondMoves64Shard0.lean",
+      "source_sha256": "003bbcf69e33b204dfd6e463caa5f287d163fa95c33a5b4e3afdc9bb1a24c0e2",
+      "source_lines": 96,
+      "reader_sha256": "003bbcf69e33b204dfd6e463caa5f287d163fa95c33a5b4e3afdc9bb1a24c0e2",
+      "reader_lines": 96,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "0fe56155ccd8257dfb1ad8eb484db74092c30edf02185ac3ab949eb04b75ecb0",
+      "dossier_code_sha256": "c9efe102b5f91bb39edb9e27fa5e97a3b0cdbc3d5257bef478691b4c1b9d80b4",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertSecondMoves64Shard1.lean",
+      "source_sha256": "86961e425bea3160bb7150f5e8926ecd53da21de561a6a6a5228a19d22f1b1f7",
+      "source_lines": 96,
+      "reader_sha256": "86961e425bea3160bb7150f5e8926ecd53da21de561a6a6a5228a19d22f1b1f7",
+      "reader_lines": 96,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "03d44984a0d643473aea70d25c8c5404b8414fc8da746cd210cfa154b4d9cef9",
+      "dossier_code_sha256": "694849465d95da4b9b029b7b65f3f22ea129186bccc35d137378b862e91dbf05",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertSecondMoves64Shard2.lean",
+      "source_sha256": "4e0bf7f956aa28e65f02590cae5aa28f68497ef5efce99bae0deff677fc8303d",
+      "source_lines": 96,
+      "reader_sha256": "4e0bf7f956aa28e65f02590cae5aa28f68497ef5efce99bae0deff677fc8303d",
+      "reader_lines": 96,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "fe40b23ee3e682aa4c4e03140fbbbee8fb4480ec792389b2767b95f8bcbc83f5",
+      "dossier_code_sha256": "dbfdec565f393c74a7b3472f38880bb34f3c88b1e24bb5a79e95777b87dc9376",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertSecondMoves64Shard3.lean",
+      "source_sha256": "c492b97f5558136d9c00d1eba888693f93315b1a6a926c2c8d5a519bb9efa939",
+      "source_lines": 94,
+      "reader_sha256": "c492b97f5558136d9c00d1eba888693f93315b1a6a926c2c8d5a519bb9efa939",
+      "reader_lines": 94,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "dbabb4c664e224d2e0c7174e246f4fc618d38979a3a414e0025bd77e2b5edf35",
+      "dossier_code_sha256": "d0436166c396d5de1b3c9413ce53c937bf213d685a65d01effa873b5f946246b",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertSecondMoves64Table.lean",
+      "source_sha256": "6ec3686144015f45f2c2584ddb8bc001a4b0ad1ad0b69c371608f14001df4df1",
+      "source_lines": 335,
+      "reader_sha256": "6ec3686144015f45f2c2584ddb8bc001a4b0ad1ad0b69c371608f14001df4df1",
+      "reader_lines": 335,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "149b3a6bf6ff036b02c7edbc645714ac3fd7e591f52ac39f8106495904341770",
+      "dossier_code_sha256": "bf5d72b06a47c744caa3c48326ea4306a46992bfd28499f0faeb574e71dcd18b",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "RunGameZ/CertZ.lean",
+      "source_sha256": "348a75453774bddc80890703fa723d6d35878a3a30db7fb53ffc10b6e1845337",
+      "source_lines": 288,
+      "reader_sha256": "348a75453774bddc80890703fa723d6d35878a3a30db7fb53ffc10b6e1845337",
+      "reader_lines": 288,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "bd07fa93d9511ed042225d16684e346d8550b5fcd7365976a1f2c4b3f4dcb626",
+      "dossier_code_sha256": "d86af1688c43f8e08af021e381d36a509e1c765e3ed485189c0ffa979a9f84f3",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          244,
+          false,
+          "decl_doc"
+        ],
+        [
+          248,
+          false,
+          "decl_doc"
+        ],
+        [
+          250,
+          false,
+          "decl_doc"
+        ],
+        [
+          253,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "RunGameZ/Defs.lean",
+      "source_sha256": "21b91a0a4a0107cd80adc9fd6adf0028c776e854899b7985ade5f87daf204f53",
+      "source_lines": 1144,
+      "reader_sha256": "21b91a0a4a0107cd80adc9fd6adf0028c776e854899b7985ade5f87daf204f53",
+      "reader_lines": 1144,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "e13cabc028b0f7e15c98af78d7f56306d9289ec43efbadb2afc5a7b99a810d05",
+      "dossier_code_sha256": "1f2be2f8922092878a34dc9557314de7e60ad091ac25bb6965c4e132a9a57f3d",
+      "dossier_doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "mod_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          175,
+          false,
+          "decl_doc"
+        ],
+        [
+          215,
+          false,
+          "decl_doc"
+        ],
+        [
+          297,
+          false,
+          "decl_doc"
+        ],
+        [
+          303,
+          false,
+          "mod_doc"
+        ],
+        [
+          303,
+          false,
+          "decl_doc"
+        ],
+        [
+          395,
+          false,
+          "mod_doc"
+        ],
+        [
+          396,
+          false,
+          "decl_doc"
+        ],
+        [
+          399,
+          false,
+          "decl_doc"
+        ],
+        [
+          404,
+          false,
+          "decl_doc"
+        ],
+        [
+          420,
+          false,
+          "decl_doc"
+        ],
+        [
+          460,
+          false,
+          "decl_doc"
+        ],
+        [
+          465,
+          false,
+          "decl_doc"
+        ],
+        [
+          471,
+          false,
+          "decl_doc"
+        ],
+        [
+          491,
+          false,
+          "decl_doc"
+        ],
+        [
+          537,
+          false,
+          "mod_doc"
+        ],
+        [
+          597,
+          false,
+          "decl_doc"
+        ],
+        [
+          674,
+          false,
+          "decl_doc"
+        ],
+        [
+          681,
+          false,
+          "mod_doc"
+        ],
+        [
+          819,
+          false,
+          "decl_doc"
+        ],
+        [
+          828,
+          false,
+          "mod_doc"
+        ],
+        [
+          857,
+          false,
+          "decl_doc"
+        ],
+        [
+          900,
+          false,
+          "decl_doc"
+        ],
+        [
+          907,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "dossier_sha256s": [
+        "e13cabc028b0f7e15c98af78d7f56306d9289ec43efbadb2afc5a7b99a810d05",
+        "e9ebda2b4c69dfa0c38b490d580cce01c1703da88927b69cb300d655e7987854",
+        "42d192dc5a547c034b3c01130007e33fcb515982273dc122dafaf9225208a981"
+      ]
+    },
+    {
+      "path": "RunGameZ/DenseGame.lean",
+      "source_sha256": "fc0da15aa5cbf9ba8aaff73f9f2307ff20267631221d8d0011ee837aefa9bdef",
+      "source_lines": 641,
+      "reader_sha256": "fc0da15aa5cbf9ba8aaff73f9f2307ff20267631221d8d0011ee837aefa9bdef",
+      "reader_lines": 641,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "8f7348bcbae0adc9fa2000111ed630d97ebd82ed7ca1137e2cb4144ce1aa591b",
+      "dossier_code_sha256": "299224065646cee3e2756c1212f7c06bc8c9b784d526416968394dc8976dce3c",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "mod_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          158,
+          false,
+          "mod_doc"
+        ],
+        [
+          203,
+          false,
+          "decl_doc"
+        ],
+        [
+          260,
+          false,
+          "decl_doc"
+        ],
+        [
+          277,
+          false,
+          "decl_doc"
+        ],
+        [
+          395,
+          false,
+          "mod_doc"
+        ],
+        [
+          395,
+          false,
+          "decl_doc"
+        ],
+        [
+          436,
+          false,
+          "decl_doc"
+        ],
+        [
+          516,
+          false,
+          "mod_doc"
+        ],
+        [
+          516,
+          false,
+          "decl_doc"
+        ],
+        [
+          542,
+          false,
+          "decl_doc"
+        ],
+        [
+          546,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "dossier_sha256s": [
+        "8f7348bcbae0adc9fa2000111ed630d97ebd82ed7ca1137e2cb4144ce1aa591b",
+        "ae3e6b697933db166928de8d60b8e1a3fc1a08806b2b5e3a0c3a77ddaa1eab88"
+      ]
+    },
+    {
+      "path": "RunGameZ/FiniteTable3Val.lean",
+      "source_sha256": "4c15ee1cc3845d384477d8df5206fe23858d7e5e775e0f2a46ee9af7fe7027fe",
+      "source_lines": 1439,
+      "reader_sha256": "4c15ee1cc3845d384477d8df5206fe23858d7e5e775e0f2a46ee9af7fe7027fe",
+      "reader_lines": 1439,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "e34995a33906f13e736f512c022666b4888c25c51e61347a21cba46a6c09dc83",
+      "dossier_code_sha256": "b42923a5ccf37e1eacaf96431faf7f2a2a35a6955c2e901d9607a78094561044",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "mod_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "mod_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          123,
+          false,
+          "decl_doc"
+        ],
+        [
+          376,
+          false,
+          "mod_doc"
+        ],
+        [
+          378,
+          false,
+          "decl_doc"
+        ],
+        [
+          416,
+          false,
+          "decl_doc"
+        ],
+        [
+          801,
+          false,
+          "decl_doc"
+        ],
+        [
+          847,
+          false,
+          "decl_doc"
+        ],
+        [
+          884,
+          false,
+          "decl_doc"
+        ],
+        [
+          912,
+          false,
+          "mod_doc"
+        ],
+        [
+          912,
+          false,
+          "decl_doc"
+        ],
+        [
+          922,
+          false,
+          "decl_doc"
+        ],
+        [
+          930,
+          false,
+          "decl_doc"
+        ],
+        [
+          934,
+          false,
+          "decl_doc"
+        ],
+        [
+          937,
+          false,
+          "decl_doc"
+        ],
+        [
+          945,
+          false,
+          "decl_doc"
+        ],
+        [
+          950,
+          false,
+          "decl_doc"
+        ],
+        [
+          954,
+          false,
+          "decl_doc"
+        ],
+        [
+          956,
+          false,
+          "decl_doc"
+        ],
+        [
+          1051,
+          false,
+          "decl_doc"
+        ],
+        [
+          1088,
+          false,
+          "decl_doc"
+        ],
+        [
+          1100,
+          false,
+          "decl_doc"
+        ],
+        [
+          1147,
+          false,
+          "decl_doc"
+        ],
+        [
+          1171,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "RunGameZ/Main.lean",
+      "source_sha256": "fc5e9c367a1aed03240ba8a7b1091a6e18fafb5f8e894ed8162e4c034400b2d6",
+      "source_lines": 60,
+      "reader_sha256": "fc5e9c367a1aed03240ba8a7b1091a6e18fafb5f8e894ed8162e4c034400b2d6",
+      "reader_lines": 60,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "f3be0df6164094bce08550b249db431502f9b7c035a935c3b56138204d2e3623",
+      "dossier_code_sha256": "90e043878960b8fc7541644fa4a300c1e3318e7db95d34bdcc6410fa2207c207",
+      "dossier_doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "RunGameZ/MaxLean.lean",
+      "source_sha256": "4efc4033b0155e0ca0a79fd3413f8332de0672689d72c529182b438d28ebdb8a",
+      "source_lines": 181,
+      "reader_sha256": "4efc4033b0155e0ca0a79fd3413f8332de0672689d72c529182b438d28ebdb8a",
+      "reader_lines": 181,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "aae9139979d5f70e7abd2b6f772ddb44c3b656264af47f8542d4f156dd79877a",
+      "dossier_code_sha256": "096ccc9e29ddd47158b4bae5fdf0f8581104961aaefc7ebebb63ec90c2e7eda5",
+      "dossier_doc_slots": [
+        [
+          21,
+          false,
+          "mod_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "dossier_sha256s": [
+        "aae9139979d5f70e7abd2b6f772ddb44c3b656264af47f8542d4f156dd79877a",
+        "2f43e56457f48a1fa5304df936a5e650be4055b81b21465a03ed6859f0252cc7"
+      ]
+    },
+    {
+      "path": "RunGameZ/MaxLeanKernel.lean",
+      "source_sha256": "6e562deb88b01107ae71a62b8c606c9c2a18b6cc52269f5b796577e5f45442c4",
+      "source_lines": 1433,
+      "reader_sha256": "6e562deb88b01107ae71a62b8c606c9c2a18b6cc52269f5b796577e5f45442c4",
+      "reader_lines": 1433,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "fc7a01dfa35584e90487455507de505d959a534663fdf1a0db094b019b1716ee",
+      "dossier_code_sha256": "a8950e5a76e9fcb2ec063726da71432a2b40f8dff537aae105403b38aa38c5b9",
+      "dossier_doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "mod_doc"
+        ],
+        [
+          198,
+          false,
+          "decl_doc"
+        ],
+        [
+          202,
+          false,
+          "decl_doc"
+        ],
+        [
+          206,
+          false,
+          "decl_doc"
+        ],
+        [
+          212,
+          false,
+          "decl_doc"
+        ],
+        [
+          219,
+          false,
+          "mod_doc"
+        ],
+        [
+          291,
+          false,
+          "decl_doc"
+        ],
+        [
+          303,
+          false,
+          "decl_doc"
+        ],
+        [
+          313,
+          false,
+          "decl_doc"
+        ],
+        [
+          390,
+          false,
+          "decl_doc"
+        ],
+        [
+          468,
+          false,
+          "mod_doc"
+        ],
+        [
+          469,
+          false,
+          "decl_doc"
+        ],
+        [
+          498,
+          false,
+          "mod_doc"
+        ],
+        [
+          499,
+          false,
+          "decl_doc"
+        ],
+        [
+          502,
+          false,
+          "decl_doc"
+        ],
+        [
+          533,
+          false,
+          "decl_doc"
+        ],
+        [
+          538,
+          false,
+          "decl_doc"
+        ],
+        [
+          548,
+          false,
+          "decl_doc"
+        ],
+        [
+          557,
+          false,
+          "decl_doc"
+        ],
+        [
+          563,
+          false,
+          "decl_doc"
+        ],
+        [
+          565,
+          false,
+          "decl_doc"
+        ],
+        [
+          609,
+          false,
+          "decl_doc"
+        ],
+        [
+          659,
+          false,
+          "decl_doc"
+        ],
+        [
+          667,
+          false,
+          "decl_doc"
+        ],
+        [
+          699,
+          false,
+          "mod_doc"
+        ],
+        [
+          700,
+          false,
+          "decl_doc"
+        ],
+        [
+          711,
+          false,
+          "decl_doc"
+        ],
+        [
+          721,
+          false,
+          "decl_doc"
+        ],
+        [
+          725,
+          false,
+          "decl_doc"
+        ],
+        [
+          788,
+          false,
+          "decl_doc"
+        ],
+        [
+          818,
+          false,
+          "decl_doc"
+        ],
+        [
+          1004,
+          false,
+          "decl_doc"
+        ],
+        [
+          1138,
+          false,
+          "decl_doc"
+        ],
+        [
+          1237,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "dossier_sha256s": [
+        "fc7a01dfa35584e90487455507de505d959a534663fdf1a0db094b019b1716ee",
+        "9b311ba4049d32fcbf31e648fa8890cd31d2b5d56b93ca660beea48aa1a66c0d"
+      ]
+    },
+    {
+      "path": "RunGameZ/NormalBase1.lean",
+      "source_sha256": "80e201f07047f15d0cb170502510755a61bdcb3e46840cf6692c2d534c05277c",
+      "source_lines": 881,
+      "reader_sha256": "80e201f07047f15d0cb170502510755a61bdcb3e46840cf6692c2d534c05277c",
+      "reader_lines": 881,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "050ef8da981accc922d02435564a9f18c4a1e8166f4ccb0be4c488b09a4af300",
+      "dossier_code_sha256": "143b423e16c0bc9d9d43753750207506e618d228e2f7d5d4cb7d558f10c33b60",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "mod_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          129,
+          false,
+          "decl_doc"
+        ],
+        [
+          134,
+          false,
+          "decl_doc"
+        ],
+        [
+          144,
+          false,
+          "mod_doc"
+        ],
+        [
+          144,
+          false,
+          "decl_doc"
+        ],
+        [
+          352,
+          false,
+          "decl_doc"
+        ],
+        [
+          554,
+          false,
+          "decl_doc"
+        ],
+        [
+          588,
+          false,
+          "mod_doc"
+        ],
+        [
+          614,
+          false,
+          "decl_doc"
+        ],
+        [
+          620,
+          false,
+          "decl_doc"
+        ],
+        [
+          624,
+          false,
+          "decl_doc"
+        ],
+        [
+          629,
+          false,
+          "mod_doc"
+        ],
+        [
+          629,
+          false,
+          "decl_doc"
+        ],
+        [
+          712,
+          false,
+          "decl_doc"
+        ],
+        [
+          720,
+          false,
+          "decl_doc"
+        ],
+        [
+          745,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "RunGameZ/PaperDraft2.lean",
+      "source_sha256": "ea469f855eda6cd65fd5b44c152aec4a4837afc04589af34cb51226d423e514a",
+      "source_lines": 100,
+      "reader_sha256": "ea469f855eda6cd65fd5b44c152aec4a4837afc04589af34cb51226d423e514a",
+      "reader_lines": 100,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "f0725bffdf1e953ec0c15222f527c00f8371515385631c97bc78c066e8ac54bf",
+      "dossier_code_sha256": "c4e227c6cc4edad391389f40e0c6b336cda59b931a92ca8728b8b0615f90c6d4",
+      "dossier_doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "RunGameZ/PaperDraft6.lean",
+      "source_sha256": "6ec4d55fe6981e020d63131fcc8c717585f678b06656e00a2c17998ca9ef86bd",
+      "source_lines": 178,
+      "reader_sha256": "6ec4d55fe6981e020d63131fcc8c717585f678b06656e00a2c17998ca9ef86bd",
+      "reader_lines": 178,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "3cdc0a919b3cea8ac262fc7b69c80f6a06c767381ebc042d316abf1d7d8f7e29",
+      "dossier_code_sha256": "b044a4cb75bdd7f2c854599fe93098007e15e131ff7ca2e00dfaff7097ec806a",
+      "dossier_doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "RunGameZ/ShardHelpers.lean",
+      "source_sha256": "140887bf610f0de896ef13dfd30a2dd4e904ae4ffae94d3b88faf6b2bebea702",
+      "source_lines": 93,
+      "reader_sha256": "140887bf610f0de896ef13dfd30a2dd4e904ae4ffae94d3b88faf6b2bebea702",
+      "reader_lines": 93,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "1846ac70cbf244c85f5a2780ab1769678588489a4178deb8cab8bdd8bdb691fe",
+      "dossier_code_sha256": "e67bbc8a542ac7895709b7944a3f7c04993fe86e480915766047419903c3dd8d",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "RunGameZ/SharpFinKernel.lean",
+      "source_sha256": "cb59d786c5228ee8dcef06377b3b6179149b94dc96c05c172bb2fd4904a63313",
+      "source_lines": 1583,
+      "reader_sha256": "cb59d786c5228ee8dcef06377b3b6179149b94dc96c05c172bb2fd4904a63313",
+      "reader_lines": 1583,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "fe5b5d0e49349728497791d69c0c86d219fc934087b379fd258e1ebbb87e0c76",
+      "dossier_code_sha256": "2b1f8fb60f0eb3a0567ce541bbeb6c4506ed3026df5dc4ad22c94dbab0348375",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ],
+        [
+          166,
+          false,
+          "mod_doc"
+        ],
+        [
+          166,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ],
+        [
+          171,
+          false,
+          "decl_doc"
+        ],
+        [
+          209,
+          false,
+          "decl_doc"
+        ],
+        [
+          215,
+          false,
+          "decl_doc"
+        ],
+        [
+          368,
+          false,
+          "decl_doc"
+        ],
+        [
+          426,
+          false,
+          "decl_doc"
+        ],
+        [
+          430,
+          false,
+          "decl_doc"
+        ],
+        [
+          434,
+          false,
+          "decl_doc"
+        ],
+        [
+          443,
+          false,
+          "decl_doc"
+        ],
+        [
+          450,
+          false,
+          "decl_doc"
+        ],
+        [
+          506,
+          false,
+          "decl_doc"
+        ],
+        [
+          516,
+          false,
+          "decl_doc"
+        ],
+        [
+          597,
+          false,
+          "mod_doc"
+        ],
+        [
+          599,
+          false,
+          "decl_doc"
+        ],
+        [
+          613,
+          false,
+          "decl_doc"
+        ],
+        [
+          627,
+          false,
+          "decl_doc"
+        ],
+        [
+          908,
+          false,
+          "decl_doc"
+        ],
+        [
+          1114,
+          false,
+          "decl_doc"
+        ],
+        [
+          1288,
+          false,
+          "decl_doc"
+        ],
+        [
+          1388,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "RunGameZ/Verify.lean",
+      "source_sha256": "a1dba228f8525a47477302470a41337d641bfe818a0daa398a8a6cd054bc1d8e",
+      "source_lines": 1135,
+      "reader_sha256": "a1dba228f8525a47477302470a41337d641bfe818a0daa398a8a6cd054bc1d8e",
+      "reader_lines": 1135,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "ce5d3c2aedd561bee2f5c0398b97443cdad3b4ad090d8f653e3da43a49aea702",
+      "dossier_code_sha256": "9cff9dc1ab8b89a697e6fbf17d7830acf5286fb6b89d750b12397200bee19515",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "RunGameZ/VerifyDraft2.lean",
+      "source_sha256": "901b36dc22b11e9c38987aa6190e5f2aae26a3f44bbed968fcb2147dfbc77a6f",
+      "source_lines": 628,
+      "reader_sha256": "901b36dc22b11e9c38987aa6190e5f2aae26a3f44bbed968fcb2147dfbc77a6f",
+      "reader_lines": 628,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "473c7df135ce2054d94260360eaebf2a755e940b5f4071ff7f252a76d335830f",
+      "dossier_code_sha256": "40a1dd5a1aa47c96c00b1f31240457706e34fbcb77f2016b297be70058edf0e9",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "RunGameZ/fidelity.json",
+      "source_sha256": "ed644fd99fcc11b1ffc9b18473db4166b3718b0da19fe8fda8b837dc6555446a",
+      "source_lines": 3016,
+      "reader_sha256": "c1c4e92aa4b8a3d88f175939fca70019879e01ad139aba4baa251bf0f90f1132",
+      "reader_lines": 2471,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
+    },
+    {
+      "path": "RunGameZ/receipt.json",
+      "source_sha256": "8ee4e89159e21409a0c55e126c76db9090f663e42e860c43e1427cca208b62b8",
+      "source_lines": 21149,
+      "reader_sha256": "e1aa21f88991688bcde63a6d80605fe83f36ea474ae9def1de061e0f72f94b92",
+      "reader_lines": 20787,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "6eef668e0823b3668954bf740899a01995c84281e529c7c4259c21b250880d68",
+      "source_lines": 1146,
+      "reader_sha256": "7b2b01d0cdb945fef4477d3b51580e4140b82277268992d502e37ed8ab4ce5d1",
+      "reader_lines": 1140,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}

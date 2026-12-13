@@ -10,10 +10,13 @@ public import RunGameZ.PaperDraft2
 /-!
 # Unified Pure-Kernel Axiom Verification Audit for `RunGameZ` (Version 2)
 
-Prints the Lean 4 kernel axioms used by 100% of public theorems and lemmas
-across all `RunGameZ` modules (`116` core declarations + `313` extension
-extension declarations + `1` version 2 Proposition 2 alignment bundle = `430`
-audited declarations). A clean pure-kernel audit must show ONLY Lean's standard
+Prints the Lean 4 kernel axioms used by 507 explicitly listed public theorems
+and lemmas of the `RunGameZ` library modules (`116` core theorems/lemmas + `313`
+extension theorems/lemmas + `1` early-draft Proposition 2 (current preprint Proposition 5) alignment bundle + `77`
+normal-play base-1 / `SharpFin` finite-deck theorems/lemmas = `507`
+explicitly queried public theorems and lemmas of the `RunGameZ.PaperDraft2`
+interface). Definitions, structures, and the 139 test and witness theorems of
+`RunGameZ/Sanity.lean` are not queried. A clean pure-kernel audit must show ONLY Lean's standard
 axioms (`propext`, `Classical.choice`, `Quot.sound`) or axiom-free proofs —
 NEVER `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom.
 -/
@@ -538,3 +541,88 @@ NEVER `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom.
 
 -- PaperDraft2.lean (1 decl)
 #print axioms RunGameZ.prop_grid_finite_lean_core
+
+-- NormalBase1.lean (30 decls)
+#print axioms RunGameZ.cap1_dead
+#print axioms RunGameZ.cap1_eq_two_mul_cap_add_one
+#print axioms RunGameZ.cap1_pos
+#print axioms RunGameZ.cap1_recurrence
+#print axioms RunGameZ.cap1_anti_left
+#print axioms RunGameZ.cap1_anti_right
+#print axioms RunGameZ.cap1_anti
+#print axioms RunGameZ.cap1_ge_erdos_szekeres
+#print axioms RunGameZ.cap1_6_5_zero_zero
+#print axioms RunGameZ.exists_notMem_of_length_lt_card
+#print axioms RunGameZ.normal_fintype_determinacy
+#print axioms RunGameZ.normal_fin_determinacy
+#print axioms RunGameZ.normal_fin_nil_determinacy
+#print axioms RunGameZ.normalLoss_fin_iff_not_normalWin
+#print axioms RunGameZ.Base1Equiv.symm
+#print axioms RunGameZ.base1Contrib_subset_fiber
+#print axioms RunGameZ.fiber_disjoint_ne
+#print axioms RunGameZ.ncard_biUnion_finset_pairwise
+#print axioms RunGameZ.finset_sum_min_eq
+#print axioms RunGameZ.fiber_append_eq_biUnion
+#print axioms RunGameZ.base1Equiv_step
+#print axioms RunGameZ.base1Equiv_normal_iff
+#print axioms RunGameZ.base1Equiv_nil_fin
+#print axioms RunGameZ.normal_fin_ge_cap1_equiv
+#print axioms RunGameZ.normal_fin_ge_cap1_iff
+#print axioms RunGameZ.normal_6_5_fin_ge_251_iff
+#print axioms RunGameZ.base1Equiv_of_matchesBase1
+#print axioms RunGameZ.matchesBase1_normal_iff
+#print axioms RunGameZ.matchesBase1_nil_fin
+#print axioms RunGameZ.matchesBase1_nil_fin_ge
+
+-- SharpFinKernel.lean (38 decls)
+#print axioms RunGameZ.capSF_dead
+#print axioms RunGameZ.capSF_corner
+#print axioms RunGameZ.capSF_edge_left
+#print axioms RunGameZ.capSF_edge_right
+#print axioms RunGameZ.capSF_recurrence_interior
+#print axioms RunGameZ.capSF_pos_iff
+#print axioms RunGameZ.capSF_recurrence
+#print axioms RunGameZ.capSF_anti_left
+#print axioms RunGameZ.capSF_anti_right
+#print axioms RunGameZ.capSF_anti
+#print axioms RunGameZ.capSF_6_5_zero_zero
+#print axioms RunGameZ.SortedSF.nodup
+#print axioms RunGameZ.lookupSF_eq_of_mem
+#print axioms RunGameZ.lookupSF_eq_zero_of_notMem
+#print axioms RunGameZ.mem_of_lookupSF_pos
+#print axioms RunGameZ.insertSFGo_keys_mem
+#print axioms RunGameZ.insertSFGo_sorted
+#print axioms RunGameZ.insertSF_sorted
+#print axioms RunGameZ.insertSF_bounds
+#print axioms RunGameZ.lookupSF_insertSFGo_ne
+#print axioms RunGameZ.lookupSF_insertSFGo_self
+#print axioms RunGameZ.lookupSF_insertSF
+#print axioms RunGameZ.stepSF_sorted
+#print axioms RunGameZ.stepSF_bounds
+#print axioms RunGameZ.mem_allSFMoves
+#print axioms RunGameZ.checkPTreeSF_node2
+#print axioms RunGameZ.checkPTreeSF_node4
+#print axioms RunGameZ.checkPTreeSF_get?
+#print axioms RunGameZ.matchesSharpFin_not_terminal_step
+#print axioms RunGameZ.matchesSharpFin_exists_second_unused
+#print axioms RunGameZ.matchesSharpFin_stepSF
+#print axioms RunGameZ.matchesSharpFin_forward
+#print axioms RunGameZ.matchesSharpFin_backward
+#print axioms RunGameZ.pOnlySF_sound
+#print axioms RunGameZ.pOnlySF_loss
+#print axioms RunGameZ.pOnlySF_win
+#print axioms RunGameZ.matchesSharpFin_nil_fin
+#print axioms RunGameZ.matchesSharpFin_nil_fin_ge
+
+-- CertNormal65FinShard0..3.lean (4 decls)
+#print axioms RunGameZ.p65FinShard0_valid
+#print axioms RunGameZ.p65FinShard1_valid
+#print axioms RunGameZ.p65FinShard2_valid
+#print axioms RunGameZ.p65FinShard3_valid
+
+-- CertNormal65Fin.lean (5 decls)
+#print axioms RunGameZ.p65Fin_valid
+#print axioms RunGameZ.openFin_normal_6_5_valid
+#print axioms RunGameZ.normal_6_5_fin_ge_90
+#print axioms RunGameZ.normal_6_5_fin_ge_251
+#print axioms RunGameZ.prop_finite_decks_complete

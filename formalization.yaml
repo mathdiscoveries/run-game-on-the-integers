@@ -4,7 +4,18 @@ version: "v0.4"
 project:
   name: "A Card Game That Changes on the Integers: Monotonic Sequence Games on N and Z"
   description: >-
-    Formalizes the monotonic sequence game of Harary, Sagan, and West (1983) and Albert et al. (2009) on arbitrary linear orders and refutes Albert et al.'s Section 6 expectation on N and Z in both normal and misere play. Using an unconditional locally finite block-cap bisimulation, Sharp Half-Lemma S on N (cutting normal (6, 5) cap from 251 to 69), smallest-card lifting in both plays, and sharded P-only bit-packed certificates, proves 4/5 main results in pure-kernel Lean 4.35 + Mathlib (0 sorry, 0 native_decide, standard axioms): misere (5, 4) and normal (6, 5) are N on Q and P on N, Z; misere (6, 4) and normal (7, 5) are N on Q, N and P on Z. Also proves 93/101 grid cells (34/34 Q, 6/9 disagreements), all-Z winning second replies (a = 4..8), and finite decks Fin n (n >= 34, 55) across 184 compared theorems; 8/101 cells stay external and Conjecture 6 stays open (a >= 12). Unrefereed. https://mathdiscoveries.org/results/run-game-on-the-integers
+    Formalizes the monotonic sequence game of Albert et al. (2009) on linear orders in pure-kernel
+    Lean 4.35 + Mathlib (0 sorry in proofs, 0 native_decide, standard axioms). Using
+    dense-order and locally finite block-cap bisimulations, Lemma S, Sharp Half-Lemma S on N
+    (normal (6, 5) cap 69), smallest-card lifting, and sharded P-only certificates, proves 4/5
+    main results refuting the Section 6 expectation on N and Z: misere (5, 4) and normal (6, 5)
+    are N on Q and P on N, Z; misere (6, 4) and normal (7, 5) are N on Q, N and P on Z; plus
+    99/101 grid cells (34/34 Q, 8 Lean-proved disagreements with Q) and all-Z misere (a, 4)
+    winning replies after opening 0 (a = 4..9). For finite decks, base-1 stabilization (cap 251),
+    SharpFin (cap 90), and finite-deck checkers prove the 320-entry n <= 20 three-valued misere
+    table and Fin n wins for misere (5, 4) (n >= 34), (6, 4) (n >= 55), and normal (6, 5)
+    (n >= 90) across 240 compared theorems; 2/101 cells stay external, Conjecture 6 stays open.
+    Unrefereed. https://mathdiscoveries.org/results/run-game-on-the-integers
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -12,7 +23,7 @@ project:
     - "Tyler B. Hughes"
 
 classification:
-  arxiv: ["math.CO", "cs.GT"]
+  arxiv: ["math.CO"]
   msc2020: ["91A46", "05A05", "06A05"]
 
 sources:
@@ -25,17 +36,22 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: >-
-      Companion version 2 preprint. Covers 4/5 headline main results unconditionally in pure-kernel
+      Companion preprint. Covers 4/5 headline main results unconditionally in pure-kernel
       Lean 4 (Theorems 1, 2, 3 and Proposition 4) plus the pure-kernel core of Proposition 5
-      (93/101 extended grid cells including 34/34 on Q and 6/9 disagreements, all-Z second-move
-      winning-reply classification for a = 4..8, and exact large-finite-deck theorems Fin n for
-      n >= 34 and n >= 55; 184 compared theorems in this repository, 430/430 audited public
-      declarations in the companion verification archive). Of the remaining 8/101 grid cells, 4
-      are settled by full-state Python (along with the 320-entry n <= 20 table and bounded a = 9
-      replies) and 4 by archived fingerprint-hashed C++ logs without collision checks (along with
-      all-Z a = 9 gap classes and normal (6, 5) finite decks for n >= 251) in Section 4;
-      Conjecture 6 (period-4 pattern on Z for a >= 12) remains open. Generated and checked by AI systems built and directed by Tyler B. Hughes. No human mathematician has yet
-      refereed the proof.
+      (99/101 extended grid cells including 34/34 on Q and 8 Lean-proved disagreements with Q,
+      8 of 9 in the reported computational grid; complete all-Z second-move winning-reply
+      classification for misere (a, 4) after opening 0 for a = 4..9; the complete 320-entry n <= 20
+      three-valued misere finite-deck table Misere3Win/Misere3Loss/Misere3Draw, base-1
+      normal-play finite-deck stabilization at n >= cap1 a d 0 0, and exact large-finite-deck
+      theorems Fin n for misere (5, 4) (n >= 34), misere (6, 4) (n >= 55), and normal (6, 5)
+      (n >= 90, hence n >= 251); 240 compared theorems in this repository; 1,010 declarations
+      explicitly listed in RunGameZ/Verify.lean axiom-checked). Only 2/101 grid cells remain
+      unformalized due to certificate scale: misere (10, 4) on Z is settled by full-state Python
+      search (pruned P-only DAG has 324,524 P-nodes and 9,460,009 edges), and misere (11, 4) on Z
+      (exact state search exceeded 45,408,256 states / 900.2s on a cloud VM) is supported only as
+      computational evidence by archived fingerprint-hashed C++ logs without collision checks in
+      Section 4; Conjecture 6 (period-4 pattern on Z for a >= 12) remains open. Generated and
+      checked by AI systems. No human mathematician has yet refereed the proof.
   - title: "Monotonic sequence games"
     authors:
       - "Michael H. Albert"
@@ -63,18 +79,59 @@ sources:
     type: paper
     location: "Atti Accad. Peloritana Pericolanti Cl. Sci. Fis. Mat. Nat. 61 (1983), 67-78"
     relationship: background
-    author_endorsement: n/a
-    note: "Harary, Sagan, and West (1983) introduced the monotonic sequence game on finite decks (original journal host gated; bibliographic details and historical attribution verified via CORE abstract and Albert et al. 2009)."
+    note: "Harary, Sagan, and West (1983) introduced the monotonic sequence game on finite decks (original journal host gated; bibliographic details verified via CORE abstract and Albert et al. 2009)."
+  - title: "On an Erdős–Szekeres game"
+    authors:
+      - "L. Pudwell"
+    id: "doi:10.46298/dmtcs.14855"
+    type: paper
+    location: "https://arxiv.org/abs/2411.17875"
+    relationship: background
+    note: "Discrete Math. Theor. Comput. Sci. 27 (2026), no. 1, #6 (doi:10.46298/dmtcs.14855; arXiv:2411.17875; Zbl 1590.05005). Full text read. Reformulation of the misere monotonic sequence game on Q in permutation-pattern form, cited as background in the companion paper."
+  - title: "A combinatorial problem in geometry"
+    authors:
+      - "Paul Erdős"
+      - "George Szekeres"
+    id: "https://www.numdam.org/item/CM_1935__2__463_0/"
+    type: paper
+    location: "Compositio Math. 2 (1935), 463-470"
+    relationship: background
+    note: "Classical Erdos-Szekeres monotone subsequence theorem re-proved in RunGameZ (erdos_szekeres_run) as the termination and finite-deck determinacy foundation."
+  - title: "A permutation avoidance game with reverse replies and monotone traps"
+    authors:
+      - "Henning Ulfarsson"
+    id: "arXiv:2603.16004"
+    type: paper
+    location: "https://arxiv.org/abs/2603.16004"
+    relationship: background
+    note: "Preprint (2026), arXiv:2603.16004. Related impartial permutation-avoidance game cited as background in the companion paper."
+  - title: "Unsolved problems in combinatorial games"
+    authors:
+      - "Richard J. Nowakowski"
+    id: "doi:10.1017/9781009565486.005"
+    type: paper
+    location: "https://doi.org/10.1017/9781009565486.005"
+    relationship: background
+    note: "Games of No Chance 6, MSRI Publications / Cambridge University Press (2025), item C7. Restates Albert et al.'s (2009) monotonic sequence game conjectures for finite decks and Q, cited as background in the companion paper."
 
 status:
   scope: >-
-    All 184 compared theorems in comparator.json (and all RunGameZ modules in this repository)
-    compile cleanly under leanprover/lean4:v4.35.0 with Mathlib, zero sorry, zero native_decide,
-    and only standard axioms [propext, Classical.choice, Quot.sound]; all 430/430 public
-    declarations of the companion manuscript snapshot are axiom-audited in the downloadable
-    verification archive at mathdiscoveries.org. sorry_count does not count the sorry bodies of
-    the statements in Challenge.lean, which Solution.lean proves. Eight of 101 extended grid cells
-    and Conjecture 6 (a >= 12) lie outside Lean.
+    The RunGameZ library and Solution.lean, which proves all 240 compared theorems listed in
+    comparator.json, compile under leanprover/lean4:v4.35.0 with Mathlib. The 1,010 declarations
+    explicitly listed in RunGameZ/Verify.lean (RunGameZ/VerifyDraft2.lean preserves the 507
+    explicitly queried public theorems and lemmas of the RunGameZ.PaperDraft2 interface) (public
+    theorems and lemmas, separate from the library's definitions, structures and inductive types
+    and from RunGameZ/Sanity.lean) were
+    checked with #print axioms: zero sorry, zero native_decide, and only the standard axioms
+    [propext, Classical.choice, Quot.sound]. Challenge.lean intentionally states the compared
+    theorems with sorry placeholders, as the Palomar Comparator interface requires; sorry_count
+    excludes those placeholders, which Solution.lean proves. Comparator checks Solution.lean
+    against Challenge.lean when the package is replayed after submission. Outside Lean: only 2 of
+    101 extended grid cells remain unformalized due to certificate scale (misere (10, 4) on Z is
+    settled by full-state Python search, with a pruned P-only DAG of 324,524 P-nodes / 9,460,009
+    edges; misere (11, 4) on Z exceeded 45,408,256 exact states / 900.2s on a cloud VM and is
+    supported as computational evidence by archived fingerprint-hashed C++ logs without collision
+    checks) and the open Conjecture 6 (a >= 12).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -83,30 +140,38 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI systems built and directed by Tyler B. Hughes"
-      tool_setup: "AI systems produced the proofs and Lean 4.35 formalization; an independent blind cross-family OpenAI Codex audit verified statement fidelity of all 5 Lean-backed claims and the full abstract inventory against the Lean library and companion version 2 manuscript."
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
-        hardware: "local machine"
-      prompting_notes: "Statement-first pure-kernel formalization featuring an unconditional locally finite block-cap bisimulation, Sharp Half-Lemma S on N, and sharded P-only bit-packed kernel checkers."
+        hardware: "cloud VM and local machine"
+      prompting_notes: "Statement-first pure-kernel formalization featuring an unconditional locally finite block-cap bisimulation, Sharp Half-Lemma S on N, a three-valued finite-deck misere engine, and sharded P-only bit-packed kernel checkers."
   spend_usd: "not tracked"
-  notes: "AI systems built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "None on the 4 pure-kernel headline main results (Theorems 1, 2, 3 and Proposition 4). On Proposition 5 (lean_plus_cert), Lean certifies 93/101 grid cells (34/34 Q, 6/9 disagreements), all-Z second-move winning replies for a = 4..8, and large finite decks Fin n (n >= 34 for (5, 4), n >= 55 for (6, 4)); outside Lean, full-state Python covers 4/8 remaining grid cells, the 320-entry n <= 20 table, and bounded a = 9 replies, while archived fingerprint-hashed C++ logs (without collision checks) support 4/8 cells, all-Z a = 9 gap classes, and normal (6, 5) finite decks (n >= 251); Conjecture 6 (a >= 12) remains open."
+  divergences: "None on the 4 pure-kernel headline main results (Theorems 1, 2, 3 and Proposition 4). On Proposition 5 (lean_plus_cert), Lean certifies 99/101 grid cells (34/34 Q, 8 Lean-proved disagreements with Q, 8 of 9 in the reported computational grid), complete all-Z second-move winning replies for misere (a, 4) after opening 0 (a = 4..9), the complete 320-entry n <= 20 three-valued finite-deck misere table (Misere3Win/Misere3Loss/Misere3Draw), unconditional base-1 normal-play finite-deck stabilization (n >= cap1 a d 0 0; cap1 6 5 0 0 = 251), and large finite decks Fin n (n >= 34 for misere (5, 4), n >= 55 for misere (6, 4), and n >= 90, hence n >= 251, for normal (6, 5)); outside Lean, only 2/101 cells remain unformalized due to certificate scale: misere (10, 4) on Z is settled by full-state Python search (pruned P-only DAG has 324,524 P-nodes / 9,460,009 edges), and misere (11, 4) on Z (exact state search exceeded 45,408,256 states / 900.2s on a cloud VM) is supported as computational evidence by archived fingerprint-hashed C++ logs without collision checks; Conjecture 6 (a >= 12) remains open."
 
 review:
   status: agent-reviewed
   reviewers:
-    - "AI review agents directed by Tyler B. Hughes"
+    - "Recorded statement-fidelity assessment and back-translation by AI systems (RunGameZ/fidelity.json)"
   notes: >-
-    All 5 Lean-backed claims (Theorems 1-3, Proposition 4, and Proposition 5's Lean core) and
-    the full abstract inventory passed an independent blind cross-family OpenAI Codex
-    statement-fidelity audit against the Lean library and companion version 2 manuscript,
-    together with axiom verification across all 184 compared theorems in Palomar CI and all
-    430/430 declarations in the companion verification archive. No human mathematician has yet
-    refereed the proof.
+    Checked via lake build, the Lean 4.35 kernel, and RunGameZ/Verify.lean, which checks all
+    1,010 explicitly listed declarations (RunGameZ/VerifyDraft2.lean preserves the 507 explicitly
+    queried public theorems and lemmas of the RunGameZ.PaperDraft2 interface) (zero sorry, zero
+    native_decide, standard axioms only). The 240 compared theorems are
+    packaged for Palomar Comparator, which checks Solution.lean against Challenge.lean after
+    submission. A two-phase statement-fidelity assessment by AI systems compared each of the
+    240 formal theorem statements in Challenge.lean, the 16 definitions they use, and the
+    substantive-premise hypothesis-satisfiability witnesses and definition calibration checks in
+    RunGameZ/Sanity.lean (139 public theorems) against the informal mathematical statements,
+    checking quantifiers, hypotheses, type-class assumptions, natural-number subtraction,
+    concrete decks, and edge cases, with a back-translation of the kernel statements; it graded
+    all 240 exact with no blocking issues (RunGameZ/fidelity.json). This is a recorded automated
+    assessment; the package does not establish the assessors' independence from the statement
+    authors. No human mathematician has yet refereed the proof.
 
 alignment:
   namespace: "RunGameZ"
@@ -845,6 +910,230 @@ alignment:
       status: proved
     - source: "prop_grid_finite_lean_core"
       lean: "RunGameZ.prop_grid_finite_lean_core"
+      module: "Solution"
+      status: proved
+    - source: "cap1_dead"
+      lean: "RunGameZ.cap1_dead"
+      module: "Solution"
+      status: proved
+    - source: "cap1_eq_two_mul_cap_add_one"
+      lean: "RunGameZ.cap1_eq_two_mul_cap_add_one"
+      module: "Solution"
+      status: proved
+    - source: "cap1_pos"
+      lean: "RunGameZ.cap1_pos"
+      module: "Solution"
+      status: proved
+    - source: "cap1_recurrence"
+      lean: "RunGameZ.cap1_recurrence"
+      module: "Solution"
+      status: proved
+    - source: "cap1_anti_left"
+      lean: "RunGameZ.cap1_anti_left"
+      module: "Solution"
+      status: proved
+    - source: "cap1_anti_right"
+      lean: "RunGameZ.cap1_anti_right"
+      module: "Solution"
+      status: proved
+    - source: "cap1_anti"
+      lean: "RunGameZ.cap1_anti"
+      module: "Solution"
+      status: proved
+    - source: "cap1_ge_erdos_szekeres"
+      lean: "RunGameZ.cap1_ge_erdos_szekeres"
+      module: "Solution"
+      status: proved
+    - source: "cap1_6_5_zero_zero"
+      lean: "RunGameZ.cap1_6_5_zero_zero"
+      module: "Solution"
+      status: proved
+    - source: "normal_fintype_determinacy"
+      lean: "RunGameZ.normal_fintype_determinacy"
+      module: "Solution"
+      status: proved
+    - source: "normal_fin_determinacy"
+      lean: "RunGameZ.normal_fin_determinacy"
+      module: "Solution"
+      status: proved
+    - source: "normal_fin_nil_determinacy"
+      lean: "RunGameZ.normal_fin_nil_determinacy"
+      module: "Solution"
+      status: proved
+    - source: "normalLoss_fin_iff_not_normalWin"
+      lean: "RunGameZ.normalLoss_fin_iff_not_normalWin"
+      module: "Solution"
+      status: proved
+    - source: "normal_fin_ge_cap1_equiv"
+      lean: "RunGameZ.normal_fin_ge_cap1_equiv"
+      module: "Solution"
+      status: proved
+    - source: "normal_fin_ge_cap1_iff"
+      lean: "RunGameZ.normal_fin_ge_cap1_iff"
+      module: "Solution"
+      status: proved
+    - source: "normal_6_5_fin_ge_251_iff"
+      lean: "RunGameZ.normal_6_5_fin_ge_251_iff"
+      module: "Solution"
+      status: proved
+    - source: "capSF_dead"
+      lean: "RunGameZ.capSF_dead"
+      module: "Solution"
+      status: proved
+    - source: "capSF_corner"
+      lean: "RunGameZ.capSF_corner"
+      module: "Solution"
+      status: proved
+    - source: "capSF_pos_iff"
+      lean: "RunGameZ.capSF_pos_iff"
+      module: "Solution"
+      status: proved
+    - source: "capSF_recurrence"
+      lean: "RunGameZ.capSF_recurrence"
+      module: "Solution"
+      status: proved
+    - source: "capSF_anti"
+      lean: "RunGameZ.capSF_anti"
+      module: "Solution"
+      status: proved
+    - source: "capSF_6_5_zero_zero"
+      lean: "RunGameZ.capSF_6_5_zero_zero"
+      module: "Solution"
+      status: proved
+    - source: "normal_6_5_fin_ge_90"
+      lean: "RunGameZ.normal_6_5_fin_ge_90"
+      module: "Solution"
+      status: proved
+    - source: "normal_6_5_fin_ge_251"
+      lean: "RunGameZ.normal_6_5_fin_ge_251"
+      module: "Solution"
+      status: proved
+    - source: "prop_finite_decks_complete"
+      lean: "RunGameZ.prop_finite_decks_complete"
+      module: "Solution"
+      status: proved
+    - source: "misere3_iff_misere_of_card_ge"
+      lean: "RunGameZ.misere3_iff_misere_of_card_ge"
+      module: "Solution"
+      status: proved
+    - source: "misere_8_4_N_first_wins"
+      lean: "RunGameZ.misere_8_4_N_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_6_5_Z_first_wins"
+      lean: "RunGameZ.misere_6_5_Z_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_6_5_Z_no_winning_reply"
+      lean: "RunGameZ.misere_6_5_Z_no_winning_reply"
+      module: "Solution"
+      status: proved
+    - source: "misere_6_5_N_first_wins"
+      lean: "RunGameZ.misere_6_5_N_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_9_4_Z_second_wins"
+      lean: "RunGameZ.misere_9_4_Z_second_wins"
+      module: "Solution"
+      status: proved
+    - source: "not_misere_9_4_Z_first_wins"
+      lean: "RunGameZ.not_misere_9_4_Z_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_9_4_N_second_wins"
+      lean: "RunGameZ.misere_9_4_N_second_wins"
+      module: "Solution"
+      status: proved
+    - source: "not_misere_9_4_N_first_wins"
+      lean: "RunGameZ.not_misere_9_4_N_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_10_4_N_first_wins"
+      lean: "RunGameZ.misere_10_4_N_first_wins"
+      module: "Solution"
+      status: proved
+    - source: "misere_9_4_Z_winning_replies"
+      lean: "RunGameZ.misere_9_4_Z_winning_replies"
+      module: "Solution"
+      status: proved
+    - source: "fin3_misere_3_3_le_20"
+      lean: "RunGameZ.fin3_misere_3_3_le_20"
+      module: "Solution"
+      status: proved
+    - source: "fin3_misere_4_3_le_20"
+      lean: "RunGameZ.fin3_misere_4_3_le_20"
+      module: "Solution"
+      status: proved
+    - source: "fin3_misere_5_3_le_20"
+      lean: "RunGameZ.fin3_misere_5_3_le_20"
+      module: "Solution"
+      status: proved
+    - source: "fin3_misere_6_3_le_20"
+      lean: "RunGameZ.fin3_misere_6_3_le_20"
+      module: "Solution"
+      status: proved
+    - source: "fin3_misere_7_3_le_20"
+      lean: "RunGameZ.fin3_misere_7_3_le_20"
+      module: "Solution"
+      status: proved
+    - source: "fin3_misere_8_3_le_20"
+      lean: "RunGameZ.fin3_misere_8_3_le_20"
+      module: "Solution"
+      status: proved
+    - source: "fin3_misere_9_3_le_20"
+      lean: "RunGameZ.fin3_misere_9_3_le_20"
+      module: "Solution"
+      status: proved
+    - source: "fin3_misere_4_4_le_20"
+      lean: "RunGameZ.fin3_misere_4_4_le_20"
+      module: "Solution"
+      status: proved
+    - source: "fin3_misere_5_4_le_20"
+      lean: "RunGameZ.fin3_misere_5_4_le_20"
+      module: "Solution"
+      status: proved
+    - source: "fin3_misere_6_4_le_20"
+      lean: "RunGameZ.fin3_misere_6_4_le_20"
+      module: "Solution"
+      status: proved
+    - source: "fin3_misere_7_4_le_20"
+      lean: "RunGameZ.fin3_misere_7_4_le_20"
+      module: "Solution"
+      status: proved
+    - source: "fin3_misere_8_4_le_20"
+      lean: "RunGameZ.fin3_misere_8_4_le_20"
+      module: "Solution"
+      status: proved
+    - source: "fin3_misere_9_4_le_20"
+      lean: "RunGameZ.fin3_misere_9_4_le_20"
+      module: "Solution"
+      status: proved
+    - source: "fin3_misere_5_5_le_20"
+      lean: "RunGameZ.fin3_misere_5_5_le_20"
+      module: "Solution"
+      status: proved
+    - source: "fin3_misere_6_5_le_20"
+      lean: "RunGameZ.fin3_misere_6_5_le_20"
+      module: "Solution"
+      status: proved
+    - source: "fin3_misere_7_5_le_20"
+      lean: "RunGameZ.fin3_misere_7_5_le_20"
+      module: "Solution"
+      status: proved
+    - source: "prop_fin3_misere_table_le_20"
+      lean: "RunGameZ.prop_fin3_misere_table_le_20"
+      module: "Solution"
+      status: proved
+    - source: "prop_grid_misere_d4_d5_99_of_101"
+      lean: "RunGameZ.prop_grid_misere_d4_d5_99_of_101"
+      module: "Solution"
+      status: proved
+    - source: "prop_second_moves_Z_4_to_9"
+      lean: "RunGameZ.prop_second_moves_Z_4_to_9"
+      module: "Solution"
+      status: proved
+    - source: "prop_grid_finite_draft6_core"
+      lean: "RunGameZ.prop_grid_finite_draft6_core"
       module: "Solution"
       status: proved
 

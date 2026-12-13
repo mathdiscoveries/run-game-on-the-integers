@@ -1,0 +1,2471 @@
+{
+  "schema_version": 2,
+  "target": "RunGameZ",
+  "spec_module": "Challenge",
+  "sources_sha256": "41876bf04367f5c63435afcbe0f91cef8dda2b4606fba966f8ef08f43f85aa5b",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "external_hypotheses": [],
+  "open_problems": [],
+  "claims": [
+    {
+      "claim_id": "thm_misere54",
+      "is_main": true,
+      "informal_statement": "In misère play with (a, d) = (5, 4), the first player wins on ℚ and the second player wins on both ℤ and ℕ: `MisereWin 5 4` holds at the empty position over ℚ, and `MisereLoss 5 4` holds at the empty position over ℤ and at the empty position over ℕ. In normal play with (a, d) = (6, 5), the first player wins on ℚ and the second player wins on ℤ: `NormalWin 6 5` holds at the empty position over ℚ and `NormalLoss 6 5` holds at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.albert_et_al_2009_refuted_full",
+      "lean_statement_sha256": "aebfcbd7be773d5b17995322bcfb7f7da658a32d2dd52b7c56fe144c0c16bb14",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "thm_normal65",
+      "is_main": true,
+      "informal_statement": "In normal play with (a, d) = (6, 5), the first player wins on ℚ and the second player wins on both ℤ and ℕ: `NormalWin 6 5` holds at the empty position over ℚ, and `NormalLoss 6 5` holds at the empty position over ℤ and at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.thm_normal65_complete",
+      "lean_statement_sha256": "73cfe450c4d808c98b428b63c41c2187981b0b74189ff7ced7d8eb3e2efbfce6",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "thm_misere64",
+      "is_main": true,
+      "informal_statement": "In misère play with (a, d) = (6, 4), the first player wins on ℚ and on ℕ, and the second player wins on ℤ: `MisereWin 6 4` holds at the empty position over ℚ and at the empty position over ℕ, and `MisereLoss 6 4` holds at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.thm_misere64_complete",
+      "lean_statement_sha256": "3dd25c14b3af8ece4cc4ff29bb3dc502cf8f05b266814135cbe6e4fa80a3e03f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "prop_normal75",
+      "is_main": true,
+      "informal_statement": "In normal play with (a, d) = (7, 5), the first player wins on ℚ and on ℕ, and the second player wins on ℤ: `NormalWin 7 5` holds at the empty position over ℚ and at the empty position over ℕ, and `NormalLoss 7 5` holds at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.prop_normal75_complete",
+      "lean_statement_sha256": "60951623f7ea630e68ebe3744ab301b3a7708b465aaf98381beabc4aeaf20c4d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "prop_grid_finite_draft6_core",
+      "is_main": true,
+      "informal_statement": "The following eight groups all hold. (i) Misère (a, 3) is N on each of ℚ, ℕ and ℤ for every a = 3, 4, 5, 6, 7, 8, 9, 10 (24 cells). (ii) Normal (a, 3) is N on each of ℚ, ℕ and ℤ for a = 3, 5, 7, 9, and P on each of ℚ, ℕ and ℤ for a = 4, 6, 8, 10 (24 cells). (iii) Normal (a, 4) is N on each of ℚ, ℕ and ℤ for every a = 4, 5, 6, 7, 8 (15 cells). (iv) Normal (5, 5) is N on each of ℚ, ℕ and ℤ; normal (6, 5) is N on ℚ and P on ℕ and on ℤ; normal (7, 5) is N on ℚ and on ℕ and P on ℤ (9 cells). (v) Misère (a, 4) on ℚ is N for every a = 4, 5, 6, 7, 8, 9, 10, 11; misère (a, 4) on ℤ is N for a = 4, P for a = 5, P for a = 6, N for a = 7, N for a = 8 and P for a = 9; misère (a, 4) on ℕ is N for a = 4, P for a = 5, N for a = 6, N for a = 7, N for a = 8, P for a = 9 and N for a = 10; misère (5, 5) is N on each of ℚ, ℕ and ℤ; and misère (6, 5) is N on each of ℚ, ℕ and ℤ (27 cells, bringing the total to 99 of 101 cells; only misère (10, 4) on ℤ and misère (11, 4) on ℤ remain outside Lean). (vi) For every integer x ≠ 0, at the position [0, x] over ℤ: `MisereWin 4 4 [0, x]` holds; if x is one of -4, -3, -2, -1, 1, 2, 3 then `MisereLoss 5 4 [0, x]` holds, and otherwise `MisereWin 5 4 [0, x]` holds; if x ≤ -6 or 6 ≤ x then `MisereLoss 6 4 [0, x]` holds, and otherwise `MisereWin 6 4 [0, x]` holds; `MisereWin 7 4 [0, x]` holds; `MisereWin 8 4 [0, x]` holds; and if x is one of -6, -5, -4, -3, -2, -1, 1, 2, 3 then `MisereLoss 9 4 [0, x]` holds, and otherwise `MisereWin 9 4 [0, x]` holds. (vii) For every natural number n ≥ 34, misère (5, 4) on Fin n is N; for every n ≥ 55, misère (6, 4) on Fin n is N; for every n ≥ 90, normal (6, 5) on Fin n is N; and for every n ≥ 251, normal (6, 5) on Fin n is N. (viii) The complete 320-entry three-valued misère finite-deck table (`Misere3Win` = N, `Misere3Loss` = P, `Misere3Draw` = D) from the empty position on Fin n for n = 1..20 across all 16 pairs (a, d) holds with exact vectors (3, 3): `DDDNNNNNNNNNNNNNNNNN`; (4, 3): `DDDDPNNNNNNNNNNNNNNN`; (5, 3): `DDDDDNPPPNNNNNNNNNNN`; (6, 3): `DDDDDDDNNNNNNNNNNNNN`; (7, 3): `DDDDDDDDPNNNNNNNNNNN`; (8, 3): `DDDDDDDDDNPPNNNNNNNN`; (9, 3): `DDDDDDDDDDDNNNNNNNNN`; (4, 4): `DDDDDNPNNNNNNNNNNNNN`; (5, 4): `DDDDDDDNNNPNNNNNNNNN`; (6, 4): `DDDDDDDDDNPNPPNNNNNN`; (7, 4): `DDDDDDDDDNPNNNNNNNNN`; (8, 4): `DDDDDDDDDDDNNNDNNNNP`; (9, 4): `DDDDDDDDDDDDDNPNPNND`; (5, 5): `DDDDDDDDDDDNPNPNNNNN`; (6, 5): `DDDDDDDDDDDNPNNNPNNN`; (7, 5): `DDDDDDDDDDDNDNPNPNNP`.",
+      "lean_theorem": "RunGameZ.prop_grid_finite_draft6_core",
+      "lean_statement_sha256": "7fa4faad1a3a74789cb8b75f7181180e4c9362c74c453b9ab0b82b7c886593ba",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "hasIncRun_mono_len",
+      "is_main": false,
+      "informal_statement": "For natural numbers a₁ ≤ a₂ and a list r over α, if r has a strictly increasing sublist of length a₂ then it has one of length a₁.",
+      "lean_theorem": "RunGameZ.hasIncRun_mono_len",
+      "lean_statement_sha256": "d0ac47780ebffc7ecc45c3d1d17af75fbe1d9e912f6414bcc4ceacf9407af302",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.hasIncRun_mono_len_nonvacuous"
+    },
+    {
+      "claim_id": "hasDecRun_mono_len",
+      "is_main": false,
+      "informal_statement": "For natural numbers d₁ ≤ d₂ and a list r over α, if r has a strictly decreasing sublist of length d₂ then it has one of length d₁.",
+      "lean_theorem": "RunGameZ.hasDecRun_mono_len",
+      "lean_statement_sha256": "34b39eaf7ee87777b88991a6387ed79a63906083c15a46661c230dc8a128f44c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.hasDecRun_mono_len_nonvacuous"
+    },
+    {
+      "claim_id": "hasIncRun_sublist",
+      "is_main": false,
+      "informal_statement": "For a natural number a and lists r₁ and r₂ over α with r₁ a sublist of r₂, if `HasIncRun a r₁` holds then `HasIncRun a r₂` holds.",
+      "lean_theorem": "RunGameZ.hasIncRun_sublist",
+      "lean_statement_sha256": "132a6300021dd0285123120898d00f7f9c56bdbd62c2657431dee9b0f26b3985",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.hasIncRun_sublist_nonvacuous"
+    },
+    {
+      "claim_id": "hasDecRun_sublist",
+      "is_main": false,
+      "informal_statement": "For a natural number d and lists r₁ and r₂ over α with r₁ a sublist of r₂, if `HasDecRun d r₁` holds then `HasDecRun d r₂` holds.",
+      "lean_theorem": "RunGameZ.hasDecRun_sublist",
+      "lean_statement_sha256": "ee95c7c03593083c06ff0fe348602158193e825ce2d6f48eb1d337780410f02a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.hasDecRun_sublist_nonvacuous"
+    },
+    {
+      "claim_id": "isTerminal_sublist",
+      "is_main": false,
+      "informal_statement": "For natural numbers a and d and lists r₁ and r₂ over α with r₁ a sublist of r₂, if r₁ is terminal for (a, d) then so is r₂.",
+      "lean_theorem": "RunGameZ.isTerminal_sublist",
+      "lean_statement_sha256": "5b37ba4529fbca4209d5efa1f1a0511c2bc8cedacb7c3f646df121761027056f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.isTerminal_sublist_nonvacuous"
+    },
+    {
+      "claim_id": "le_listMax",
+      "is_main": false,
+      "informal_statement": "For a list xs of natural numbers and an entry x of xs, x ≤ `listMax xs`.",
+      "lean_theorem": "RunGameZ.le_listMax",
+      "lean_statement_sha256": "a0c7d7babc7fb8f69f770e04fba5ea27b4f79ed8758fddc9d763eff5bd917b09",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.le_listMax_nonvacuous"
+    },
+    {
+      "claim_id": "listMax_le",
+      "is_main": false,
+      "informal_statement": "For a list xs of natural numbers and a natural number m, if every entry of xs is at most m then `listMax xs` ≤ m.",
+      "lean_theorem": "RunGameZ.listMax_le",
+      "lean_statement_sha256": "ef1f3b65d93273db1b102dcb96a7a252fcbc6bbf87f50fbd2f3ac38c65a6a326",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.listMax_le_nonvacuous"
+    },
+    {
+      "claim_id": "exists_mem_listMax",
+      "is_main": false,
+      "informal_statement": "For a nonempty list xs of natural numbers, `listMax xs` is an entry of xs.",
+      "lean_theorem": "RunGameZ.exists_mem_listMax",
+      "lean_statement_sha256": "b43bf20c54a18082257c9f95291f1b61624449889f26880e5c05636e9ea2f2c5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.exists_mem_listMax_nonvacuous"
+    },
+    {
+      "claim_id": "le_incEnd_of_witness",
+      "is_main": false,
+      "informal_statement": "For lists r and sub over α and a card v in α, if sub is a sublist of r, sub is strictly increasing and every entry of sub is less than v, then the length of sub is at most `incEnd r v`.",
+      "lean_theorem": "RunGameZ.le_incEnd_of_witness",
+      "lean_statement_sha256": "ed28aed61d2604bca4dee671170780b538aa35a0122bff40bb2e65598037c5b9",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.le_incEnd_of_witness_nonvacuous"
+    },
+    {
+      "claim_id": "le_decEnd_of_witness",
+      "is_main": false,
+      "informal_statement": "For lists r and sub over α and a card v in α, if sub is a sublist of r, sub is strictly decreasing and every entry of sub is greater than v, then the length of sub is at most `decEnd r v`.",
+      "lean_theorem": "RunGameZ.le_decEnd_of_witness",
+      "lean_statement_sha256": "e598f42dd59d484e68040834899bfaa55229df6a148d20715b826865e4ea8486",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.le_decEnd_of_witness_nonvacuous"
+    },
+    {
+      "claim_id": "exists_incEnd_witness",
+      "is_main": false,
+      "informal_statement": "For every list r over α and card v in α, there is a sublist sub of r of length exactly `incEnd r v` that is strictly increasing and whose entries are all less than v.",
+      "lean_theorem": "RunGameZ.exists_incEnd_witness",
+      "lean_statement_sha256": "e07904c32f00316707d0ad1917c4c7107aba336197d51ef5e6936cb0cafebda0",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.exists_incEnd_witness_nonvacuous"
+    },
+    {
+      "claim_id": "exists_decEnd_witness",
+      "is_main": false,
+      "informal_statement": "For every list r over α and card v in α, there is a sublist sub of r of length exactly `decEnd r v` that is strictly decreasing and whose entries are all greater than v.",
+      "lean_theorem": "RunGameZ.exists_decEnd_witness",
+      "lean_statement_sha256": "13eeb2aab05ee5ddd348a9e763f76141cec10ca0376cf98d00f30c150a716fad",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.exists_decEnd_witness_nonvacuous"
+    },
+    {
+      "claim_id": "incEnd_mono_card",
+      "is_main": false,
+      "informal_statement": "For a list r over α and cards u ≤ v in α, `incEnd r u` ≤ `incEnd r v`.",
+      "lean_theorem": "RunGameZ.incEnd_mono_card",
+      "lean_statement_sha256": "b30f36c83242f2670a0e566c1cb504fb0a63fc3163386522ddf3485514ed57d4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.incEnd_mono_card_nonvacuous"
+    },
+    {
+      "claim_id": "decEnd_anti_card",
+      "is_main": false,
+      "informal_statement": "For a list r over α and cards u ≤ v in α, `decEnd r v` ≤ `decEnd r u`.",
+      "lean_theorem": "RunGameZ.decEnd_anti_card",
+      "lean_statement_sha256": "5cce203b60b8fd05cf935071bc03bab75fb77b317b7a7bd62a051381cafb9182",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.decEnd_anti_card_nonvacuous"
+    },
+    {
+      "claim_id": "sublist_append_singleton_cases",
+      "is_main": false,
+      "informal_statement": "For any type (no order is used), lists r and sub and an element w, if sub is a sublist of r ++ [w], then either sub is a sublist of r, or sub = sub' ++ [w] for some sublist sub' of r.",
+      "lean_theorem": "RunGameZ.sublist_append_singleton_cases",
+      "lean_statement_sha256": "330aa392c89e092877274a813291ad40916481c0083d4f891e0c9da49f9ccd49",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.sublist_append_singleton_cases_nonvacuous"
+    },
+    {
+      "claim_id": "incEnd_append_singleton",
+      "is_main": false,
+      "informal_statement": "For a list r over α and cards w and v in α, `incEnd (r ++ [w]) v` equals max(`incEnd r v`, `incEnd r w` + 1) when w < v, and equals `incEnd r v` otherwise.",
+      "lean_theorem": "RunGameZ.incEnd_append_singleton",
+      "lean_statement_sha256": "760dddfe9270a5768583262672025c4b69330c203a7b0384feee1ae2fe8f7aaa",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.incEnd_append_singleton_nonvacuous"
+    },
+    {
+      "claim_id": "decEnd_append_singleton",
+      "is_main": false,
+      "informal_statement": "For a list r over α and cards w and v in α, `decEnd (r ++ [w]) v` equals max(`decEnd r v`, `decEnd r w` + 1) when v < w, and equals `decEnd r v` otherwise.",
+      "lean_theorem": "RunGameZ.decEnd_append_singleton",
+      "lean_statement_sha256": "f1b5c29968aaa628056374f193cb9d518f27d04e807da43fe13839640b601830",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.decEnd_append_singleton_nonvacuous"
+    },
+    {
+      "claim_id": "hasIncRun_append_singleton_iff",
+      "is_main": false,
+      "informal_statement": "For a natural number a, a list r over α and a card v in α, r ++ [v] has a strictly increasing sublist of length a if and only if r has one or a ≤ `incEnd r v` + 1.",
+      "lean_theorem": "RunGameZ.hasIncRun_append_singleton_iff",
+      "lean_statement_sha256": "f66923fba4cfcba530f36102bca43432fe34f104c5b03ac4a6afa568905e6de0",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.hasIncRun_append_singleton_iff_nonvacuous"
+    },
+    {
+      "claim_id": "hasDecRun_append_singleton_iff",
+      "is_main": false,
+      "informal_statement": "For a natural number d, a list r over α and a card v in α, r ++ [v] has a strictly decreasing sublist of length d if and only if r has one or d ≤ `decEnd r v` + 1.",
+      "lean_theorem": "RunGameZ.hasDecRun_append_singleton_iff",
+      "lean_statement_sha256": "5a17d6e91c529e3ec8ab8a5a6b4bbb6177806ac95355eedf409516d2a541232a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.hasDecRun_append_singleton_iff_nonvacuous"
+    },
+    {
+      "claim_id": "isTerminal_append_singleton_iff",
+      "is_main": false,
+      "informal_statement": "For natural numbers a and d, a list r over α that is not terminal for (a, d), and a card v in α, r ++ [v] is terminal for (a, d) if and only if a ≤ `incEnd r v` + 1 or d ≤ `decEnd r v` + 1.",
+      "lean_theorem": "RunGameZ.isTerminal_append_singleton_iff",
+      "lean_statement_sha256": "9976cc86aebe4eb24320c98b0a94a5fbdfac9e01f035663664e4bb3f0f699a9b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.isTerminal_append_singleton_iff_nonvacuous"
+    },
+    {
+      "claim_id": "erdos_szekeres_run",
+      "is_main": false,
+      "informal_statement": "For natural numbers a ≥ 1 and d ≥ 1 and a duplicate-free list r over α whose length exceeds (a - 1)(d - 1), r is terminal for (a, d).",
+      "lean_theorem": "RunGameZ.erdos_szekeres_run",
+      "lean_statement_sha256": "07be592bdc748856e814caab8febd10d166a2d21e3a09ced0a594c36de070eb6",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.erdos_szekeres_run_nonvacuous"
+    },
+    {
+      "claim_id": "misere_not_both",
+      "is_main": false,
+      "informal_statement": "For all natural numbers a and d and every list r over α, `MisereWin a d r` and `MisereLoss a d r` do not both hold.",
+      "lean_theorem": "RunGameZ.misere_not_both",
+      "lean_statement_sha256": "4575f18e04622ea81059321e1de392c9a6da097a8e90d9274e68e30929d3d0f9",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.misere_not_both_nonvacuous"
+    },
+    {
+      "claim_id": "not_misereWin_of_misereLoss",
+      "is_main": false,
+      "informal_statement": "For natural numbers a and d and a list r over α, if `MisereLoss a d r` holds then `MisereWin a d r` does not hold.",
+      "lean_theorem": "RunGameZ.not_misereWin_of_misereLoss",
+      "lean_statement_sha256": "2848740c156a76071e9019e5f57b96d05aaf37d92dcd62b657f91a26f00a0a40",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.not_misereWin_of_misereLoss_nonvacuous"
+    },
+    {
+      "claim_id": "misere_determinacy",
+      "is_main": false,
+      "informal_statement": "For natural numbers a ≥ 1 and d ≥ 1 and a duplicate-free list r over α (α need not be infinite), `MisereWin a d r` or `MisereLoss a d r` holds.",
+      "lean_theorem": "RunGameZ.misere_determinacy",
+      "lean_statement_sha256": "42d0071feba1195db1bda88789f9fb7726446f305ca1e7577ffcadccb81eefb4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.misere_determinacy_nonvacuous"
+    },
+    {
+      "claim_id": "misereLoss_iff_not_misereWin",
+      "is_main": false,
+      "informal_statement": "For natural numbers a ≥ 1 and d ≥ 1 and a duplicate-free list r over α, `MisereLoss a d r` holds if and only if `MisereWin a d r` does not hold.",
+      "lean_theorem": "RunGameZ.misereLoss_iff_not_misereWin",
+      "lean_statement_sha256": "cf6e2333ca5eb75adfa30761f35ce8f0cb3524769b4dfe4eedb5224583e93fac",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.misereLoss_iff_not_misereWin_nonvacuous"
+    },
+    {
+      "claim_id": "normal_not_both",
+      "is_main": false,
+      "informal_statement": "For all natural numbers a and d and every list r over α, `NormalWin a d r` and `NormalLoss a d r` do not both hold.",
+      "lean_theorem": "RunGameZ.normal_not_both",
+      "lean_statement_sha256": "9367aebf79129c5ce12a7f4d70be09bee1843c37ceba33e913b729590b5c940b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.normal_not_both_nonvacuous"
+    },
+    {
+      "claim_id": "not_normalWin_of_normalLoss",
+      "is_main": false,
+      "informal_statement": "For natural numbers a and d and a list r over α, if `NormalLoss a d r` holds then `NormalWin a d r` does not hold.",
+      "lean_theorem": "RunGameZ.not_normalWin_of_normalLoss",
+      "lean_statement_sha256": "b5fc8159ffe72b44e9f32014d8c11c3add4029923a2c7dc43692ef0ff267d9cb",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.not_normalWin_of_normalLoss_nonvacuous"
+    },
+    {
+      "claim_id": "normal_determinacy",
+      "is_main": false,
+      "informal_statement": "Let α be an infinite linear order. For natural numbers a ≥ 1 and d ≥ 1 and a duplicate-free list r over α, `NormalWin a d r` or `NormalLoss a d r` holds.",
+      "lean_theorem": "RunGameZ.normal_determinacy",
+      "lean_statement_sha256": "89dba53ed8c87034708362d7c8d4c2f27de591b6d8e961820c84af8996b7c59c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.normal_determinacy_nonvacuous"
+    },
+    {
+      "claim_id": "normalLoss_iff_not_normalWin",
+      "is_main": false,
+      "informal_statement": "Let α be an infinite linear order. For natural numbers a ≥ 1 and d ≥ 1 and a duplicate-free list r over α, `NormalLoss a d r` holds if and only if `NormalWin a d r` does not hold.",
+      "lean_theorem": "RunGameZ.normalLoss_iff_not_normalWin",
+      "lean_statement_sha256": "f7c815bb175757ff6e773ca8b4a69efd303fd0de4a2872cd285c1e0543ac07ad",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.normalLoss_iff_not_normalWin_nonvacuous"
+    },
+    {
+      "claim_id": "exists_gt_all",
+      "is_main": false,
+      "informal_statement": "Let α be a nonempty linear order with no greatest element. For every list s over α there is y in α with w < y for every entry w of s.",
+      "lean_theorem": "RunGameZ.exists_gt_all",
+      "lean_statement_sha256": "dd637f16824e8de2859589179187e639a8221202f840c380b3d2b339b17ccee8",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.exists_gt_all_nonvacuous"
+    },
+    {
+      "claim_id": "exists_lt_all",
+      "is_main": false,
+      "informal_statement": "Let α be a nonempty linear order with no least element. For every list s over α there is y in α with y < w for every entry w of s.",
+      "lean_theorem": "RunGameZ.exists_lt_all",
+      "lean_statement_sha256": "0d2bb95a5c53fdb2bcfcf96fdb670e0ee4ec08af0c06f26db2e28ecec3406ebb",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.exists_lt_all_nonvacuous"
+    },
+    {
+      "claim_id": "noMinMax_exists_term_of_pred_term",
+      "is_main": false,
+      "informal_statement": "Let α be a nonempty linear order with no least and no greatest element. For natural numbers a ≥ 2 and d ≥ 2 and a list s over α that is terminal for (a - 1, d - 1), there is a card y ∉ s such that s ++ [y] is terminal for (a, d).",
+      "lean_theorem": "RunGameZ.noMinMax_exists_term_of_pred_term",
+      "lean_statement_sha256": "44d2095fa636992f93dc8cf458c986de4c04ce82966f97aec6604b0638842bff",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.noMinMax_exists_term_of_pred_term_nonvacuous"
+    },
+    {
+      "claim_id": "not_terminal_of_not_pred_terminal_append",
+      "is_main": false,
+      "informal_statement": "For natural numbers a ≥ 2 and d ≥ 2, a list r over α that is not terminal for (a - 1, d - 1), and any card x in α, r ++ [x] is not terminal for (a, d).",
+      "lean_theorem": "RunGameZ.not_terminal_of_not_pred_terminal_append",
+      "lean_statement_sha256": "b5c3d4d668e73cd874fa52315168a279fe35a026b93c0fff1d84698a0a32112c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.not_terminal_of_not_pred_terminal_append_nonvacuous"
+    },
+    {
+      "claim_id": "normal_iff_misere_of_noMinMax",
+      "is_main": false,
+      "informal_statement": "Let α be a nonempty linear order with no least and no greatest element. For natural numbers a ≥ 2 and d ≥ 2 and a duplicate-free list r over α that is not terminal for (a - 1, d - 1): `NormalWin a d r` holds if and only if `MisereWin (a - 1) (d - 1) r` holds, and `NormalLoss a d r` holds if and only if `MisereLoss (a - 1) (d - 1) r` holds.",
+      "lean_theorem": "RunGameZ.normal_iff_misere_of_noMinMax",
+      "lean_statement_sha256": "0134284c23dd15d48a0b698e9cac5eae3bece20df69f822fe008e6de3352072a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.normal_iff_misere_of_noMinMax_nonvacuous"
+    },
+    {
+      "claim_id": "normal_iff_misere_nil",
+      "is_main": false,
+      "informal_statement": "Let α be a nonempty linear order with no least and no greatest element. For natural numbers a ≥ 2 and d ≥ 2, at the empty position over α, `NormalWin a d []` holds if and only if `MisereWin (a - 1) (d - 1) []` holds, and `NormalLoss a d []` holds if and only if `MisereLoss (a - 1) (d - 1) []` holds.",
+      "lean_theorem": "RunGameZ.normal_iff_misere_nil",
+      "lean_statement_sha256": "33c68b93fd048c989ca4b29ba1703aa82ba9f9cc8f2960f2f7504b69d97a47cf",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.normal_iff_misere_nil_nonvacuous"
+    },
+    {
+      "claim_id": "misere_k_2_even_win",
+      "is_main": false,
+      "informal_statement": "Let α be a nonempty linear order with no greatest element. For every even natural number k ≥ 2, `MisereWin k 2 []` holds over α.",
+      "lean_theorem": "RunGameZ.misere_k_2_even_win",
+      "lean_statement_sha256": "524848c740393ab5c2c4fc70dd7ad76cf02899a8aed50dddb6b98ed6ff2c2388",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.misere_k_2_even_win_nonvacuous"
+    },
+    {
+      "claim_id": "misere_k_2_odd_loss",
+      "is_main": false,
+      "informal_statement": "Let α be a nonempty linear order with no greatest element. For every odd natural number k ≥ 1, `MisereLoss k 2 []` holds over α.",
+      "lean_theorem": "RunGameZ.misere_k_2_odd_loss",
+      "lean_statement_sha256": "13990f9ed26d0b33ce5d14c5a4fda67f2c6ebb10683c8706cbad018197588f3c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.misere_k_2_odd_loss_nonvacuous"
+    },
+    {
+      "claim_id": "normal_a_3_odd_win",
+      "is_main": false,
+      "informal_statement": "Let α be a nonempty linear order with no least and no greatest element. For every odd natural number a ≥ 3, `NormalWin a 3 []` holds over α.",
+      "lean_theorem": "RunGameZ.normal_a_3_odd_win",
+      "lean_statement_sha256": "c7a9cd716551b49c129bff3db550e34265aa8fdaa37c2ba06956a00174e56934",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.normal_a_3_odd_win_nonvacuous"
+    },
+    {
+      "claim_id": "normal_a_3_even_loss",
+      "is_main": false,
+      "informal_statement": "Let α be a nonempty linear order with no least and no greatest element. For every even natural number a ≥ 2, `NormalLoss a 3 []` holds over α.",
+      "lean_theorem": "RunGameZ.normal_a_3_even_loss",
+      "lean_statement_sha256": "01bceedf4920200554254d2ad891282d81f23ad21e7458c3e33be383e1ae565a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.normal_a_3_even_loss_nonvacuous"
+    },
+    {
+      "claim_id": "exists_between_list_lt",
+      "is_main": false,
+      "informal_statement": "Let α be a densely ordered linear order with no least element. For every list r over α and every v in α, there is u in α with u < v such that every entry w of r with w < v satisfies w < u.",
+      "lean_theorem": "RunGameZ.exists_between_list_lt",
+      "lean_statement_sha256": "fcc360d64dfa3d7a7679f1a76be8b68d83b31f216ec96110d22ff15c1298f2e2",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.exists_between_list_lt_nonvacuous"
+    },
+    {
+      "claim_id": "exists_between_list_gt",
+      "is_main": false,
+      "informal_statement": "Let α be a densely ordered linear order with no greatest element. For every list r over α and every v in α, there is u in α with v < u such that every entry w of r with v < w satisfies u < w.",
+      "lean_theorem": "RunGameZ.exists_between_list_gt",
+      "lean_statement_sha256": "5b846fbcc0832f8604a7b65f5723eff9aa40c9a1f1403e893ee22572a9edafaa",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.exists_between_list_gt_nonvacuous"
+    },
+    {
+      "claim_id": "cap_dead",
+      "is_main": false,
+      "informal_statement": "For natural numbers a, d, f and g, if it is not the case that both f + 1 < a and g + 1 < d, then `cap a d f g = 0`.",
+      "lean_theorem": "RunGameZ.cap_dead",
+      "lean_statement_sha256": "7c578803d6bef43bb824c6ef3ef8a8229d55b71841154b6d2eb5d7b91a3a515d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.cap_dead_nonvacuous"
+    },
+    {
+      "claim_id": "cap_pos",
+      "is_main": false,
+      "informal_statement": "For natural numbers a, d, f and g with f + 1 < a and g + 1 < d, 1 ≤ `cap a d f g`.",
+      "lean_theorem": "RunGameZ.cap_pos",
+      "lean_statement_sha256": "33c777aa5a43a586dbf1f0a9106dc232fc8d8f8eaf19f6d7076867dc7571741d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.cap_pos_nonvacuous"
+    },
+    {
+      "claim_id": "cap_pos_iff",
+      "is_main": false,
+      "informal_statement": "For natural numbers a, d, f and g, 1 ≤ `cap a d f g` if and only if f + 1 < a and g + 1 < d.",
+      "lean_theorem": "RunGameZ.cap_pos_iff",
+      "lean_statement_sha256": "c766613d57a017f6230dbe714ae7f9435abf6db57e7398d39217bee50a87a0c6",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.cap_pos_iff_nonvacuous"
+    },
+    {
+      "claim_id": "cap_recurrence",
+      "is_main": false,
+      "informal_statement": "For natural numbers a, d, f and g with f + 1 < a and g + 1 < d, `cap a d f g` = `cap a d (f + 1) g` + `cap a d f (g + 1)` + 1.",
+      "lean_theorem": "RunGameZ.cap_recurrence",
+      "lean_statement_sha256": "7c148c1ddc7697b3d5d2c18ba0b334212ed3fd9b1aad1bdd754a9752f636ab66",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.cap_recurrence_nonvacuous"
+    },
+    {
+      "claim_id": "cap_anti_left",
+      "is_main": false,
+      "informal_statement": "For all natural numbers a, d, f and g, `cap a d (f + 1) g` ≤ `cap a d f g`.",
+      "lean_theorem": "RunGameZ.cap_anti_left",
+      "lean_statement_sha256": "9bf41902c67d5aa6001821f176f4de5f6c15cf429df2e4f8b66733aebf0e1a78",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.cap_anti_left_nonvacuous"
+    },
+    {
+      "claim_id": "cap_anti_right",
+      "is_main": false,
+      "informal_statement": "For all natural numbers a, d, f and g, `cap a d f (g + 1)` ≤ `cap a d f g`.",
+      "lean_theorem": "RunGameZ.cap_anti_right",
+      "lean_statement_sha256": "a4c639b63bb2c8df32761346d68ecd608b8374cb1a9f3084089b5239aca4069d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.cap_anti_right_nonvacuous"
+    },
+    {
+      "claim_id": "cap_anti",
+      "is_main": false,
+      "informal_statement": "For natural numbers a, d, f₁, g₁, f₂ and g₂ with f₁ ≤ f₂ and g₁ ≤ g₂, `cap a d f₂ g₂` ≤ `cap a d f₁ g₁`.",
+      "lean_theorem": "RunGameZ.cap_anti",
+      "lean_statement_sha256": "a22263c5a1cd700add30bf04935eb504422b6e790be142c7887bf2772d59771e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.cap_anti_nonvacuous"
+    },
+    {
+      "claim_id": "hasIncRun_zero_cons_shift",
+      "is_main": false,
+      "informal_statement": "For a natural number a and a list s of natural numbers, the list [0, s₁ + 1, ..., s_m + 1] has a strictly increasing sublist of length a + 1 if and only if s has one of length a.",
+      "lean_theorem": "RunGameZ.hasIncRun_zero_cons_shift",
+      "lean_statement_sha256": "b85feedcca0d654ab215953b01ee81a4e5bdfdceaa18477dee15bcfc51efa7a2",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.hasIncRun_zero_cons_shift_nonvacuous"
+    },
+    {
+      "claim_id": "hasDecRun_zero_cons_shift",
+      "is_main": false,
+      "informal_statement": "For a natural number d ≥ 2 and a list s of natural numbers, the list [0, s₁ + 1, ..., s_m + 1] has a strictly decreasing sublist of length d if and only if s has one of length d.",
+      "lean_theorem": "RunGameZ.hasDecRun_zero_cons_shift",
+      "lean_statement_sha256": "909765ef080ea9616a8a8326d023adbafbeb3e3ab9dec52a620ae77154b6c6da",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.hasDecRun_zero_cons_shift_nonvacuous"
+    },
+    {
+      "claim_id": "isTerminal_zero_cons_shift",
+      "is_main": false,
+      "informal_statement": "For natural numbers a and d with d ≥ 2 and a list s of natural numbers, the list [0, s₁ + 1, ..., s_m + 1] is terminal for (a + 1, d) if and only if s is terminal for (a, d).",
+      "lean_theorem": "RunGameZ.isTerminal_zero_cons_shift",
+      "lean_statement_sha256": "8f584fc49a53d290e735d9ab2d53ff7335a7e8fbdd73cf4b31502989d6de4a9c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.isTerminal_zero_cons_shift_nonvacuous"
+    },
+    {
+      "claim_id": "misere_shift_zero_cons",
+      "is_main": false,
+      "informal_statement": "For natural numbers a and d with d ≥ 2: for every list s of natural numbers, if `MisereWin a d s` holds then `MisereWin (a + 1) d [0, s₁ + 1, ..., s_m + 1]` holds; and for every list s of natural numbers, if `MisereLoss a d s` holds then `MisereLoss (a + 1) d [0, s₁ + 1, ..., s_m + 1]` holds.",
+      "lean_theorem": "RunGameZ.misere_shift_zero_cons",
+      "lean_statement_sha256": "3f1c75ad0e25bfe875d6fd72336488c0d209867c5ce9f6338c01106c6fa2d9d4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.misere_shift_zero_cons_nonvacuous"
+    },
+    {
+      "claim_id": "nat_misere_lift",
+      "is_main": false,
+      "informal_statement": "For natural numbers a ≥ 1 and d ≥ 2, if misère (a, d) on ℕ is P (`MisereLoss a d []` over ℕ), then misère (a + 1, d) on ℕ is N (`MisereWin (a + 1) d []` over ℕ).",
+      "lean_theorem": "RunGameZ.nat_misere_lift",
+      "lean_statement_sha256": "4bb33f1ef65b9b9fbab1f323fa8e7b7ee2b16ec692c09f366d6ec237790c7187",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.nat_misere_lift_nonvacuous"
+    },
+    {
+      "claim_id": "misere_3_3_Z_0_1_neg1_all_term",
+      "is_main": false,
+      "informal_statement": "For every integer x other than 0, 1 and -1, the list of integers [0, 1, -1, x] is terminal for (3, 3).",
+      "lean_theorem": "RunGameZ.misere_3_3_Z_0_1_neg1_all_term",
+      "lean_statement_sha256": "bb1846fc84c480989786c3c483e049918926437e1d1ff706cbf9d22b4b4f8eff",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.misere_3_3_Z_0_1_neg1_all_term_nonvacuous"
+    },
+    {
+      "claim_id": "misere_3_3_Q_0_1_neg1_half_safe",
+      "is_main": false,
+      "informal_statement": "The list of rationals [0, 1, -1, 1/2] is not terminal for (3, 3).",
+      "lean_theorem": "RunGameZ.misere_3_3_Q_0_1_neg1_half_safe",
+      "lean_statement_sha256": "10bebd44bbee455f630a0eab676d77244931de879ca356209fe8ecda3bc4299a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_3_3_Z_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (3, 3) play on ℤ, the first player wins: `MisereWin 3 3` holds at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.misere_3_3_Z_first_wins",
+      "lean_statement_sha256": "582ff77aeed9be6b1f87a2c3911baaa68a33f6ac915823679ff6ce6fb8775508",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_shift_zero_cons",
+      "is_main": false,
+      "informal_statement": "For natural numbers a and d with d ≥ 2: for every list s of natural numbers, if `NormalWin a d s` holds then `NormalWin (a + 1) d [0, s₁ + 1, ..., s_m + 1]` holds; and for every list s of natural numbers, if `NormalLoss a d s` holds then `NormalLoss (a + 1) d [0, s₁ + 1, ..., s_m + 1]` holds.",
+      "lean_theorem": "RunGameZ.normal_shift_zero_cons",
+      "lean_statement_sha256": "9e6886ab5e3cebe04b4599182ef1f25f8fb82469c39916e424cf4b9932c405be",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.normal_shift_zero_cons_nonvacuous"
+    },
+    {
+      "claim_id": "nat_normal_lift",
+      "is_main": false,
+      "informal_statement": "For natural numbers a ≥ 1 and d ≥ 2, if normal (a, d) on ℕ is P (`NormalLoss a d []` over ℕ), then normal (a + 1, d) on ℕ is N (`NormalWin (a + 1) d []` over ℕ).",
+      "lean_theorem": "RunGameZ.nat_normal_lift",
+      "lean_statement_sha256": "43ad4e65692507ca4b35362ffa435838eb7ee8003a1c27d7ce6600090656bcb3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.nat_normal_lift_nonvacuous"
+    },
+    {
+      "claim_id": "hasIncRun_map_add",
+      "is_main": false,
+      "informal_statement": "For a natural number a, an integer c and a list r of integers, the list [r₁ + c, ..., r_m + c] has a strictly increasing sublist of length a if and only if r has one.",
+      "lean_theorem": "RunGameZ.hasIncRun_map_add",
+      "lean_statement_sha256": "d3a923daf3182312f6fcd24861c00050d3affa6a1b54e1b2a82c1772fdde5220",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.hasIncRun_map_add_nonvacuous"
+    },
+    {
+      "claim_id": "hasDecRun_map_add",
+      "is_main": false,
+      "informal_statement": "For a natural number d, an integer c and a list r of integers, the list [r₁ + c, ..., r_m + c] has a strictly decreasing sublist of length d if and only if r has one.",
+      "lean_theorem": "RunGameZ.hasDecRun_map_add",
+      "lean_statement_sha256": "7afae738d43440c807ca3fcd4a896beced5497c2c17ea3b8ea7b8640728ec808",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.hasDecRun_map_add_nonvacuous"
+    },
+    {
+      "claim_id": "isTerminal_map_add",
+      "is_main": false,
+      "informal_statement": "For natural numbers a and d, an integer c and a list r of integers, the list [r₁ + c, ..., r_m + c] is terminal for (a, d) if and only if r is.",
+      "lean_theorem": "RunGameZ.isTerminal_map_add",
+      "lean_statement_sha256": "544409cbf8ab85cc39ffc09a8555d5139df8798a989a28d5c2b551abe2f13712",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.isTerminal_map_add_nonvacuous"
+    },
+    {
+      "claim_id": "misere_translate_int",
+      "is_main": false,
+      "informal_statement": "For natural numbers a and d and an integer c: for every list r of integers, if `MisereWin a d r` holds then `MisereWin a d [r₁ + c, ..., r_m + c]` holds; and for every list r of integers, if `MisereLoss a d r` holds then `MisereLoss a d [r₁ + c, ..., r_m + c]` holds.",
+      "lean_theorem": "RunGameZ.misere_translate_int",
+      "lean_statement_sha256": "56780265e0a7e2b024077509463eeb4b8a313db3097844f42c514d32ab9cf215",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.misere_translate_int_nonvacuous"
+    },
+    {
+      "claim_id": "misereWin_nil_iff_misereLoss_singleton_zero",
+      "is_main": false,
+      "informal_statement": "For natural numbers a ≥ 2 and d ≥ 2, over ℤ, `MisereWin a d []` holds if and only if `MisereLoss a d [0]` holds.",
+      "lean_theorem": "RunGameZ.misereWin_nil_iff_misereLoss_singleton_zero",
+      "lean_statement_sha256": "66a61aa4124d5a74128d518575ab36e088c1d7fa44bec874b09ccdafcffbe99f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.misereWin_nil_iff_misereLoss_singleton_zero_nonvacuous"
+    },
+    {
+      "claim_id": "misere_no_winning_reply_of_win",
+      "is_main": false,
+      "informal_statement": "For natural numbers a ≥ 3 and d ≥ 3, if `MisereWin a d []` holds over ℤ, then for every integer x ≠ 0, `MisereWin a d [0, x]` holds over ℤ.",
+      "lean_theorem": "RunGameZ.misere_no_winning_reply_of_win",
+      "lean_statement_sha256": "52029436851b7cdc1b682dfbc1bf8344135929ea24e4cb254f5b098ef6453e92",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.misere_no_winning_reply_of_win_nonvacuous"
+    },
+    {
+      "claim_id": "misere_5_4_Q_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (5, 4) play on ℚ, the first player wins: `MisereWin 5 4` holds at the empty position over ℚ.",
+      "lean_theorem": "RunGameZ.misere_5_4_Q_first_wins",
+      "lean_statement_sha256": "0e644fb9b845c99b53cf55963489d1e787457e5be86fa2611094fe9b7f5731a9",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_6_5_Q_first_wins",
+      "is_main": false,
+      "informal_statement": "In normal (6, 5) play on ℚ, the first player wins: `NormalWin 6 5` holds at the empty position over ℚ.",
+      "lean_theorem": "RunGameZ.normal_6_5_Q_first_wins",
+      "lean_statement_sha256": "e36f06829fd4a390e8ea8328cfb07f006888ca3acfb7d9ace9fb084e394715c3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_5_4_Z_second_wins",
+      "is_main": false,
+      "informal_statement": "In misère (5, 4) play on ℤ, the second player wins: `MisereLoss 5 4` holds at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.misere_5_4_Z_second_wins",
+      "lean_statement_sha256": "8b2ee608f87019df0ae8615db0997a0d45a51561e5fedaaeb7df6611915f46d4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "not_misere_5_4_Z_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (5, 4) play on ℤ, the first player has no winning strategy: `MisereWin 5 4` does not hold at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.not_misere_5_4_Z_first_wins",
+      "lean_statement_sha256": "890b076a390ccfa3b847e3d7e6d86913aa28a83fc143f39c0ed865a6994382b9",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_6_5_Z_second_wins",
+      "is_main": false,
+      "informal_statement": "In normal (6, 5) play on ℤ, the second player wins: `NormalLoss 6 5` holds at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.normal_6_5_Z_second_wins",
+      "lean_statement_sha256": "3ce3d24ea03c8ffc540b7dfd8fecbc9d886be62d9217e6cdbdce71a7896cf837",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "not_normal_6_5_Z_first_wins",
+      "is_main": false,
+      "informal_statement": "In normal (6, 5) play on ℤ, the first player has no winning strategy: `NormalWin 6 5` does not hold at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.not_normal_6_5_Z_first_wins",
+      "lean_statement_sha256": "774f8d6e24520b17ccf64124e1da9292fae701d3c4e46026961b1e65be70c435",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_5_4_N_second_wins",
+      "is_main": false,
+      "informal_statement": "In misère (5, 4) play on ℕ, the second player wins: `MisereLoss 5 4` holds at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.misere_5_4_N_second_wins",
+      "lean_statement_sha256": "8b2ee608f87019df0ae8615db0997a0d45a51561e5fedaaeb7df6611915f46d4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "not_misere_5_4_N_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (5, 4) play on ℕ, the first player has no winning strategy: `MisereWin 5 4` does not hold at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.not_misere_5_4_N_first_wins",
+      "lean_statement_sha256": "890b076a390ccfa3b847e3d7e6d86913aa28a83fc143f39c0ed865a6994382b9",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_6_4_N_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (6, 4) play on ℕ, the first player wins: `MisereWin 6 4` holds at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.misere_6_4_N_first_wins",
+      "lean_statement_sha256": "58b0698269c1c2a081744407084663742670e81656a1e834c744fc2b8a19e650",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "albert_et_al_2009_refuted",
+      "is_main": false,
+      "informal_statement": "Misère (5, 4) on ℚ is N and misère (5, 4) on ℤ is not N (`MisereWin 5 4 []` holds over ℚ and fails over ℤ); and normal (6, 5) on ℚ is N and normal (6, 5) on ℤ is not N (`NormalWin 6 5 []` holds over ℚ and fails over ℤ).",
+      "lean_theorem": "RunGameZ.albert_et_al_2009_refuted",
+      "lean_statement_sha256": "7228fb18cf99826c3d9f2823ff72b40546a9db876de76d5f210bf80a9ee125a3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_5_4_and_6_4_N_contrast",
+      "is_main": false,
+      "informal_statement": "Misère (5, 4) on ℕ is P (`MisereLoss 5 4 []` over ℕ) and misère (6, 4) on ℕ is N (`MisereWin 6 4 []` over ℕ).",
+      "lean_theorem": "RunGameZ.misere_5_4_and_6_4_N_contrast",
+      "lean_statement_sha256": "894dcd6d32479c86297f66d4752858c8e509577c7cc3bdb88a1d0a0895fbff97",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_6_4_Q_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (6, 4) play on ℚ, the first player wins: `MisereWin 6 4` holds at the empty position over ℚ.",
+      "lean_theorem": "RunGameZ.misere_6_4_Q_first_wins",
+      "lean_statement_sha256": "58b0698269c1c2a081744407084663742670e81656a1e834c744fc2b8a19e650",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_7_5_Q_first_wins",
+      "is_main": false,
+      "informal_statement": "In normal (7, 5) play on ℚ, the first player wins: `NormalWin 7 5` holds at the empty position over ℚ.",
+      "lean_theorem": "RunGameZ.normal_7_5_Q_first_wins",
+      "lean_statement_sha256": "2b2802653e6d2622da415d0309c7ae60b080338e3ce9f9a83db8cde2d144c88c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_6_4_Z_second_wins",
+      "is_main": false,
+      "informal_statement": "In misère (6, 4) play on ℤ, the second player wins: `MisereLoss 6 4` holds at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.misere_6_4_Z_second_wins",
+      "lean_statement_sha256": "883c9e4405a7510ea9472b1758546ebe29dfae4b7c5ad502a107abeece70d6c3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "not_misere_6_4_Z_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (6, 4) play on ℤ, the first player has no winning strategy: `MisereWin 6 4` does not hold at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.not_misere_6_4_Z_first_wins",
+      "lean_statement_sha256": "d1d1cd5c3d38c4e524ea80f1a59c43404c241aa13eacc06c9ad02c89c01ad6d0",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_7_5_Z_second_wins",
+      "is_main": false,
+      "informal_statement": "In normal (7, 5) play on ℤ, the second player wins: `NormalLoss 7 5` holds at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.normal_7_5_Z_second_wins",
+      "lean_statement_sha256": "78cc22661b6b64bd08f849ff34cefabc2d4bced28a78b879e685ed1d9b375f90",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "not_normal_7_5_Z_first_wins",
+      "is_main": false,
+      "informal_statement": "In normal (7, 5) play on ℤ, the first player has no winning strategy: `NormalWin 7 5` does not hold at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.not_normal_7_5_Z_first_wins",
+      "lean_statement_sha256": "32a6e4091647f81bea94dc272011e0ff19efa90b73e184dd42a3d61f73413b8a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_6_5_N_second_wins",
+      "is_main": false,
+      "informal_statement": "In normal (6, 5) play on ℕ, the second player wins: `NormalLoss 6 5` holds at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.normal_6_5_N_second_wins",
+      "lean_statement_sha256": "3ce3d24ea03c8ffc540b7dfd8fecbc9d886be62d9217e6cdbdce71a7896cf837",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "not_normal_6_5_N_first_wins",
+      "is_main": false,
+      "informal_statement": "In normal (6, 5) play on ℕ, the first player has no winning strategy: `NormalWin 6 5` does not hold at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.not_normal_6_5_N_first_wins",
+      "lean_statement_sha256": "774f8d6e24520b17ccf64124e1da9292fae701d3c4e46026961b1e65be70c435",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_7_5_N_first_wins",
+      "is_main": false,
+      "informal_statement": "In normal (7, 5) play on ℕ, the first player wins: `NormalWin 7 5` holds at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.normal_7_5_N_first_wins",
+      "lean_statement_sha256": "2b2802653e6d2622da415d0309c7ae60b080338e3ce9f9a83db8cde2d144c88c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_3_3_Q_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (3, 3) play on ℚ, the first player wins: `MisereWin 3 3` holds at the empty position over ℚ.",
+      "lean_theorem": "RunGameZ.misere_3_3_Q_first_wins",
+      "lean_statement_sha256": "582ff77aeed9be6b1f87a2c3911baaa68a33f6ac915823679ff6ce6fb8775508",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_4_3_Q_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (4, 3) play on ℚ, the first player wins: `MisereWin 4 3` holds at the empty position over ℚ.",
+      "lean_theorem": "RunGameZ.misere_4_3_Q_first_wins",
+      "lean_statement_sha256": "9c8a0e01fe14fb7e28e6729264830f010d29334ffbfdad5fb76c983a153c5c23",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_5_3_Q_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (5, 3) play on ℚ, the first player wins: `MisereWin 5 3` holds at the empty position over ℚ.",
+      "lean_theorem": "RunGameZ.misere_5_3_Q_first_wins",
+      "lean_statement_sha256": "61aef9f142c888b2cc73437650eab3f0355e2a70552c203730b066fcc7c6a206",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_6_3_Q_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (6, 3) play on ℚ, the first player wins: `MisereWin 6 3` holds at the empty position over ℚ.",
+      "lean_theorem": "RunGameZ.misere_6_3_Q_first_wins",
+      "lean_statement_sha256": "6a76b4fa54eed637faa028b49419e03c2c8d8a76a43d9683eb228e6eab6702bb",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_7_3_Q_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (7, 3) play on ℚ, the first player wins: `MisereWin 7 3` holds at the empty position over ℚ.",
+      "lean_theorem": "RunGameZ.misere_7_3_Q_first_wins",
+      "lean_statement_sha256": "92243c844606185b352a6fdd0bf9028ce9ee1fe3b16bb6a4932b06da7c435d64",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_8_3_Q_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (8, 3) play on ℚ, the first player wins: `MisereWin 8 3` holds at the empty position over ℚ.",
+      "lean_theorem": "RunGameZ.misere_8_3_Q_first_wins",
+      "lean_statement_sha256": "47a9072d637ee1069ac6b69b4d2a80e34b80fa04b502813cba0decf17c74031e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_9_3_Q_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (9, 3) play on ℚ, the first player wins: `MisereWin 9 3` holds at the empty position over ℚ.",
+      "lean_theorem": "RunGameZ.misere_9_3_Q_first_wins",
+      "lean_statement_sha256": "ff70bfb0b940c123396e36a15a8af491e54a01cda071af8a4659e912b9b5cfd0",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_10_3_Q_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (10, 3) play on ℚ, the first player wins: `MisereWin 10 3` holds at the empty position over ℚ.",
+      "lean_theorem": "RunGameZ.misere_10_3_Q_first_wins",
+      "lean_statement_sha256": "ea798c19e47c91af33ae859cc29c7aa256d459f6375627b65e91606dd6224218",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_4_4_Q_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (4, 4) play on ℚ, the first player wins: `MisereWin 4 4` holds at the empty position over ℚ.",
+      "lean_theorem": "RunGameZ.misere_4_4_Q_first_wins",
+      "lean_statement_sha256": "584bbfb6309d0ccc7d380b2930fe33157b9a7e8b487295948458f4422b377c1a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_7_4_Q_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (7, 4) play on ℚ, the first player wins: `MisereWin 7 4` holds at the empty position over ℚ.",
+      "lean_theorem": "RunGameZ.misere_7_4_Q_first_wins",
+      "lean_statement_sha256": "8665f13ab2bcbb013eda78ce6d031be3a44fd39775f2c5d0ab1e2aff30e3f619",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_8_4_Q_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (8, 4) play on ℚ, the first player wins: `MisereWin 8 4` holds at the empty position over ℚ.",
+      "lean_theorem": "RunGameZ.misere_8_4_Q_first_wins",
+      "lean_statement_sha256": "b94630d245e1cf9c540b5d85469e75f600d2b2da8cdedeeb5e730428ed7ccdcf",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_9_4_Q_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (9, 4) play on ℚ, the first player wins: `MisereWin 9 4` holds at the empty position over ℚ.",
+      "lean_theorem": "RunGameZ.misere_9_4_Q_first_wins",
+      "lean_statement_sha256": "ebecddce1c715de844ae05cd39f28262ac003e4bef6608b1fd5d122f39f5ccaf",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_10_4_Q_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (10, 4) play on ℚ, the first player wins: `MisereWin 10 4` holds at the empty position over ℚ.",
+      "lean_theorem": "RunGameZ.misere_10_4_Q_first_wins",
+      "lean_statement_sha256": "e93ac5cd14ae71ef7414cb6e311b2d3a4a707937003182b45a50ca0da9c4af22",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_11_4_Q_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (11, 4) play on ℚ, the first player wins: `MisereWin 11 4` holds at the empty position over ℚ.",
+      "lean_theorem": "RunGameZ.misere_11_4_Q_first_wins",
+      "lean_statement_sha256": "4584224614bdd915876643887004394be8ece1ae63db5c84d335997503b4af35",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_5_5_Q_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (5, 5) play on ℚ, the first player wins: `MisereWin 5 5` holds at the empty position over ℚ.",
+      "lean_theorem": "RunGameZ.misere_5_5_Q_first_wins",
+      "lean_statement_sha256": "270683e9b119b85f8a1094fd81675097d0b2117759d1789190da6854c7287711",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_6_5_Q_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (6, 5) play on ℚ, the first player wins: `MisereWin 6 5` holds at the empty position over ℚ.",
+      "lean_theorem": "RunGameZ.misere_6_5_Q_first_wins",
+      "lean_statement_sha256": "261f18e07a8b800a0585aac40a328b29c78a6c33ee0d76f5519d9e1fff898cc4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_4_4_Q_first_wins",
+      "is_main": false,
+      "informal_statement": "In normal (4, 4) play on ℚ, the first player wins: `NormalWin 4 4` holds at the empty position over ℚ.",
+      "lean_theorem": "RunGameZ.normal_4_4_Q_first_wins",
+      "lean_statement_sha256": "cdba28a55d6951885a0e7fd1aeee2609bccddfca666efb248c433774a3536306",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_5_4_Q_first_wins",
+      "is_main": false,
+      "informal_statement": "In normal (5, 4) play on ℚ, the first player wins: `NormalWin 5 4` holds at the empty position over ℚ.",
+      "lean_theorem": "RunGameZ.normal_5_4_Q_first_wins",
+      "lean_statement_sha256": "f5d6278ce32b376ce565c7052ca6cab14d20397ff9abe482b9bd10342f58b497",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_6_4_Q_first_wins",
+      "is_main": false,
+      "informal_statement": "In normal (6, 4) play on ℚ, the first player wins: `NormalWin 6 4` holds at the empty position over ℚ.",
+      "lean_theorem": "RunGameZ.normal_6_4_Q_first_wins",
+      "lean_statement_sha256": "1f323fa18e38ccc5f36f943201d5394caa569a53fbf64af50ef0dbed5e7ee0df",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_7_4_Q_first_wins",
+      "is_main": false,
+      "informal_statement": "In normal (7, 4) play on ℚ, the first player wins: `NormalWin 7 4` holds at the empty position over ℚ.",
+      "lean_theorem": "RunGameZ.normal_7_4_Q_first_wins",
+      "lean_statement_sha256": "5212330f1ecc6ec9a6abf83f1aa92e1e0a440942e8c6c72a10ff09451a43351c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_8_4_Q_first_wins",
+      "is_main": false,
+      "informal_statement": "In normal (8, 4) play on ℚ, the first player wins: `NormalWin 8 4` holds at the empty position over ℚ.",
+      "lean_theorem": "RunGameZ.normal_8_4_Q_first_wins",
+      "lean_statement_sha256": "5e7a03e81e2be9105ad888fc3f15f7d49e3d82a9a7fd3f79fd2d8b05a717f22c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_5_5_Q_first_wins",
+      "is_main": false,
+      "informal_statement": "In normal (5, 5) play on ℚ, the first player wins: `NormalWin 5 5` holds at the empty position over ℚ.",
+      "lean_theorem": "RunGameZ.normal_5_5_Q_first_wins",
+      "lean_statement_sha256": "2a1ddc4c0054501e9a92ff910e81ac3ec36e43e7cd11d1fe1b72f9cd9bef369e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_3_3_Q_first_wins",
+      "is_main": false,
+      "informal_statement": "In normal (3, 3) play on ℚ, the first player wins: `NormalWin 3 3` holds at the empty position over ℚ.",
+      "lean_theorem": "RunGameZ.normal_3_3_Q_first_wins",
+      "lean_statement_sha256": "0115271d687c1b6a579ab1790104b26f2c974c74cf739593573c08776d908bf8",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_3_3_Z_first_wins",
+      "is_main": false,
+      "informal_statement": "In normal (3, 3) play on ℤ, the first player wins: `NormalWin 3 3` holds at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.normal_3_3_Z_first_wins",
+      "lean_statement_sha256": "0115271d687c1b6a579ab1790104b26f2c974c74cf739593573c08776d908bf8",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_4_3_Q_second_wins",
+      "is_main": false,
+      "informal_statement": "In normal (4, 3) play on ℚ, the second player wins: `NormalLoss 4 3` holds at the empty position over ℚ.",
+      "lean_theorem": "RunGameZ.normal_4_3_Q_second_wins",
+      "lean_statement_sha256": "21eac13415da6e74986852b3ba49455080631711e1faab18e4caac4efcbd12f5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_4_3_Z_second_wins",
+      "is_main": false,
+      "informal_statement": "In normal (4, 3) play on ℤ, the second player wins: `NormalLoss 4 3` holds at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.normal_4_3_Z_second_wins",
+      "lean_statement_sha256": "21eac13415da6e74986852b3ba49455080631711e1faab18e4caac4efcbd12f5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_5_3_Q_first_wins",
+      "is_main": false,
+      "informal_statement": "In normal (5, 3) play on ℚ, the first player wins: `NormalWin 5 3` holds at the empty position over ℚ.",
+      "lean_theorem": "RunGameZ.normal_5_3_Q_first_wins",
+      "lean_statement_sha256": "d14a89ea81c6f829cc40da83dbf35cb999b7b4e73d7069942561be3f74f79d2c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_5_3_Z_first_wins",
+      "is_main": false,
+      "informal_statement": "In normal (5, 3) play on ℤ, the first player wins: `NormalWin 5 3` holds at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.normal_5_3_Z_first_wins",
+      "lean_statement_sha256": "d14a89ea81c6f829cc40da83dbf35cb999b7b4e73d7069942561be3f74f79d2c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_6_3_Q_second_wins",
+      "is_main": false,
+      "informal_statement": "In normal (6, 3) play on ℚ, the second player wins: `NormalLoss 6 3` holds at the empty position over ℚ.",
+      "lean_theorem": "RunGameZ.normal_6_3_Q_second_wins",
+      "lean_statement_sha256": "9a5fc6841844f82a8449d2bf197b9c18a95acf717b2cb443b378545a925463ec",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_6_3_Z_second_wins",
+      "is_main": false,
+      "informal_statement": "In normal (6, 3) play on ℤ, the second player wins: `NormalLoss 6 3` holds at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.normal_6_3_Z_second_wins",
+      "lean_statement_sha256": "9a5fc6841844f82a8449d2bf197b9c18a95acf717b2cb443b378545a925463ec",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_7_3_Q_first_wins",
+      "is_main": false,
+      "informal_statement": "In normal (7, 3) play on ℚ, the first player wins: `NormalWin 7 3` holds at the empty position over ℚ.",
+      "lean_theorem": "RunGameZ.normal_7_3_Q_first_wins",
+      "lean_statement_sha256": "393fa55d51a39dd98e9c3aabb2d405493be73fe045d15333319906714d88b5e5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_7_3_Z_first_wins",
+      "is_main": false,
+      "informal_statement": "In normal (7, 3) play on ℤ, the first player wins: `NormalWin 7 3` holds at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.normal_7_3_Z_first_wins",
+      "lean_statement_sha256": "393fa55d51a39dd98e9c3aabb2d405493be73fe045d15333319906714d88b5e5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_8_3_Q_second_wins",
+      "is_main": false,
+      "informal_statement": "In normal (8, 3) play on ℚ, the second player wins: `NormalLoss 8 3` holds at the empty position over ℚ.",
+      "lean_theorem": "RunGameZ.normal_8_3_Q_second_wins",
+      "lean_statement_sha256": "7afce1115582cb08ea6ba6d3b192fd01a804bcf4b3cd652f9620774c84556961",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_8_3_Z_second_wins",
+      "is_main": false,
+      "informal_statement": "In normal (8, 3) play on ℤ, the second player wins: `NormalLoss 8 3` holds at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.normal_8_3_Z_second_wins",
+      "lean_statement_sha256": "7afce1115582cb08ea6ba6d3b192fd01a804bcf4b3cd652f9620774c84556961",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_9_3_Q_first_wins",
+      "is_main": false,
+      "informal_statement": "In normal (9, 3) play on ℚ, the first player wins: `NormalWin 9 3` holds at the empty position over ℚ.",
+      "lean_theorem": "RunGameZ.normal_9_3_Q_first_wins",
+      "lean_statement_sha256": "93b2a435427301aa38c41bd54a2307c6fd4d51e0c3b045f3951bb09be48a7dd3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_9_3_Z_first_wins",
+      "is_main": false,
+      "informal_statement": "In normal (9, 3) play on ℤ, the first player wins: `NormalWin 9 3` holds at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.normal_9_3_Z_first_wins",
+      "lean_statement_sha256": "93b2a435427301aa38c41bd54a2307c6fd4d51e0c3b045f3951bb09be48a7dd3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_10_3_Q_second_wins",
+      "is_main": false,
+      "informal_statement": "In normal (10, 3) play on ℚ, the second player wins: `NormalLoss 10 3` holds at the empty position over ℚ.",
+      "lean_theorem": "RunGameZ.normal_10_3_Q_second_wins",
+      "lean_statement_sha256": "67ed295131005a88b4e982daf3ebacd3b77cd7fe8b19da29f121c0ba7a9dd4bf",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_10_3_Z_second_wins",
+      "is_main": false,
+      "informal_statement": "In normal (10, 3) play on ℤ, the second player wins: `NormalLoss 10 3` holds at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.normal_10_3_Z_second_wins",
+      "lean_statement_sha256": "67ed295131005a88b4e982daf3ebacd3b77cd7fe8b19da29f121c0ba7a9dd4bf",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_3_3_N_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (3, 3) play on ℕ, the first player wins: `MisereWin 3 3` holds at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.misere_3_3_N_first_wins",
+      "lean_statement_sha256": "582ff77aeed9be6b1f87a2c3911baaa68a33f6ac915823679ff6ce6fb8775508",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_4_3_Z_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (4, 3) play on ℤ, the first player wins: `MisereWin 4 3` holds at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.misere_4_3_Z_first_wins",
+      "lean_statement_sha256": "9c8a0e01fe14fb7e28e6729264830f010d29334ffbfdad5fb76c983a153c5c23",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_4_3_N_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (4, 3) play on ℕ, the first player wins: `MisereWin 4 3` holds at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.misere_4_3_N_first_wins",
+      "lean_statement_sha256": "9c8a0e01fe14fb7e28e6729264830f010d29334ffbfdad5fb76c983a153c5c23",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_5_3_Z_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (5, 3) play on ℤ, the first player wins: `MisereWin 5 3` holds at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.misere_5_3_Z_first_wins",
+      "lean_statement_sha256": "61aef9f142c888b2cc73437650eab3f0355e2a70552c203730b066fcc7c6a206",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_5_3_N_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (5, 3) play on ℕ, the first player wins: `MisereWin 5 3` holds at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.misere_5_3_N_first_wins",
+      "lean_statement_sha256": "61aef9f142c888b2cc73437650eab3f0355e2a70552c203730b066fcc7c6a206",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_6_3_Z_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (6, 3) play on ℤ, the first player wins: `MisereWin 6 3` holds at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.misere_6_3_Z_first_wins",
+      "lean_statement_sha256": "6a76b4fa54eed637faa028b49419e03c2c8d8a76a43d9683eb228e6eab6702bb",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_6_3_N_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (6, 3) play on ℕ, the first player wins: `MisereWin 6 3` holds at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.misere_6_3_N_first_wins",
+      "lean_statement_sha256": "6a76b4fa54eed637faa028b49419e03c2c8d8a76a43d9683eb228e6eab6702bb",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_7_3_Z_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (7, 3) play on ℤ, the first player wins: `MisereWin 7 3` holds at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.misere_7_3_Z_first_wins",
+      "lean_statement_sha256": "92243c844606185b352a6fdd0bf9028ce9ee1fe3b16bb6a4932b06da7c435d64",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_7_3_N_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (7, 3) play on ℕ, the first player wins: `MisereWin 7 3` holds at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.misere_7_3_N_first_wins",
+      "lean_statement_sha256": "92243c844606185b352a6fdd0bf9028ce9ee1fe3b16bb6a4932b06da7c435d64",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_8_3_Z_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (8, 3) play on ℤ, the first player wins: `MisereWin 8 3` holds at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.misere_8_3_Z_first_wins",
+      "lean_statement_sha256": "47a9072d637ee1069ac6b69b4d2a80e34b80fa04b502813cba0decf17c74031e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_8_3_N_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (8, 3) play on ℕ, the first player wins: `MisereWin 8 3` holds at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.misere_8_3_N_first_wins",
+      "lean_statement_sha256": "47a9072d637ee1069ac6b69b4d2a80e34b80fa04b502813cba0decf17c74031e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_9_3_Z_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (9, 3) play on ℤ, the first player wins: `MisereWin 9 3` holds at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.misere_9_3_Z_first_wins",
+      "lean_statement_sha256": "ff70bfb0b940c123396e36a15a8af491e54a01cda071af8a4659e912b9b5cfd0",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_9_3_N_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (9, 3) play on ℕ, the first player wins: `MisereWin 9 3` holds at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.misere_9_3_N_first_wins",
+      "lean_statement_sha256": "ff70bfb0b940c123396e36a15a8af491e54a01cda071af8a4659e912b9b5cfd0",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_10_3_Z_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (10, 3) play on ℤ, the first player wins: `MisereWin 10 3` holds at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.misere_10_3_Z_first_wins",
+      "lean_statement_sha256": "ea798c19e47c91af33ae859cc29c7aa256d459f6375627b65e91606dd6224218",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_10_3_N_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (10, 3) play on ℕ, the first player wins: `MisereWin 10 3` holds at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.misere_10_3_N_first_wins",
+      "lean_statement_sha256": "ea798c19e47c91af33ae859cc29c7aa256d459f6375627b65e91606dd6224218",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_4_4_Z_first_wins",
+      "is_main": false,
+      "informal_statement": "In normal (4, 4) play on ℤ, the first player wins: `NormalWin 4 4` holds at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.normal_4_4_Z_first_wins",
+      "lean_statement_sha256": "cdba28a55d6951885a0e7fd1aeee2609bccddfca666efb248c433774a3536306",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_5_4_Z_first_wins",
+      "is_main": false,
+      "informal_statement": "In normal (5, 4) play on ℤ, the first player wins: `NormalWin 5 4` holds at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.normal_5_4_Z_first_wins",
+      "lean_statement_sha256": "f5d6278ce32b376ce565c7052ca6cab14d20397ff9abe482b9bd10342f58b497",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_6_4_Z_first_wins",
+      "is_main": false,
+      "informal_statement": "In normal (6, 4) play on ℤ, the first player wins: `NormalWin 6 4` holds at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.normal_6_4_Z_first_wins",
+      "lean_statement_sha256": "1f323fa18e38ccc5f36f943201d5394caa569a53fbf64af50ef0dbed5e7ee0df",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_7_4_Z_first_wins",
+      "is_main": false,
+      "informal_statement": "In normal (7, 4) play on ℤ, the first player wins: `NormalWin 7 4` holds at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.normal_7_4_Z_first_wins",
+      "lean_statement_sha256": "5212330f1ecc6ec9a6abf83f1aa92e1e0a440942e8c6c72a10ff09451a43351c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_8_4_Z_first_wins",
+      "is_main": false,
+      "informal_statement": "In normal (8, 4) play on ℤ, the first player wins: `NormalWin 8 4` holds at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.normal_8_4_Z_first_wins",
+      "lean_statement_sha256": "5e7a03e81e2be9105ad888fc3f15f7d49e3d82a9a7fd3f79fd2d8b05a717f22c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_3_3_N_first_wins",
+      "is_main": false,
+      "informal_statement": "In normal (3, 3) play on ℕ, the first player wins: `NormalWin 3 3` holds at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.normal_3_3_N_first_wins",
+      "lean_statement_sha256": "0115271d687c1b6a579ab1790104b26f2c974c74cf739593573c08776d908bf8",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_4_3_N_second_wins",
+      "is_main": false,
+      "informal_statement": "In normal (4, 3) play on ℕ, the second player wins: `NormalLoss 4 3` holds at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.normal_4_3_N_second_wins",
+      "lean_statement_sha256": "21eac13415da6e74986852b3ba49455080631711e1faab18e4caac4efcbd12f5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_6_3_N_second_wins",
+      "is_main": false,
+      "informal_statement": "In normal (6, 3) play on ℕ, the second player wins: `NormalLoss 6 3` holds at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.normal_6_3_N_second_wins",
+      "lean_statement_sha256": "9a5fc6841844f82a8449d2bf197b9c18a95acf717b2cb443b378545a925463ec",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_8_3_N_second_wins",
+      "is_main": false,
+      "informal_statement": "In normal (8, 3) play on ℕ, the second player wins: `NormalLoss 8 3` holds at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.normal_8_3_N_second_wins",
+      "lean_statement_sha256": "7afce1115582cb08ea6ba6d3b192fd01a804bcf4b3cd652f9620774c84556961",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_5_3_N_first_wins",
+      "is_main": false,
+      "informal_statement": "In normal (5, 3) play on ℕ, the first player wins: `NormalWin 5 3` holds at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.normal_5_3_N_first_wins",
+      "lean_statement_sha256": "d14a89ea81c6f829cc40da83dbf35cb999b7b4e73d7069942561be3f74f79d2c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_7_3_N_first_wins",
+      "is_main": false,
+      "informal_statement": "In normal (7, 3) play on ℕ, the first player wins: `NormalWin 7 3` holds at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.normal_7_3_N_first_wins",
+      "lean_statement_sha256": "393fa55d51a39dd98e9c3aabb2d405493be73fe045d15333319906714d88b5e5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_9_3_N_first_wins",
+      "is_main": false,
+      "informal_statement": "In normal (9, 3) play on ℕ, the first player wins: `NormalWin 9 3` holds at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.normal_9_3_N_first_wins",
+      "lean_statement_sha256": "93b2a435427301aa38c41bd54a2307c6fd4d51e0c3b045f3951bb09be48a7dd3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_4_4_Z_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (4, 4) play on ℤ, the first player wins: `MisereWin 4 4` holds at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.misere_4_4_Z_first_wins",
+      "lean_statement_sha256": "584bbfb6309d0ccc7d380b2930fe33157b9a7e8b487295948458f4422b377c1a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_4_4_N_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (4, 4) play on ℕ, the first player wins: `MisereWin 4 4` holds at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.misere_4_4_N_first_wins",
+      "lean_statement_sha256": "584bbfb6309d0ccc7d380b2930fe33157b9a7e8b487295948458f4422b377c1a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_5_5_Z_first_wins",
+      "is_main": false,
+      "informal_statement": "In normal (5, 5) play on ℤ, the first player wins: `NormalWin 5 5` holds at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.normal_5_5_Z_first_wins",
+      "lean_statement_sha256": "2a1ddc4c0054501e9a92ff910e81ac3ec36e43e7cd11d1fe1b72f9cd9bef369e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_4_4_N_first_wins",
+      "is_main": false,
+      "informal_statement": "In normal (4, 4) play on ℕ, the first player wins: `NormalWin 4 4` holds at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.normal_4_4_N_first_wins",
+      "lean_statement_sha256": "cdba28a55d6951885a0e7fd1aeee2609bccddfca666efb248c433774a3536306",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_5_4_N_first_wins",
+      "is_main": false,
+      "informal_statement": "In normal (5, 4) play on ℕ, the first player wins: `NormalWin 5 4` holds at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.normal_5_4_N_first_wins",
+      "lean_statement_sha256": "f5d6278ce32b376ce565c7052ca6cab14d20397ff9abe482b9bd10342f58b497",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_6_4_N_first_wins",
+      "is_main": false,
+      "informal_statement": "In normal (6, 4) play on ℕ, the first player wins: `NormalWin 6 4` holds at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.normal_6_4_N_first_wins",
+      "lean_statement_sha256": "1f323fa18e38ccc5f36f943201d5394caa569a53fbf64af50ef0dbed5e7ee0df",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_5_5_N_first_wins",
+      "is_main": false,
+      "informal_statement": "In normal (5, 5) play on ℕ, the first player wins: `NormalWin 5 5` holds at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.normal_5_5_N_first_wins",
+      "lean_statement_sha256": "2a1ddc4c0054501e9a92ff910e81ac3ec36e43e7cd11d1fe1b72f9cd9bef369e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_7_4_N_first_wins",
+      "is_main": false,
+      "informal_statement": "In normal (7, 4) play on ℕ, the first player wins: `NormalWin 7 4` holds at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.normal_7_4_N_first_wins",
+      "lean_statement_sha256": "5212330f1ecc6ec9a6abf83f1aa92e1e0a440942e8c6c72a10ff09451a43351c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_8_4_N_first_wins",
+      "is_main": false,
+      "informal_statement": "In normal (8, 4) play on ℕ, the first player wins: `NormalWin 8 4` holds at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.normal_8_4_N_first_wins",
+      "lean_statement_sha256": "5e7a03e81e2be9105ad888fc3f15f7d49e3d82a9a7fd3f79fd2d8b05a717f22c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_10_3_N_second_wins",
+      "is_main": false,
+      "informal_statement": "In normal (10, 3) play on ℕ, the second player wins: `NormalLoss 10 3` holds at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.normal_10_3_N_second_wins",
+      "lean_statement_sha256": "67ed295131005a88b4e982daf3ebacd3b77cd7fe8b19da29f121c0ba7a9dd4bf",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_5_5_Z_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (5, 5) play on ℤ, the first player wins: `MisereWin 5 5` holds at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.misere_5_5_Z_first_wins",
+      "lean_statement_sha256": "270683e9b119b85f8a1094fd81675097d0b2117759d1789190da6854c7287711",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_5_5_N_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (5, 5) play on ℕ, the first player wins: `MisereWin 5 5` holds at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.misere_5_5_N_first_wins",
+      "lean_statement_sha256": "270683e9b119b85f8a1094fd81675097d0b2117759d1789190da6854c7287711",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_7_4_Z_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (7, 4) play on ℤ, the first player wins: `MisereWin 7 4` holds at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.misere_7_4_Z_first_wins",
+      "lean_statement_sha256": "8665f13ab2bcbb013eda78ce6d031be3a44fd39775f2c5d0ab1e2aff30e3f619",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_8_4_Z_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (8, 4) play on ℤ, the first player wins: `MisereWin 8 4` holds at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.misere_8_4_Z_first_wins",
+      "lean_statement_sha256": "b94630d245e1cf9c540b5d85469e75f600d2b2da8cdedeeb5e730428ed7ccdcf",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_8_4_Z_no_winning_reply",
+      "is_main": false,
+      "informal_statement": "For every integer x ≠ 0, `MisereWin 8 4 [0, x]` holds over ℤ.",
+      "lean_theorem": "RunGameZ.misere_8_4_Z_no_winning_reply",
+      "lean_statement_sha256": "460a0b47e94e4402271bc2e3d5145b7f5100603fa4f00ffed5e0485ec81df080",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.misere_8_4_Z_no_winning_reply_nonvacuous"
+    },
+    {
+      "claim_id": "misere_7_4_N_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (7, 4) play on ℕ, the first player wins: `MisereWin 7 4` holds at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.misere_7_4_N_first_wins",
+      "lean_statement_sha256": "8665f13ab2bcbb013eda78ce6d031be3a44fd39775f2c5d0ab1e2aff30e3f619",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_4_4_Z_no_winning_reply",
+      "is_main": false,
+      "informal_statement": "For every integer x ≠ 0, `MisereWin 4 4 [0, x]` holds over ℤ.",
+      "lean_theorem": "RunGameZ.misere_4_4_Z_no_winning_reply",
+      "lean_statement_sha256": "bf28b9d9070de09798806065bf0ab527074145933606b62360e18968ece8aaca",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.misere_4_4_Z_no_winning_reply_nonvacuous"
+    },
+    {
+      "claim_id": "misere_5_4_Z_winning_replies",
+      "is_main": false,
+      "informal_statement": "For every integer x ≠ 0: if x is one of -4, -3, -2, -1, 1, 2, 3 then `MisereLoss 5 4 [0, x]` holds over ℤ, and if x is not one of them then `MisereWin 5 4 [0, x]` holds over ℤ.",
+      "lean_theorem": "RunGameZ.misere_5_4_Z_winning_replies",
+      "lean_statement_sha256": "0316b7d0a0651614b7e6b955b5069d0d9f320df1dc54c6fc68a3a2b867db6629",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.misere_5_4_Z_winning_replies_nonvacuous"
+    },
+    {
+      "claim_id": "misere_7_4_Z_no_winning_reply",
+      "is_main": false,
+      "informal_statement": "For every integer x ≠ 0, `MisereWin 7 4 [0, x]` holds over ℤ.",
+      "lean_theorem": "RunGameZ.misere_7_4_Z_no_winning_reply",
+      "lean_statement_sha256": "5cd39cd3bb8c0758e1f3b37e487dd324b16948b1b3b2263ee128f4a486aa47d7",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.misere_7_4_Z_no_winning_reply_nonvacuous"
+    },
+    {
+      "claim_id": "misere_6_4_Z_winning_replies",
+      "is_main": false,
+      "informal_statement": "For every integer x ≠ 0: if x ≤ -6 or 6 ≤ x then `MisereLoss 6 4 [0, x]` holds over ℤ, and if neither holds then `MisereWin 6 4 [0, x]` holds over ℤ.",
+      "lean_theorem": "RunGameZ.misere_6_4_Z_winning_replies",
+      "lean_statement_sha256": "cc36f3f38b8b196b979d436d3113d12e8b192374ef0614319f9f32608a4040c2",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.misere_6_4_Z_winning_replies_nonvacuous"
+    },
+    {
+      "claim_id": "misere_5_4_fin_ge_34",
+      "is_main": false,
+      "informal_statement": "For every natural number n ≥ 34, misère (5, 4) on Fin n is N (`MisereWin 5 4 []` over Fin n).",
+      "lean_theorem": "RunGameZ.misere_5_4_fin_ge_34",
+      "lean_statement_sha256": "c6d63236c65c2583d894ec24606f464ed557af0e4643a27ea4fd8c2f84266d69",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.misere_5_4_fin_ge_34_nonvacuous"
+    },
+    {
+      "claim_id": "misere_6_4_fin_ge_55",
+      "is_main": false,
+      "informal_statement": "For every natural number n ≥ 55, misère (6, 4) on Fin n is N (`MisereWin 6 4 []` over Fin n).",
+      "lean_theorem": "RunGameZ.misere_6_4_fin_ge_55",
+      "lean_statement_sha256": "284d569820e16b957196ac375f6bec9c828ff775a79845f9ba90c5dbf0d52267",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.misere_6_4_fin_ge_55_nonvacuous"
+    },
+    {
+      "claim_id": "all_4_headline_theorems_complete",
+      "is_main": false,
+      "informal_statement": "All of the following hold: misère (5, 4) is N on ℚ, P on ℤ and P on ℕ; normal (6, 5) is N on ℚ and P on ℤ; normal (6, 5) is N on ℚ, P on ℤ and P on ℕ; misère (6, 4) is N on ℚ, N on ℕ and P on ℤ; and normal (7, 5) is N on ℚ, N on ℕ and P on ℤ.",
+      "lean_theorem": "RunGameZ.all_4_headline_theorems_complete",
+      "lean_statement_sha256": "14f245aa6df3db0778dff983606e642da538bb5809a726f63999c3dbb366bde0",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "prop_grid_misere_d3_complete",
+      "is_main": false,
+      "informal_statement": "For every a = 3, 4, 5, 6, 7, 8, 9, 10, misère (a, 3) is N on ℚ, on ℕ and on ℤ (24 cells).",
+      "lean_theorem": "RunGameZ.prop_grid_misere_d3_complete",
+      "lean_statement_sha256": "0aa8ab9886a278ecf0bca9f6974c9ce4070782e8a51576b9b5be3feef78e001c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "prop_grid_normal_d3_complete",
+      "is_main": false,
+      "informal_statement": "Normal (a, 3) is N on ℚ, on ℕ and on ℤ for a = 3, 5, 7, 9, and P on ℚ, on ℕ and on ℤ for a = 4, 6, 8, 10 (24 cells).",
+      "lean_theorem": "RunGameZ.prop_grid_normal_d3_complete",
+      "lean_statement_sha256": "12ae1b59ce163953e97274c460d284f79576f70362e53cf2b603cbb712771676",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "prop_grid_normal_d4_complete",
+      "is_main": false,
+      "informal_statement": "For every a = 4, 5, 6, 7, 8, normal (a, 4) is N on ℚ, on ℕ and on ℤ (15 cells).",
+      "lean_theorem": "RunGameZ.prop_grid_normal_d4_complete",
+      "lean_statement_sha256": "a3a9975c2f1cf4cb832b3a65a5dbaa7b8a32357d12e3a968ab29d994f190181c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "prop_grid_normal_d5_complete",
+      "is_main": false,
+      "informal_statement": "Normal (5, 5) is N on ℚ, on ℕ and on ℤ; normal (6, 5) is N on ℚ, P on ℕ and P on ℤ; normal (7, 5) is N on ℚ, N on ℕ and P on ℤ (9 cells).",
+      "lean_theorem": "RunGameZ.prop_grid_normal_d5_complete",
+      "lean_statement_sha256": "c6f3a073e711c084fbb85dcf595f28c460962971c73d4858c8d50c8e3dd27827",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "prop_grid_misere_d4_d5_proved",
+      "is_main": false,
+      "informal_statement": "Misère (a, 4) on ℚ is N for every a = 4, 5, 6, 7, 8, 9, 10, 11; misère (a, 4) on ℤ is N for a = 4, P for a = 5, P for a = 6, N for a = 7 and N for a = 8; misère (a, 4) on ℕ is N for a = 4, P for a = 5, N for a = 6 and N for a = 7; misère (5, 5) is N on ℚ, on ℕ and on ℤ; and misère (6, 5) on ℚ is N (21 cells).",
+      "lean_theorem": "RunGameZ.prop_grid_misere_d4_d5_proved",
+      "lean_statement_sha256": "472c1ffe8ebaf787cfca5338b32b8a0413cbb1a08eebc0b47ae3f48fdeba939b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "prop_second_moves_Z_4_to_8",
+      "is_main": false,
+      "informal_statement": "For every integer x ≠ 0, over ℤ: `MisereWin 4 4 [0, x]` holds; if x is one of -4, -3, -2, -1, 1, 2, 3 then `MisereLoss 5 4 [0, x]` holds, and otherwise `MisereWin 5 4 [0, x]` holds; if x ≤ -6 or 6 ≤ x then `MisereLoss 6 4 [0, x]` holds, and otherwise `MisereWin 6 4 [0, x]` holds; `MisereWin 7 4 [0, x]` holds; and `MisereWin 8 4 [0, x]` holds.",
+      "lean_theorem": "RunGameZ.prop_second_moves_Z_4_to_8",
+      "lean_statement_sha256": "c764f7c2a18e650f5058f789256331e1645d4582681a9ed92473add2d5ca0278",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.prop_second_moves_Z_4_to_8_nonvacuous"
+    },
+    {
+      "claim_id": "prop_finite_decks_misere_54_64",
+      "is_main": false,
+      "informal_statement": "For every natural number n ≥ 34, misère (5, 4) on Fin n is N, and for every natural number n ≥ 55, misère (6, 4) on Fin n is N.",
+      "lean_theorem": "RunGameZ.prop_finite_decks_misere_54_64",
+      "lean_statement_sha256": "c0b06a3d2ab4c687707e74fbb4bc34b0d94cbd4f03a5f36e520f9c592a87bfbd",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "prop_grid_finite_lean_core",
+      "is_main": false,
+      "informal_statement": "The following all hold. (i) Misère (a, 3) is N on each of ℚ, ℕ and ℤ for every a = 3, 4, 5, 6, 7, 8, 9, 10 (24 cells). (ii) Normal (a, 3) is N on each of ℚ, ℕ and ℤ for a = 3, 5, 7, 9, and P on each of ℚ, ℕ and ℤ for a = 4, 6, 8, 10 (24 cells). (iii) Normal (a, 4) is N on each of ℚ, ℕ and ℤ for every a = 4, 5, 6, 7, 8 (15 cells). (iv) Normal (5, 5) is N on each of ℚ, ℕ and ℤ; normal (6, 5) is N on ℚ and P on ℕ and on ℤ; normal (7, 5) is N on ℚ and on ℕ and P on ℤ (9 cells). (v) Misère (a, 4) on ℚ is N for every a = 4, 5, 6, 7, 8, 9, 10, 11; misère (a, 4) on ℤ is N for a = 4, P for a = 5, P for a = 6, N for a = 7 and N for a = 8; misère (a, 4) on ℕ is N for a = 4, P for a = 5, N for a = 6 and N for a = 7; misère (5, 5) is N on each of ℚ, ℕ and ℤ; and misère (6, 5) is N on ℚ (21 cells). (vi) For every integer x ≠ 0, at the position [0, x] over ℤ: `MisereWin 4 4 [0, x]` holds; if x is one of -4, -3, -2, -1, 1, 2, 3 then `MisereLoss 5 4 [0, x]` holds, and otherwise `MisereWin 5 4 [0, x]` holds; if x ≤ -6 or 6 ≤ x then `MisereLoss 6 4 [0, x]` holds, and otherwise `MisereWin 6 4 [0, x]` holds; `MisereWin 7 4 [0, x]` holds; and `MisereWin 8 4 [0, x]` holds. (vii) For every natural number n ≥ 34, misère (5, 4) on Fin n is N, and for every natural number n ≥ 55, misère (6, 4) on Fin n is N.",
+      "lean_theorem": "RunGameZ.prop_grid_finite_lean_core",
+      "lean_statement_sha256": "912a90c6248a3f8fc3227df8780b801c46508fae6e70bb9429685b13e25999ee",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "cap1_dead",
+      "is_main": false,
+      "informal_statement": "Whenever it is not the case that both f + 1 < a and g + 1 < d, `cap1 a d f g = 1`.",
+      "lean_theorem": "RunGameZ.cap1_dead",
+      "lean_statement_sha256": "82bef93d6a173fffd22d2d17c6303089f3c93c27ffa06ec138de48004318fab4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.cap1_dead_nonvacuous"
+    },
+    {
+      "claim_id": "cap1_eq_two_mul_cap_add_one",
+      "is_main": false,
+      "informal_statement": "For all natural numbers a, d, f and g, `cap1 a d f g = 2 * cap a d f g + 1`.",
+      "lean_theorem": "RunGameZ.cap1_eq_two_mul_cap_add_one",
+      "lean_statement_sha256": "ea993790690ddb90e710c4ffb0e85ac0c3fa4ec72bb447d0d333d26358cc849d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.cap1_eq_two_mul_cap_add_one_nonvacuous"
+    },
+    {
+      "claim_id": "cap1_pos",
+      "is_main": false,
+      "informal_statement": "For all natural numbers a, d, f and g, `1 ≤ cap1 a d f g`.",
+      "lean_theorem": "RunGameZ.cap1_pos",
+      "lean_statement_sha256": "52557d30055de5375096bca2a5573e11719a5132f133acd3958329606bbb159c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.cap1_pos_nonvacuous"
+    },
+    {
+      "claim_id": "cap1_recurrence",
+      "is_main": false,
+      "informal_statement": "Whenever f + 1 < a and g + 1 < d, `cap1 a d f g = cap1 a d (f + 1) g + cap1 a d f (g + 1) + 1`.",
+      "lean_theorem": "RunGameZ.cap1_recurrence",
+      "lean_statement_sha256": "693eb265fba40e2bb4bb5f88358f53b7dbbb28acd3e3372e1e023dca684c367c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.cap1_recurrence_nonvacuous"
+    },
+    {
+      "claim_id": "cap1_anti_left",
+      "is_main": false,
+      "informal_statement": "For all natural numbers a, d, f and g, `cap1 a d (f + 1) g ≤ cap1 a d f g`.",
+      "lean_theorem": "RunGameZ.cap1_anti_left",
+      "lean_statement_sha256": "b83bf9811926a8a681a82afe3c70d88f9e03ceb7c884ae2c44827f7bbfbe8b3b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.cap1_anti_left_nonvacuous"
+    },
+    {
+      "claim_id": "cap1_anti_right",
+      "is_main": false,
+      "informal_statement": "For all natural numbers a, d, f and g, `cap1 a d f (g + 1) ≤ cap1 a d f g`.",
+      "lean_theorem": "RunGameZ.cap1_anti_right",
+      "lean_statement_sha256": "63e18888f01d7ad78795a813399364a840fce0002f2fdfff64468e83f5ec7414",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.cap1_anti_right_nonvacuous"
+    },
+    {
+      "claim_id": "cap1_anti",
+      "is_main": false,
+      "informal_statement": "For all natural numbers a, d, f₁, g₁, f₂ and g₂ with f₁ ≤ f₂ and g₁ ≤ g₂, `cap1 a d f₂ g₂ ≤ cap1 a d f₁ g₁`.",
+      "lean_theorem": "RunGameZ.cap1_anti",
+      "lean_statement_sha256": "7ed6c3cf782f062c64e9711f5638def679546cc2f860cc5bdce0eaef13ff99c4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.cap1_anti_nonvacuous"
+    },
+    {
+      "claim_id": "cap1_ge_erdos_szekeres",
+      "is_main": false,
+      "informal_statement": "For all natural numbers a ≥ 1 and d ≥ 1, `(a - 1) * (d - 1) + 1 ≤ cap1 a d 0 0`.",
+      "lean_theorem": "RunGameZ.cap1_ge_erdos_szekeres",
+      "lean_statement_sha256": "8dc46f371518747fdaac34eba3b2ad3796980ad1060df4155ccb2c201b5dceac",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.cap1_ge_erdos_szekeres_nonvacuous"
+    },
+    {
+      "claim_id": "cap1_6_5_zero_zero",
+      "is_main": false,
+      "informal_statement": "`cap1 6 5 0 0 = 251`.",
+      "lean_theorem": "RunGameZ.cap1_6_5_zero_zero",
+      "lean_statement_sha256": "8c43615721ae1ef718aece37b23bad5d98a9c6f097bb7d4f725b4edeca396574",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_fintype_determinacy",
+      "is_main": false,
+      "informal_statement": "Let α be a finite linear order (`Fintype α`) and a ≥ 1, d ≥ 1 with `(a - 1) * (d - 1) + 1 ≤ Fintype.card α`. For every duplicate-free non-terminal position r over α, either `NormalWin a d r` or `NormalLoss a d r` holds.",
+      "lean_theorem": "RunGameZ.normal_fintype_determinacy",
+      "lean_statement_sha256": "88c44a87abd3005f1e473ab6f33e205a89347f42127cc2b268f9abfd97f75fd3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.normal_fintype_determinacy_nonvacuous"
+    },
+    {
+      "claim_id": "normal_fin_determinacy",
+      "is_main": false,
+      "informal_statement": "For natural numbers a ≥ 1, d ≥ 1 and n ≥ (a - 1) * (d - 1) + 1, and every duplicate-free non-terminal position r over Fin n, either `NormalWin a d r` or `NormalLoss a d r` holds.",
+      "lean_theorem": "RunGameZ.normal_fin_determinacy",
+      "lean_statement_sha256": "1d6bef4de4c5671e3df0cdd31683f15b09afa5ce31fc9c101329cb2c6d2168ff",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.normal_fin_determinacy_nonvacuous"
+    },
+    {
+      "claim_id": "normal_fin_nil_determinacy",
+      "is_main": false,
+      "informal_statement": "For natural numbers a ≥ 1, d ≥ 1 and n ≥ (a - 1) * (d - 1) + 1, normal (a, d) from the empty position on Fin n is either N or P (`NormalWin a d [] ∨ NormalLoss a d []`).",
+      "lean_theorem": "RunGameZ.normal_fin_nil_determinacy",
+      "lean_statement_sha256": "72f028c346c158414f4b06e0879dafd704cb1c55d31bbb2fa723dc772d43c5e9",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.normal_fin_nil_determinacy_nonvacuous"
+    },
+    {
+      "claim_id": "normalLoss_fin_iff_not_normalWin",
+      "is_main": false,
+      "informal_statement": "For natural numbers a ≥ 1, d ≥ 1 and n ≥ (a - 1) * (d - 1) + 1, and every duplicate-free non-terminal position r over Fin n, `NormalLoss a d r` holds if and only if `NormalWin a d r` fails.",
+      "lean_theorem": "RunGameZ.normalLoss_fin_iff_not_normalWin",
+      "lean_statement_sha256": "e1474c3c14e7f47b8455412931ba6b26de90ed2003dc9dc86eec88df9dcbd728",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.normalLoss_fin_iff_not_normalWin_nonvacuous"
+    },
+    {
+      "claim_id": "normal_fin_ge_cap1_equiv",
+      "is_main": false,
+      "informal_statement": "For all natural numbers a ≥ 1, d ≥ 1, n ≥ cap1 a d 0 0 and m ≥ cap1 a d 0 0, normal (a, d) from the empty position on Fin n and on Fin m have the same winner and the same loser: `NormalWin a d []` over Fin n holds iff `NormalWin a d []` over Fin m holds, and `NormalLoss a d []` over Fin n holds iff `NormalLoss a d []` over Fin m holds.",
+      "lean_theorem": "RunGameZ.normal_fin_ge_cap1_equiv",
+      "lean_statement_sha256": "33ae4a6d1e6ef45d01c1c2e23ec48bcfe53a4b1ea3e074bcbbd8f0195eadf410",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.normal_fin_ge_cap1_equiv_nonvacuous"
+    },
+    {
+      "claim_id": "normal_fin_ge_cap1_iff",
+      "is_main": false,
+      "informal_statement": "For all natural numbers a ≥ 1, d ≥ 1 and n ≥ cap1 a d 0 0, normal (a, d) from the empty position on Fin n has the same winner and the same loser as on Fin (cap1 a d 0 0).",
+      "lean_theorem": "RunGameZ.normal_fin_ge_cap1_iff",
+      "lean_statement_sha256": "9e8f75fb4677cc337f1e3928c88713de6de083af9f4826fee47c9cf933067252",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.normal_fin_ge_cap1_iff_nonvacuous"
+    },
+    {
+      "claim_id": "normal_6_5_fin_ge_251_iff",
+      "is_main": false,
+      "informal_statement": "For every natural number n ≥ 251, normal (6, 5) from the empty position on Fin n has the same winner and the same loser as on Fin 251.",
+      "lean_theorem": "RunGameZ.normal_6_5_fin_ge_251_iff",
+      "lean_statement_sha256": "0f2f4e1079284798862c4a99958eb8dbb8c9d500cfbafb5f4a8ad581d33aa232",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.normal_6_5_fin_ge_251_iff_nonvacuous"
+    },
+    {
+      "claim_id": "capSF_dead",
+      "is_main": false,
+      "informal_statement": "Whenever it is not the case that both f + 1 < a and g + 1 < d, `capSF a d f g = 0`.",
+      "lean_theorem": "RunGameZ.capSF_dead",
+      "lean_statement_sha256": "507e9da47a9e41fae49887b4669be53a624e1def1b5633c097024f63b33c60f0",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.capSF_dead_nonvacuous"
+    },
+    {
+      "claim_id": "capSF_corner",
+      "is_main": false,
+      "informal_statement": "Whenever f + 2 = a and g + 2 = d, `capSF a d f g = 0`.",
+      "lean_theorem": "RunGameZ.capSF_corner",
+      "lean_statement_sha256": "334bde69d00be41ae74d60adb7b805d5d2f0ece1efb0f52fddc4199ff7ab762f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.capSF_corner_nonvacuous"
+    },
+    {
+      "claim_id": "capSF_pos_iff",
+      "is_main": false,
+      "informal_statement": "For all natural numbers a, d, f and g, `1 ≤ capSF a d f g` holds iff f + 1 < a, g + 1 < d, and not both f + 2 = a and g + 2 = d.",
+      "lean_theorem": "RunGameZ.capSF_pos_iff",
+      "lean_statement_sha256": "15aadaa90a4950538553c82bf4f7d72b2fc43aec87b4678032392f2000c9d5ae",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.capSF_pos_iff_nonvacuous"
+    },
+    {
+      "claim_id": "capSF_recurrence",
+      "is_main": false,
+      "informal_statement": "Whenever `1 ≤ capSF a d f g`, `capSF a d f g = capSF a d (f + 1) g + capSF a d f (g + 1) + 1`.",
+      "lean_theorem": "RunGameZ.capSF_recurrence",
+      "lean_statement_sha256": "b5d283b1f76a4dccaf19b8d0eff38fdf1d5fe623373b597acfa67b0d39b27640",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.capSF_recurrence_nonvacuous"
+    },
+    {
+      "claim_id": "capSF_anti",
+      "is_main": false,
+      "informal_statement": "For all natural numbers a, d, f₁, g₁, f₂ and g₂ with f₁ ≤ f₂ and g₁ ≤ g₂, `capSF a d f₂ g₂ ≤ capSF a d f₁ g₁`.",
+      "lean_theorem": "RunGameZ.capSF_anti",
+      "lean_statement_sha256": "f73c35b73e780304e97ac9bb5009d69f7254c527be55fef54ea9db1bd0e77a58",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.capSF_anti_nonvacuous"
+    },
+    {
+      "claim_id": "capSF_6_5_zero_zero",
+      "is_main": false,
+      "informal_statement": "`capSF 6 5 0 0 = 90`.",
+      "lean_theorem": "RunGameZ.capSF_6_5_zero_zero",
+      "lean_statement_sha256": "fe4c233be148624a39c327cc0d8fe7c5443292f1aea3b85b89b9861e4f31a731",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "normal_6_5_fin_ge_90",
+      "is_main": false,
+      "informal_statement": "For every natural number n ≥ 90, normal (6, 5) on Fin n is N (`NormalWin 6 5 []` over Fin n).",
+      "lean_theorem": "RunGameZ.normal_6_5_fin_ge_90",
+      "lean_statement_sha256": "0bd3646e59a7cabe95272c54a31b1db8263f56f43fcef31f5ed32e745f745545",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.normal_6_5_fin_ge_90_nonvacuous"
+    },
+    {
+      "claim_id": "normal_6_5_fin_ge_251",
+      "is_main": false,
+      "informal_statement": "For every natural number n ≥ 251, normal (6, 5) on Fin n is N (`NormalWin 6 5 []` over Fin n).",
+      "lean_theorem": "RunGameZ.normal_6_5_fin_ge_251",
+      "lean_statement_sha256": "78b833f6c60f39812a832a9fa29829ff8bb0c88a036cb04613870b1ff87c976e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.normal_6_5_fin_ge_251_nonvacuous"
+    },
+    {
+      "claim_id": "prop_finite_decks_complete",
+      "is_main": false,
+      "informal_statement": "For every natural number n ≥ 34, misère (5, 4) on Fin n is N; for every n ≥ 55, misère (6, 4) on Fin n is N; for every n ≥ 90, normal (6, 5) on Fin n is N; and for every n ≥ 251, normal (6, 5) on Fin n is N.",
+      "lean_theorem": "RunGameZ.prop_finite_decks_complete",
+      "lean_statement_sha256": "f0202c9d5e4ac505fbbf06f1e917f739c0fa0d5db78de378815899f91435cc0d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere3_iff_misere_of_card_ge",
+      "is_main": false,
+      "informal_statement": "Let α be a finite linear order (`Fintype α`) and let a ≥ 1 and d ≥ 1 satisfy `(a - 1) * (d - 1) + 1 ≤ Fintype.card α`. For every duplicate-free non-terminal position r over α, `Misere3Win a d r ↔ MisereWin a d r` and `Misere3Loss a d r ↔ MisereLoss a d r`.",
+      "lean_theorem": "RunGameZ.misere3_iff_misere_of_card_ge",
+      "lean_statement_sha256": "f5645728086cb0efe4919f09806de245dc2091a3669685e7af5f60d3f6f1d92c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.misere3_iff_misere_of_card_ge_nonvacuous"
+    },
+    {
+      "claim_id": "misere_8_4_N_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (8, 4) play on ℕ, the first player wins: `MisereWin 8 4` holds at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.misere_8_4_N_first_wins",
+      "lean_statement_sha256": "b94630d245e1cf9c540b5d85469e75f600d2b2da8cdedeeb5e730428ed7ccdcf",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_6_5_Z_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (6, 5) play on ℤ, the first player wins: `MisereWin 6 5` holds at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.misere_6_5_Z_first_wins",
+      "lean_statement_sha256": "261f18e07a8b800a0585aac40a328b29c78a6c33ee0d76f5519d9e1fff898cc4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_6_5_Z_no_winning_reply",
+      "is_main": false,
+      "informal_statement": "For every integer x ≠ 0, `MisereWin 6 5 [0, x]` holds over ℤ.",
+      "lean_theorem": "RunGameZ.misere_6_5_Z_no_winning_reply",
+      "lean_statement_sha256": "69c9a5f2c4b875e801bebadc845d1a83fb3607f3657955666bfb953b687a9874",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.misere_6_5_Z_no_winning_reply_nonvacuous"
+    },
+    {
+      "claim_id": "misere_6_5_N_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (6, 5) play on ℕ, the first player wins: `MisereWin 6 5` holds at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.misere_6_5_N_first_wins",
+      "lean_statement_sha256": "261f18e07a8b800a0585aac40a328b29c78a6c33ee0d76f5519d9e1fff898cc4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_9_4_Z_second_wins",
+      "is_main": false,
+      "informal_statement": "In misère (9, 4) play on ℤ, the second player wins: `MisereLoss 9 4` holds at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.misere_9_4_Z_second_wins",
+      "lean_statement_sha256": "bcfe4986944ab1b252ef3d87de525bb13f7c8558ec6d0d6338ba67f8ccdb0dd3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "not_misere_9_4_Z_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (9, 4) play on ℤ, the first player does not win: `¬ MisereWin 9 4` holds at the empty position over ℤ.",
+      "lean_theorem": "RunGameZ.not_misere_9_4_Z_first_wins",
+      "lean_statement_sha256": "fec6480a3eb33eeb769e3d5f72b904a7d7e2c554ba1e7c6b8812ce270fe30158",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_9_4_N_second_wins",
+      "is_main": false,
+      "informal_statement": "In misère (9, 4) play on ℕ, the second player wins: `MisereLoss 9 4` holds at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.misere_9_4_N_second_wins",
+      "lean_statement_sha256": "bcfe4986944ab1b252ef3d87de525bb13f7c8558ec6d0d6338ba67f8ccdb0dd3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "not_misere_9_4_N_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (9, 4) play on ℕ, the first player does not win: `¬ MisereWin 9 4` holds at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.not_misere_9_4_N_first_wins",
+      "lean_statement_sha256": "fec6480a3eb33eeb769e3d5f72b904a7d7e2c554ba1e7c6b8812ce270fe30158",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_10_4_N_first_wins",
+      "is_main": false,
+      "informal_statement": "In misère (10, 4) play on ℕ, the first player wins: `MisereWin 10 4` holds at the empty position over ℕ.",
+      "lean_theorem": "RunGameZ.misere_10_4_N_first_wins",
+      "lean_statement_sha256": "e93ac5cd14ae71ef7414cb6e311b2d3a4a707937003182b45a50ca0da9c4af22",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "misere_9_4_Z_winning_replies",
+      "is_main": false,
+      "informal_statement": "For every integer x ≠ 0: if x is one of -6, -5, -4, -3, -2, -1, 1, 2, 3 then `MisereLoss 9 4 [0, x]` holds over ℤ, and if x is not one of them then `MisereWin 9 4 [0, x]` holds over ℤ.",
+      "lean_theorem": "RunGameZ.misere_9_4_Z_winning_replies",
+      "lean_statement_sha256": "9a4d29b654ec7b247f145e85206c452249c0c3169d02a375f248267446ba44d5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.misere_9_4_Z_winning_replies_nonvacuous"
+    },
+    {
+      "claim_id": "fin3_misere_3_3_le_20",
+      "is_main": false,
+      "informal_statement": "In three-valued misère (3, 3) play from the empty position on Fin n for n = 1, 2, ..., 20, the 20-character outcome vector for n = 1..20 is `DDDNNNNNNNNNNNNNNNNN` (explicitly: n = 1: draw (`Misere3Draw`); n = 2: draw (`Misere3Draw`); n = 3: draw (`Misere3Draw`); n = 4: N (`Misere3Win`); n = 5: N (`Misere3Win`); n = 6: N (`Misere3Win`); n = 7: N (`Misere3Win`); n = 8: N (`Misere3Win`); n = 9: N (`Misere3Win`); n = 10: N (`Misere3Win`); n = 11: N (`Misere3Win`); n = 12: N (`Misere3Win`); n = 13: N (`Misere3Win`); n = 14: N (`Misere3Win`); n = 15: N (`Misere3Win`); n = 16: N (`Misere3Win`); n = 17: N (`Misere3Win`); n = 18: N (`Misere3Win`); n = 19: N (`Misere3Win`); n = 20: N (`Misere3Win`)).",
+      "lean_theorem": "RunGameZ.fin3_misere_3_3_le_20",
+      "lean_statement_sha256": "490262e4ed0dea0697a679b79f8031a8b6d3a89c785077a987380e27669bb547",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "fin3_misere_4_3_le_20",
+      "is_main": false,
+      "informal_statement": "In three-valued misère (4, 3) play from the empty position on Fin n for n = 1, 2, ..., 20, the 20-character outcome vector for n = 1..20 is `DDDDPNNNNNNNNNNNNNNN` (explicitly: n = 1: draw (`Misere3Draw`); n = 2: draw (`Misere3Draw`); n = 3: draw (`Misere3Draw`); n = 4: draw (`Misere3Draw`); n = 5: P (`Misere3Loss`); n = 6: N (`Misere3Win`); n = 7: N (`Misere3Win`); n = 8: N (`Misere3Win`); n = 9: N (`Misere3Win`); n = 10: N (`Misere3Win`); n = 11: N (`Misere3Win`); n = 12: N (`Misere3Win`); n = 13: N (`Misere3Win`); n = 14: N (`Misere3Win`); n = 15: N (`Misere3Win`); n = 16: N (`Misere3Win`); n = 17: N (`Misere3Win`); n = 18: N (`Misere3Win`); n = 19: N (`Misere3Win`); n = 20: N (`Misere3Win`)).",
+      "lean_theorem": "RunGameZ.fin3_misere_4_3_le_20",
+      "lean_statement_sha256": "1f401056a33224e4de5145d0f93890c8b8badd22e3964d307b1f3a437e13c388",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "fin3_misere_5_3_le_20",
+      "is_main": false,
+      "informal_statement": "In three-valued misère (5, 3) play from the empty position on Fin n for n = 1, 2, ..., 20, the 20-character outcome vector for n = 1..20 is `DDDDDNPPPNNNNNNNNNNN` (explicitly: n = 1: draw (`Misere3Draw`); n = 2: draw (`Misere3Draw`); n = 3: draw (`Misere3Draw`); n = 4: draw (`Misere3Draw`); n = 5: draw (`Misere3Draw`); n = 6: N (`Misere3Win`); n = 7: P (`Misere3Loss`); n = 8: P (`Misere3Loss`); n = 9: P (`Misere3Loss`); n = 10: N (`Misere3Win`); n = 11: N (`Misere3Win`); n = 12: N (`Misere3Win`); n = 13: N (`Misere3Win`); n = 14: N (`Misere3Win`); n = 15: N (`Misere3Win`); n = 16: N (`Misere3Win`); n = 17: N (`Misere3Win`); n = 18: N (`Misere3Win`); n = 19: N (`Misere3Win`); n = 20: N (`Misere3Win`)).",
+      "lean_theorem": "RunGameZ.fin3_misere_5_3_le_20",
+      "lean_statement_sha256": "29abbb637d1dd93a8bc35960ff15622912881672ef8483f63896da8ec568a64b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "fin3_misere_6_3_le_20",
+      "is_main": false,
+      "informal_statement": "In three-valued misère (6, 3) play from the empty position on Fin n for n = 1, 2, ..., 20, the 20-character outcome vector for n = 1..20 is `DDDDDDDNNNNNNNNNNNNN` (explicitly: n = 1: draw (`Misere3Draw`); n = 2: draw (`Misere3Draw`); n = 3: draw (`Misere3Draw`); n = 4: draw (`Misere3Draw`); n = 5: draw (`Misere3Draw`); n = 6: draw (`Misere3Draw`); n = 7: draw (`Misere3Draw`); n = 8: N (`Misere3Win`); n = 9: N (`Misere3Win`); n = 10: N (`Misere3Win`); n = 11: N (`Misere3Win`); n = 12: N (`Misere3Win`); n = 13: N (`Misere3Win`); n = 14: N (`Misere3Win`); n = 15: N (`Misere3Win`); n = 16: N (`Misere3Win`); n = 17: N (`Misere3Win`); n = 18: N (`Misere3Win`); n = 19: N (`Misere3Win`); n = 20: N (`Misere3Win`)).",
+      "lean_theorem": "RunGameZ.fin3_misere_6_3_le_20",
+      "lean_statement_sha256": "a6746bf72acff816a2328526cec67b2232b5e56016279a94dc48e4474643556f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "fin3_misere_7_3_le_20",
+      "is_main": false,
+      "informal_statement": "In three-valued misère (7, 3) play from the empty position on Fin n for n = 1, 2, ..., 20, the 20-character outcome vector for n = 1..20 is `DDDDDDDDPNNNNNNNNNNN` (explicitly: n = 1: draw (`Misere3Draw`); n = 2: draw (`Misere3Draw`); n = 3: draw (`Misere3Draw`); n = 4: draw (`Misere3Draw`); n = 5: draw (`Misere3Draw`); n = 6: draw (`Misere3Draw`); n = 7: draw (`Misere3Draw`); n = 8: draw (`Misere3Draw`); n = 9: P (`Misere3Loss`); n = 10: N (`Misere3Win`); n = 11: N (`Misere3Win`); n = 12: N (`Misere3Win`); n = 13: N (`Misere3Win`); n = 14: N (`Misere3Win`); n = 15: N (`Misere3Win`); n = 16: N (`Misere3Win`); n = 17: N (`Misere3Win`); n = 18: N (`Misere3Win`); n = 19: N (`Misere3Win`); n = 20: N (`Misere3Win`)).",
+      "lean_theorem": "RunGameZ.fin3_misere_7_3_le_20",
+      "lean_statement_sha256": "63edeb7e0967ee3cc970825e3066e62b2ec086f6f9341fc403612e0c8d9ce694",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "fin3_misere_8_3_le_20",
+      "is_main": false,
+      "informal_statement": "In three-valued misère (8, 3) play from the empty position on Fin n for n = 1, 2, ..., 20, the 20-character outcome vector for n = 1..20 is `DDDDDDDDDNPPNNNNNNNN` (explicitly: n = 1: draw (`Misere3Draw`); n = 2: draw (`Misere3Draw`); n = 3: draw (`Misere3Draw`); n = 4: draw (`Misere3Draw`); n = 5: draw (`Misere3Draw`); n = 6: draw (`Misere3Draw`); n = 7: draw (`Misere3Draw`); n = 8: draw (`Misere3Draw`); n = 9: draw (`Misere3Draw`); n = 10: N (`Misere3Win`); n = 11: P (`Misere3Loss`); n = 12: P (`Misere3Loss`); n = 13: N (`Misere3Win`); n = 14: N (`Misere3Win`); n = 15: N (`Misere3Win`); n = 16: N (`Misere3Win`); n = 17: N (`Misere3Win`); n = 18: N (`Misere3Win`); n = 19: N (`Misere3Win`); n = 20: N (`Misere3Win`)).",
+      "lean_theorem": "RunGameZ.fin3_misere_8_3_le_20",
+      "lean_statement_sha256": "ae7b4e9d5fbf8a5f45b783483552544b4ec0e483078e9c635725d15a910e3a9a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "fin3_misere_9_3_le_20",
+      "is_main": false,
+      "informal_statement": "In three-valued misère (9, 3) play from the empty position on Fin n for n = 1, 2, ..., 20, the 20-character outcome vector for n = 1..20 is `DDDDDDDDDDDNNNNNNNNN` (explicitly: n = 1: draw (`Misere3Draw`); n = 2: draw (`Misere3Draw`); n = 3: draw (`Misere3Draw`); n = 4: draw (`Misere3Draw`); n = 5: draw (`Misere3Draw`); n = 6: draw (`Misere3Draw`); n = 7: draw (`Misere3Draw`); n = 8: draw (`Misere3Draw`); n = 9: draw (`Misere3Draw`); n = 10: draw (`Misere3Draw`); n = 11: draw (`Misere3Draw`); n = 12: N (`Misere3Win`); n = 13: N (`Misere3Win`); n = 14: N (`Misere3Win`); n = 15: N (`Misere3Win`); n = 16: N (`Misere3Win`); n = 17: N (`Misere3Win`); n = 18: N (`Misere3Win`); n = 19: N (`Misere3Win`); n = 20: N (`Misere3Win`)).",
+      "lean_theorem": "RunGameZ.fin3_misere_9_3_le_20",
+      "lean_statement_sha256": "8322d3e1c416cbca239d24936cb838169b14d8d12a4e76c0a61477b784bd5b91",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "fin3_misere_4_4_le_20",
+      "is_main": false,
+      "informal_statement": "In three-valued misère (4, 4) play from the empty position on Fin n for n = 1, 2, ..., 20, the 20-character outcome vector for n = 1..20 is `DDDDDNPNNNNNNNNNNNNN` (explicitly: n = 1: draw (`Misere3Draw`); n = 2: draw (`Misere3Draw`); n = 3: draw (`Misere3Draw`); n = 4: draw (`Misere3Draw`); n = 5: draw (`Misere3Draw`); n = 6: N (`Misere3Win`); n = 7: P (`Misere3Loss`); n = 8: N (`Misere3Win`); n = 9: N (`Misere3Win`); n = 10: N (`Misere3Win`); n = 11: N (`Misere3Win`); n = 12: N (`Misere3Win`); n = 13: N (`Misere3Win`); n = 14: N (`Misere3Win`); n = 15: N (`Misere3Win`); n = 16: N (`Misere3Win`); n = 17: N (`Misere3Win`); n = 18: N (`Misere3Win`); n = 19: N (`Misere3Win`); n = 20: N (`Misere3Win`)).",
+      "lean_theorem": "RunGameZ.fin3_misere_4_4_le_20",
+      "lean_statement_sha256": "f2d7b1a3a2af6d8d50182f396def91dedb74d373472f113d106e1da5294b4fe7",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "fin3_misere_5_4_le_20",
+      "is_main": false,
+      "informal_statement": "In three-valued misère (5, 4) play from the empty position on Fin n for n = 1, 2, ..., 20, the 20-character outcome vector for n = 1..20 is `DDDDDDDNNNPNNNNNNNNN` (explicitly: n = 1: draw (`Misere3Draw`); n = 2: draw (`Misere3Draw`); n = 3: draw (`Misere3Draw`); n = 4: draw (`Misere3Draw`); n = 5: draw (`Misere3Draw`); n = 6: draw (`Misere3Draw`); n = 7: draw (`Misere3Draw`); n = 8: N (`Misere3Win`); n = 9: N (`Misere3Win`); n = 10: N (`Misere3Win`); n = 11: P (`Misere3Loss`); n = 12: N (`Misere3Win`); n = 13: N (`Misere3Win`); n = 14: N (`Misere3Win`); n = 15: N (`Misere3Win`); n = 16: N (`Misere3Win`); n = 17: N (`Misere3Win`); n = 18: N (`Misere3Win`); n = 19: N (`Misere3Win`); n = 20: N (`Misere3Win`)).",
+      "lean_theorem": "RunGameZ.fin3_misere_5_4_le_20",
+      "lean_statement_sha256": "24217c04ed496b8d6d2775e68dae8e3e73f114298bbdbe71b8c476dbe3d46add",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "fin3_misere_6_4_le_20",
+      "is_main": false,
+      "informal_statement": "In three-valued misère (6, 4) play from the empty position on Fin n for n = 1, 2, ..., 20, the 20-character outcome vector for n = 1..20 is `DDDDDDDDDNPNPPNNNNNN` (explicitly: n = 1: draw (`Misere3Draw`); n = 2: draw (`Misere3Draw`); n = 3: draw (`Misere3Draw`); n = 4: draw (`Misere3Draw`); n = 5: draw (`Misere3Draw`); n = 6: draw (`Misere3Draw`); n = 7: draw (`Misere3Draw`); n = 8: draw (`Misere3Draw`); n = 9: draw (`Misere3Draw`); n = 10: N (`Misere3Win`); n = 11: P (`Misere3Loss`); n = 12: N (`Misere3Win`); n = 13: P (`Misere3Loss`); n = 14: P (`Misere3Loss`); n = 15: N (`Misere3Win`); n = 16: N (`Misere3Win`); n = 17: N (`Misere3Win`); n = 18: N (`Misere3Win`); n = 19: N (`Misere3Win`); n = 20: N (`Misere3Win`)).",
+      "lean_theorem": "RunGameZ.fin3_misere_6_4_le_20",
+      "lean_statement_sha256": "c37234fe1436230d5b3493ba0332d2048c610a8db4c590569a0feb6c3900bec9",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "fin3_misere_7_4_le_20",
+      "is_main": false,
+      "informal_statement": "In three-valued misère (7, 4) play from the empty position on Fin n for n = 1, 2, ..., 20, the 20-character outcome vector for n = 1..20 is `DDDDDDDDDNPNNNNNNNNN` (explicitly: n = 1: draw (`Misere3Draw`); n = 2: draw (`Misere3Draw`); n = 3: draw (`Misere3Draw`); n = 4: draw (`Misere3Draw`); n = 5: draw (`Misere3Draw`); n = 6: draw (`Misere3Draw`); n = 7: draw (`Misere3Draw`); n = 8: draw (`Misere3Draw`); n = 9: draw (`Misere3Draw`); n = 10: N (`Misere3Win`); n = 11: P (`Misere3Loss`); n = 12: N (`Misere3Win`); n = 13: N (`Misere3Win`); n = 14: N (`Misere3Win`); n = 15: N (`Misere3Win`); n = 16: N (`Misere3Win`); n = 17: N (`Misere3Win`); n = 18: N (`Misere3Win`); n = 19: N (`Misere3Win`); n = 20: N (`Misere3Win`)).",
+      "lean_theorem": "RunGameZ.fin3_misere_7_4_le_20",
+      "lean_statement_sha256": "43b82a9d77cefafe8a5cea8e787b3bf315dc503e1622edde60ef2500677f8e5a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "fin3_misere_8_4_le_20",
+      "is_main": false,
+      "informal_statement": "In three-valued misère (8, 4) play from the empty position on Fin n for n = 1, 2, ..., 20, the 20-character outcome vector for n = 1..20 is `DDDDDDDDDDDNNNDNNNNP` (explicitly: n = 1: draw (`Misere3Draw`); n = 2: draw (`Misere3Draw`); n = 3: draw (`Misere3Draw`); n = 4: draw (`Misere3Draw`); n = 5: draw (`Misere3Draw`); n = 6: draw (`Misere3Draw`); n = 7: draw (`Misere3Draw`); n = 8: draw (`Misere3Draw`); n = 9: draw (`Misere3Draw`); n = 10: draw (`Misere3Draw`); n = 11: draw (`Misere3Draw`); n = 12: N (`Misere3Win`); n = 13: N (`Misere3Win`); n = 14: N (`Misere3Win`); n = 15: draw (`Misere3Draw`); n = 16: N (`Misere3Win`); n = 17: N (`Misere3Win`); n = 18: N (`Misere3Win`); n = 19: N (`Misere3Win`); n = 20: P (`Misere3Loss`)).",
+      "lean_theorem": "RunGameZ.fin3_misere_8_4_le_20",
+      "lean_statement_sha256": "ad490306e5c9e38c4cada14be28c1aac243ea4d829cf3ac42df5bc297818fcd1",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "fin3_misere_9_4_le_20",
+      "is_main": false,
+      "informal_statement": "In three-valued misère (9, 4) play from the empty position on Fin n for n = 1, 2, ..., 20, the 20-character outcome vector for n = 1..20 is `DDDDDDDDDDDDDNPNPNND` (explicitly: n = 1: draw (`Misere3Draw`); n = 2: draw (`Misere3Draw`); n = 3: draw (`Misere3Draw`); n = 4: draw (`Misere3Draw`); n = 5: draw (`Misere3Draw`); n = 6: draw (`Misere3Draw`); n = 7: draw (`Misere3Draw`); n = 8: draw (`Misere3Draw`); n = 9: draw (`Misere3Draw`); n = 10: draw (`Misere3Draw`); n = 11: draw (`Misere3Draw`); n = 12: draw (`Misere3Draw`); n = 13: draw (`Misere3Draw`); n = 14: N (`Misere3Win`); n = 15: P (`Misere3Loss`); n = 16: N (`Misere3Win`); n = 17: P (`Misere3Loss`); n = 18: N (`Misere3Win`); n = 19: N (`Misere3Win`); n = 20: draw (`Misere3Draw`)).",
+      "lean_theorem": "RunGameZ.fin3_misere_9_4_le_20",
+      "lean_statement_sha256": "149cc67d9c0ced7ae43388ddf3316e1d29d65ed8a25e65234f151032435fbc8b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "fin3_misere_5_5_le_20",
+      "is_main": false,
+      "informal_statement": "In three-valued misère (5, 5) play from the empty position on Fin n for n = 1, 2, ..., 20, the 20-character outcome vector for n = 1..20 is `DDDDDDDDDDDNPNPNNNNN` (explicitly: n = 1: draw (`Misere3Draw`); n = 2: draw (`Misere3Draw`); n = 3: draw (`Misere3Draw`); n = 4: draw (`Misere3Draw`); n = 5: draw (`Misere3Draw`); n = 6: draw (`Misere3Draw`); n = 7: draw (`Misere3Draw`); n = 8: draw (`Misere3Draw`); n = 9: draw (`Misere3Draw`); n = 10: draw (`Misere3Draw`); n = 11: draw (`Misere3Draw`); n = 12: N (`Misere3Win`); n = 13: P (`Misere3Loss`); n = 14: N (`Misere3Win`); n = 15: P (`Misere3Loss`); n = 16: N (`Misere3Win`); n = 17: N (`Misere3Win`); n = 18: N (`Misere3Win`); n = 19: N (`Misere3Win`); n = 20: N (`Misere3Win`)).",
+      "lean_theorem": "RunGameZ.fin3_misere_5_5_le_20",
+      "lean_statement_sha256": "16b72702f2b2e339649e1a6722a5be191bce7c60c18b6229f08e2f9c59f1dea4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "fin3_misere_6_5_le_20",
+      "is_main": false,
+      "informal_statement": "In three-valued misère (6, 5) play from the empty position on Fin n for n = 1, 2, ..., 20, the 20-character outcome vector for n = 1..20 is `DDDDDDDDDDDNPNNNPNNN` (explicitly: n = 1: draw (`Misere3Draw`); n = 2: draw (`Misere3Draw`); n = 3: draw (`Misere3Draw`); n = 4: draw (`Misere3Draw`); n = 5: draw (`Misere3Draw`); n = 6: draw (`Misere3Draw`); n = 7: draw (`Misere3Draw`); n = 8: draw (`Misere3Draw`); n = 9: draw (`Misere3Draw`); n = 10: draw (`Misere3Draw`); n = 11: draw (`Misere3Draw`); n = 12: N (`Misere3Win`); n = 13: P (`Misere3Loss`); n = 14: N (`Misere3Win`); n = 15: N (`Misere3Win`); n = 16: N (`Misere3Win`); n = 17: P (`Misere3Loss`); n = 18: N (`Misere3Win`); n = 19: N (`Misere3Win`); n = 20: N (`Misere3Win`)).",
+      "lean_theorem": "RunGameZ.fin3_misere_6_5_le_20",
+      "lean_statement_sha256": "9f0ef19fc2d1c947415f5c84a752fa573ff2735deb6dd948ff6694872240ada4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "fin3_misere_7_5_le_20",
+      "is_main": false,
+      "informal_statement": "In three-valued misère (7, 5) play from the empty position on Fin n for n = 1, 2, ..., 20, the 20-character outcome vector for n = 1..20 is `DDDDDDDDDDDNDNPNPNNP` (explicitly: n = 1: draw (`Misere3Draw`); n = 2: draw (`Misere3Draw`); n = 3: draw (`Misere3Draw`); n = 4: draw (`Misere3Draw`); n = 5: draw (`Misere3Draw`); n = 6: draw (`Misere3Draw`); n = 7: draw (`Misere3Draw`); n = 8: draw (`Misere3Draw`); n = 9: draw (`Misere3Draw`); n = 10: draw (`Misere3Draw`); n = 11: draw (`Misere3Draw`); n = 12: N (`Misere3Win`); n = 13: draw (`Misere3Draw`); n = 14: N (`Misere3Win`); n = 15: P (`Misere3Loss`); n = 16: N (`Misere3Win`); n = 17: P (`Misere3Loss`); n = 18: N (`Misere3Win`); n = 19: N (`Misere3Win`); n = 20: P (`Misere3Loss`)).",
+      "lean_theorem": "RunGameZ.fin3_misere_7_5_le_20",
+      "lean_statement_sha256": "ab494c4d503bb69b984f3298c7cc811523ef104ba715a563dcc31bdc5b33f9db",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "prop_fin3_misere_table_le_20",
+      "is_main": false,
+      "informal_statement": "Across all 16 pairs (a, d) and all deck sizes n = 1..20 from the empty position on Fin n, the three-valued misère outcomes (`Misere3Win` = N, `Misere3Loss` = P, `Misere3Draw` = D) match the exact 20-character vectors (3, 3): `DDDNNNNNNNNNNNNNNNNN`; (4, 3): `DDDDPNNNNNNNNNNNNNNN`; (5, 3): `DDDDDNPPPNNNNNNNNNNN`; (6, 3): `DDDDDDDNNNNNNNNNNNNN`; (7, 3): `DDDDDDDDPNNNNNNNNNNN`; (8, 3): `DDDDDDDDDNPPNNNNNNNN`; (9, 3): `DDDDDDDDDDDNNNNNNNNN`; (4, 4): `DDDDDNPNNNNNNNNNNNNN`; (5, 4): `DDDDDDDNNNPNNNNNNNNN`; (6, 4): `DDDDDDDDDNPNPPNNNNNN`; (7, 4): `DDDDDDDDDNPNNNNNNNNN`; (8, 4): `DDDDDDDDDDDNNNDNNNNP`; (9, 4): `DDDDDDDDDDDDDNPNPNND`; (5, 5): `DDDDDDDDDDDNPNPNNNNN`; (6, 5): `DDDDDDDDDDDNPNNNPNNN`; (7, 5): `DDDDDDDDDDDNDNPNPNNP`.",
+      "lean_theorem": "RunGameZ.prop_fin3_misere_table_le_20",
+      "lean_statement_sha256": "76cdc0871c2cb7cf31968158d346b368df1fc68bf55db9eff36d109d3814a570",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "prop_grid_misere_d4_d5_99_of_101",
+      "is_main": false,
+      "informal_statement": "Misère (a, 4) on ℚ is N for every a = 4, 5, 6, 7, 8, 9, 10, 11; misère (a, 4) on ℤ is N for a = 4, P for a = 5, P for a = 6, N for a = 7, N for a = 8 and P for a = 9; misère (a, 4) on ℕ is N for a = 4, P for a = 5, N for a = 6, N for a = 7, N for a = 8, P for a = 9 and N for a = 10; misère (5, 5) is N on ℚ, on ℕ and on ℤ; and misère (6, 5) is N on ℚ, on ℕ and on ℤ (27 cells).",
+      "lean_theorem": "RunGameZ.prop_grid_misere_d4_d5_99_of_101",
+      "lean_statement_sha256": "4fc78048ec1c99d0069f7c37b7a34f293f609cc1203c52504ead09086e30b01a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "prop_second_moves_Z_4_to_9",
+      "is_main": false,
+      "informal_statement": "For every integer x ≠ 0, over ℤ: `MisereWin 4 4 [0, x]` holds; if x is one of -4, -3, -2, -1, 1, 2, 3 then `MisereLoss 5 4 [0, x]` holds, and otherwise `MisereWin 5 4 [0, x]` holds; if x ≤ -6 or 6 ≤ x then `MisereLoss 6 4 [0, x]` holds, and otherwise `MisereWin 6 4 [0, x]` holds; `MisereWin 7 4 [0, x]` holds; `MisereWin 8 4 [0, x]` holds; and if x is one of -6, -5, -4, -3, -2, -1, 1, 2, 3 then `MisereLoss 9 4 [0, x]` holds, and otherwise `MisereWin 9 4 [0, x]` holds.",
+      "lean_theorem": "RunGameZ.prop_second_moves_Z_4_to_9",
+      "lean_statement_sha256": "c341dc763011f5881008fa6b2c9ad2d5815454e23f9b707a00921f0b898267fc",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "RunGameZ.prop_second_moves_Z_4_to_9_nonvacuous"
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "RunGameZ.cap",
+      "justification": "All four arguments are natural. Exactly f+1<a and g+1<d give positive offsets a−f−1 and d−g−1, hence a binomial ≥2 before subtracting one. The other branch returns zero.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "RunGameZ.cap1",
+      "justification": "The strict double guard makes both offsets positive. Twice the binomial is at least four before subtraction. If either guard fails the value is one.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "RunGameZ.cap1_ge_erdos_szekeres",
+      "justification": "For every a,d≥1 the natural predecessors are exact, including zero at equality. The product plus one is a lower bound on cap1 a d 0 0, with equality allowed.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "RunGameZ.capSF",
+      "justification": "Under the two strict guards put u=a−1−f and v=d−1−g. Both are ≥1. Of all u-subsets of u+v points, those containing a fixed point and omitting a second form a proper subfamily of size C(u+v−2,u−1). The difference is ≥1 before subtracting one. The corner gives exact zero. Outside the guard the result is zero.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "RunGameZ.erdos_szekeres_run",
+      "justification": "On any linear order both thresholds are ≥1. A duplicate-free list must have length strictly greater than the product of their exact predecessors. Equality is excluded.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "RunGameZ.normalLoss_fin_iff_not_normalWin",
+      "justification": "For positive a,d and n≥(a−1)(d−1)+1, each duplicate-free nonterminal Fin n list has Loss iff it lacks Win. Both predecessors are exact and equality is included.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "RunGameZ.normal_fin_determinacy",
+      "justification": "Both positive thresholds give exact predecessors. Every n at or above product+1 and every duplicate-free nonterminal list on Fin n are covered by the normal Win or Loss disjunction.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "RunGameZ.normal_fin_nil_determinacy",
+      "justification": "For a,d≥1 the predecessor product is exact. The inclusive size test is on n and both empty lists have type List (Fin n). The assertion is a disjunction.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "RunGameZ.normal_fintype_determinacy",
+      "justification": "For every finite linear order with card at least product+1, a,d≥1 make subtraction exact. Every duplicate-free nonterminal list gets the normal Win or Loss disjunction.",
+      "blocking": false
+    }
+  ],
+  "omitted_internal_footgun_signoffs": 6,
+  "scope": "Statement fidelity for the 240 ledger claims and 16 definitions. Five headlines include the expanded Proposition 5 core with 99 of 101 grid cells. The earlier 93-cell core is supporting. Source types resolve the packet’s elided deck parameters. Checked all 139 public Sanity statements, including 96 mapped examples. No proof replay or independent reconstruction of the supplied full source digest. The two omitted integer cells and broader conjectures are outside these claims.",
+  "shipped_source_files": 733
+}

@@ -1,0 +1,1611 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "RunGameZ.HasDecRun",
+      "type": "{α : Type u_1} → [LinearOrder α] → ℕ → List α → Prop",
+      "value": "fun {α : Type u_1} [LinearOrder α] (d : ℕ) (r : List α) =>\n  ∃ (sub : List α), sub.Sublist r ∧ sub.length = d ∧ List.Pairwise (fun (x1 x2 : α) => x1 > x2) sub"
+    },
+    {
+      "kind": "def",
+      "name": "RunGameZ.HasIncRun",
+      "type": "{α : Type u_1} → [LinearOrder α] → ℕ → List α → Prop",
+      "value": "fun {α : Type u_1} [LinearOrder α] (a : ℕ) (r : List α) =>\n  ∃ (sub : List α), sub.Sublist r ∧ sub.length = a ∧ List.Pairwise (fun (x1 x2 : α) => x1 < x2) sub"
+    },
+    {
+      "kind": "def",
+      "name": "RunGameZ.IsTerminal",
+      "type": "{α : Type u_1} → [LinearOrder α] → ℕ → ℕ → List α → Prop",
+      "value": "fun {α : Type u_1} [LinearOrder α] (a d : ℕ) (r : List α) => RunGameZ.HasIncRun a r ∨ RunGameZ.HasDecRun d r"
+    },
+    {
+      "kind": "def",
+      "name": "RunGameZ.Misere3Draw",
+      "type": "{α : Type u_1} → [LinearOrder α] → ℕ → ℕ → List α → Prop",
+      "value": "fun {α : Type u_1} [LinearOrder α] (a d : ℕ) (r : List α) => ¬RunGameZ.Misere3Win a d r ∧ ¬RunGameZ.Misere3Loss a d r"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "implicit",
+              "name": "r",
+              "type": "List α"
+            },
+            {
+              "binder": "explicit",
+              "name": "hne",
+              "type": "∃ (v : α), v ∉ r"
+            },
+            {
+              "binder": "explicit",
+              "name": "hwin",
+              "type": "∀ v ∉ r, ¬RunGameZ.IsTerminal a d (r ++ [v]) → RunGameZ.Misere3Win a d (r ++ [v])"
+            }
+          ],
+          "name": "RunGameZ.Misere3Loss.mk",
+          "type": "∀ {α : Type u} [inst : LinearOrder α] {a d : ℕ} {r : List α},\n  (∃ (v : α), v ∉ r) →\n    (∀ v ∉ r, ¬RunGameZ.IsTerminal a d (r ++ [v]) → RunGameZ.Misere3Win a d (r ++ [v])) → RunGameZ.Misere3Loss a d r"
+        }
+      ],
+      "kind": "inductive",
+      "name": "RunGameZ.Misere3Loss",
+      "type": "{α : Type u} → [LinearOrder α] → ℕ → ℕ → List α → Prop"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "implicit",
+              "name": "r",
+              "type": "List α"
+            },
+            {
+              "binder": "explicit",
+              "name": "v",
+              "type": "α"
+            },
+            {
+              "binder": "explicit",
+              "name": "hv",
+              "type": "v ∉ r"
+            },
+            {
+              "binder": "explicit",
+              "name": "hnt",
+              "type": "¬RunGameZ.IsTerminal a d (r ++ [v])"
+            },
+            {
+              "binder": "explicit",
+              "name": "hloss",
+              "type": "RunGameZ.Misere3Loss a d (r ++ [v])"
+            }
+          ],
+          "name": "RunGameZ.Misere3Win.mk",
+          "type": "∀ {α : Type u} [inst : LinearOrder α] {a d : ℕ} {r : List α},\n  ∀ v ∉ r, ¬RunGameZ.IsTerminal a d (r ++ [v]) → RunGameZ.Misere3Loss a d (r ++ [v]) → RunGameZ.Misere3Win a d r"
+        }
+      ],
+      "kind": "inductive",
+      "name": "RunGameZ.Misere3Win",
+      "type": "{α : Type u} → [LinearOrder α] → ℕ → ℕ → List α → Prop"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "implicit",
+              "name": "r",
+              "type": "List α"
+            },
+            {
+              "binder": "explicit",
+              "name": "h",
+              "type": "∀ x ∉ r, ¬RunGameZ.IsTerminal a d (r ++ [x]) → RunGameZ.MisereWin a d (r ++ [x])"
+            }
+          ],
+          "name": "RunGameZ.MisereLoss.mk",
+          "type": "∀ {α : Type u_1} [inst : LinearOrder α] {a d : ℕ} {r : List α},\n  (∀ x ∉ r, ¬RunGameZ.IsTerminal a d (r ++ [x]) → RunGameZ.MisereWin a d (r ++ [x])) → RunGameZ.MisereLoss a d r"
+        }
+      ],
+      "kind": "inductive",
+      "name": "RunGameZ.MisereLoss",
+      "type": "{α : Type u_1} → [LinearOrder α] → ℕ → ℕ → List α → Prop"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "implicit",
+              "name": "r",
+              "type": "List α"
+            },
+            {
+              "binder": "explicit",
+              "name": "x",
+              "type": "α"
+            },
+            {
+              "binder": "explicit",
+              "name": "hx",
+              "type": "x ∉ r"
+            },
+            {
+              "binder": "explicit",
+              "name": "hnt",
+              "type": "¬RunGameZ.IsTerminal a d (r ++ [x])"
+            },
+            {
+              "binder": "explicit",
+              "name": "hloss",
+              "type": "RunGameZ.MisereLoss a d (r ++ [x])"
+            }
+          ],
+          "name": "RunGameZ.MisereWin.mk",
+          "type": "∀ {α : Type u_1} [inst : LinearOrder α] {a d : ℕ} {r : List α},\n  ∀ x ∉ r, ¬RunGameZ.IsTerminal a d (r ++ [x]) → RunGameZ.MisereLoss a d (r ++ [x]) → RunGameZ.MisereWin a d r"
+        }
+      ],
+      "kind": "inductive",
+      "name": "RunGameZ.MisereWin",
+      "type": "{α : Type u_1} → [LinearOrder α] → ℕ → ℕ → List α → Prop"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "implicit",
+              "name": "r",
+              "type": "List α"
+            },
+            {
+              "binder": "explicit",
+              "name": "hne",
+              "type": "∃ (x : α), x ∉ r"
+            },
+            {
+              "binder": "explicit",
+              "name": "hnt",
+              "type": "∀ x ∉ r, ¬RunGameZ.IsTerminal a d (r ++ [x])"
+            },
+            {
+              "binder": "explicit",
+              "name": "hwin",
+              "type": "∀ x ∉ r, RunGameZ.NormalWin a d (r ++ [x])"
+            }
+          ],
+          "name": "RunGameZ.NormalLoss.mk",
+          "type": "∀ {α : Type u_1} [inst : LinearOrder α] {a d : ℕ} {r : List α},\n  (∃ (x : α), x ∉ r) →\n    (∀ x ∉ r, ¬RunGameZ.IsTerminal a d (r ++ [x])) →\n      (∀ x ∉ r, RunGameZ.NormalWin a d (r ++ [x])) → RunGameZ.NormalLoss a d r"
+        }
+      ],
+      "kind": "inductive",
+      "name": "RunGameZ.NormalLoss",
+      "type": "{α : Type u_1} → [LinearOrder α] → ℕ → ℕ → List α → Prop"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "implicit",
+              "name": "r",
+              "type": "List α"
+            },
+            {
+              "binder": "explicit",
+              "name": "x",
+              "type": "α"
+            },
+            {
+              "binder": "explicit",
+              "name": "hx",
+              "type": "x ∉ r"
+            },
+            {
+              "binder": "explicit",
+              "name": "ht",
+              "type": "RunGameZ.IsTerminal a d (r ++ [x])"
+            }
+          ],
+          "name": "RunGameZ.NormalWin.term",
+          "type": "∀ {α : Type u_1} [inst : LinearOrder α] {a d : ℕ} {r : List α},\n  ∀ x ∉ r, RunGameZ.IsTerminal a d (r ++ [x]) → RunGameZ.NormalWin a d r"
+        },
+        {
+          "arguments": [
+            {
+              "binder": "implicit",
+              "name": "r",
+              "type": "List α"
+            },
+            {
+              "binder": "explicit",
+              "name": "x",
+              "type": "α"
+            },
+            {
+              "binder": "explicit",
+              "name": "hx",
+              "type": "x ∉ r"
+            },
+            {
+              "binder": "explicit",
+              "name": "hnt",
+              "type": "¬RunGameZ.IsTerminal a d (r ++ [x])"
+            },
+            {
+              "binder": "explicit",
+              "name": "hloss",
+              "type": "RunGameZ.NormalLoss a d (r ++ [x])"
+            }
+          ],
+          "name": "RunGameZ.NormalWin.step",
+          "type": "∀ {α : Type u_1} [inst : LinearOrder α] {a d : ℕ} {r : List α},\n  ∀ x ∉ r, ¬RunGameZ.IsTerminal a d (r ++ [x]) → RunGameZ.NormalLoss a d (r ++ [x]) → RunGameZ.NormalWin a d r"
+        }
+      ],
+      "kind": "inductive",
+      "name": "RunGameZ.NormalWin",
+      "type": "{α : Type u_1} → [LinearOrder α] → ℕ → ℕ → List α → Prop"
+    },
+    {
+      "kind": "def",
+      "name": "RunGameZ.cap",
+      "type": "ℕ → ℕ → ℕ → ℕ → ℕ",
+      "value": "fun (a d f g : ℕ) => if f + 1 < a ∧ g + 1 < d then (a - f - 1 + (d - g - 1)).choose (a - f - 1) - 1 else 0"
+    },
+    {
+      "kind": "def",
+      "name": "RunGameZ.cap1",
+      "type": "ℕ → ℕ → ℕ → ℕ → ℕ",
+      "value": "fun (a d f g : ℕ) => if f + 1 < a ∧ g + 1 < d then 2 * (a - f - 1 + (d - g - 1)).choose (a - f - 1) - 1 else 1"
+    },
+    {
+      "kind": "def",
+      "name": "RunGameZ.capSF",
+      "type": "ℕ → ℕ → ℕ → ℕ → ℕ",
+      "value": "fun (a d f g : ℕ) =>\n  if f + 1 < a ∧ g + 1 < d then\n    (a - 1 - f + (d - 1 - g)).choose (a - 1 - f) - (a - 1 - f + (d - 1 - g) - 2).choose (a - 1 - f - 1) - 1\n  else 0"
+    },
+    {
+      "kind": "def",
+      "name": "RunGameZ.decEnd",
+      "type": "{α : Type u_1} → [LinearOrder α] → List α → α → ℕ",
+      "value": "fun {α : Type u_1} [LinearOrder α] (r : List α) (v : α) =>\n  RunGameZ.listMax\n    (List.map List.length\n      (List.filter (fun (s : List α) => decide (List.Pairwise (fun (x1 x2 : α) => x1 > x2) s ∧ ∀ x ∈ s, v < x))\n        r.sublists))"
+    },
+    {
+      "kind": "def",
+      "name": "RunGameZ.incEnd",
+      "type": "{α : Type u_1} → [LinearOrder α] → List α → α → ℕ",
+      "value": "fun {α : Type u_1} [LinearOrder α] (r : List α) (v : α) =>\n  RunGameZ.listMax\n    (List.map List.length\n      (List.filter (fun (s : List α) => decide (List.Pairwise (fun (x1 x2 : α) => x1 < x2) s ∧ ∀ x ∈ s, x < v))\n        r.sublists))"
+    },
+    {
+      "equations": [
+        {
+          "name": "RunGameZ.listMax.eq_1",
+          "statement": "RunGameZ.listMax [] = 0"
+        },
+        {
+          "name": "RunGameZ.listMax.eq_2",
+          "statement": "∀ (x_1 : ℕ) (xs : List ℕ), RunGameZ.listMax (x_1 :: xs) = max x_1 (RunGameZ.listMax xs)"
+        }
+      ],
+      "kind": "def",
+      "name": "RunGameZ.listMax",
+      "type": "List ℕ → ℕ",
+      "value": "fun (x : List ℕ) => List.brecOn x RunGameZ.listMax._f"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "RunGameZ.cap",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "RunGameZ.cap1",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "RunGameZ.cap1_ge_erdos_szekeres",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "RunGameZ.capSF",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "RunGameZ.erdos_szekeres_run",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "RunGameZ.misere3_iff_misere_of_card_ge",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "RunGameZ.misere_3_3_Q_0_1_neg1_half_safe",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "RunGameZ.noMinMax_exists_term_of_pred_term",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "RunGameZ.normalLoss_fin_iff_not_normalWin",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "RunGameZ.normal_fin_determinacy",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "RunGameZ.normal_fin_nil_determinacy",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "RunGameZ.normal_fintype_determinacy",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "RunGameZ.normal_iff_misere_nil",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "RunGameZ.normal_iff_misere_of_noMinMax",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "RunGameZ.not_terminal_of_not_pred_terminal_append",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "RunGameZ.albert_et_al_2009_refuted",
+      "statement": "(RunGameZ.MisereWin 5 4 [] ∧ ¬RunGameZ.MisereWin 5 4 []) ∧ RunGameZ.NormalWin 6 5 [] ∧ ¬RunGameZ.NormalWin 6 5 []",
+      "statement_sha256": "7228fb18cf99826c3d9f2823ff72b40546a9db876de76d5f210bf80a9ee125a3"
+    },
+    {
+      "name": "RunGameZ.albert_et_al_2009_refuted_full",
+      "statement": "(RunGameZ.MisereWin 5 4 [] ∧ RunGameZ.MisereLoss 5 4 [] ∧ RunGameZ.MisereLoss 5 4 []) ∧ RunGameZ.NormalWin 6 5 [] ∧ RunGameZ.NormalLoss 6 5 []",
+      "statement_sha256": "aebfcbd7be773d5b17995322bcfb7f7da658a32d2dd52b7c56fe144c0c16bb14"
+    },
+    {
+      "name": "RunGameZ.all_4_headline_theorems_complete",
+      "statement": "((RunGameZ.MisereWin 5 4 [] ∧ RunGameZ.MisereLoss 5 4 [] ∧ RunGameZ.MisereLoss 5 4 []) ∧ RunGameZ.NormalWin 6 5 [] ∧ RunGameZ.NormalLoss 6 5 []) ∧ (RunGameZ.NormalWin 6 5 [] ∧ RunGameZ.NormalLoss 6 5 [] ∧ RunGameZ.NormalLoss 6 5 []) ∧ (RunGameZ.MisereWin 6 4 [] ∧ RunGameZ.MisereWin 6 4 [] ∧ RunGameZ.MisereLoss 6 4 []) ∧ RunGameZ.NormalWin 7 5 [] ∧ RunGameZ.NormalWin 7 5 [] ∧ RunGameZ.NormalLoss 7 5 []",
+      "statement_sha256": "14f245aa6df3db0778dff983606e642da538bb5809a726f63999c3dbb366bde0"
+    },
+    {
+      "name": "RunGameZ.cap1_6_5_zero_zero",
+      "statement": "RunGameZ.cap1 6 5 0 0 = 251",
+      "statement_sha256": "8c43615721ae1ef718aece37b23bad5d98a9c6f097bb7d4f725b4edeca396574"
+    },
+    {
+      "name": "RunGameZ.cap1_anti",
+      "statement": "∀ {a d f₁ g₁ f₂ g₂ : ℕ}, f₁ ≤ f₂ → g₁ ≤ g₂ → RunGameZ.cap1 a d f₂ g₂ ≤ RunGameZ.cap1 a d f₁ g₁",
+      "statement_sha256": "7ed6c3cf782f062c64e9711f5638def679546cc2f860cc5bdce0eaef13ff99c4"
+    },
+    {
+      "name": "RunGameZ.cap1_anti_left",
+      "statement": "∀ {a d f g : ℕ}, RunGameZ.cap1 a d (f + 1) g ≤ RunGameZ.cap1 a d f g",
+      "statement_sha256": "b83bf9811926a8a681a82afe3c70d88f9e03ceb7c884ae2c44827f7bbfbe8b3b"
+    },
+    {
+      "name": "RunGameZ.cap1_anti_right",
+      "statement": "∀ {a d f g : ℕ}, RunGameZ.cap1 a d f (g + 1) ≤ RunGameZ.cap1 a d f g",
+      "statement_sha256": "63e18888f01d7ad78795a813399364a840fce0002f2fdfff64468e83f5ec7414"
+    },
+    {
+      "name": "RunGameZ.cap1_dead",
+      "statement": "∀ {a d f g : ℕ}, ¬(f + 1 < a ∧ g + 1 < d) → RunGameZ.cap1 a d f g = 1",
+      "statement_sha256": "82bef93d6a173fffd22d2d17c6303089f3c93c27ffa06ec138de48004318fab4"
+    },
+    {
+      "name": "RunGameZ.cap1_eq_two_mul_cap_add_one",
+      "statement": "∀ (a d f g : ℕ), RunGameZ.cap1 a d f g = 2 * RunGameZ.cap a d f g + 1",
+      "statement_sha256": "ea993790690ddb90e710c4ffb0e85ac0c3fa4ec72bb447d0d333d26358cc849d"
+    },
+    {
+      "name": "RunGameZ.cap1_ge_erdos_szekeres",
+      "statement": "∀ {a d : ℕ}, 1 ≤ a → 1 ≤ d → (a - 1) * (d - 1) + 1 ≤ RunGameZ.cap1 a d 0 0",
+      "statement_sha256": "8dc46f371518747fdaac34eba3b2ad3796980ad1060df4155ccb2c201b5dceac"
+    },
+    {
+      "name": "RunGameZ.cap1_pos",
+      "statement": "∀ (a d f g : ℕ), 1 ≤ RunGameZ.cap1 a d f g",
+      "statement_sha256": "52557d30055de5375096bca2a5573e11719a5132f133acd3958329606bbb159c"
+    },
+    {
+      "name": "RunGameZ.cap1_recurrence",
+      "statement": "∀ {a d f g : ℕ}, f + 1 < a → g + 1 < d → RunGameZ.cap1 a d f g = RunGameZ.cap1 a d (f + 1) g + RunGameZ.cap1 a d f (g + 1) + 1",
+      "statement_sha256": "693eb265fba40e2bb4bb5f88358f53b7dbbb28acd3e3372e1e023dca684c367c"
+    },
+    {
+      "name": "RunGameZ.capSF_6_5_zero_zero",
+      "statement": "RunGameZ.capSF 6 5 0 0 = 90",
+      "statement_sha256": "fe4c233be148624a39c327cc0d8fe7c5443292f1aea3b85b89b9861e4f31a731"
+    },
+    {
+      "name": "RunGameZ.capSF_anti",
+      "statement": "∀ {a d f₁ g₁ f₂ g₂ : ℕ}, f₁ ≤ f₂ → g₁ ≤ g₂ → RunGameZ.capSF a d f₂ g₂ ≤ RunGameZ.capSF a d f₁ g₁",
+      "statement_sha256": "f73c35b73e780304e97ac9bb5009d69f7254c527be55fef54ea9db1bd0e77a58"
+    },
+    {
+      "name": "RunGameZ.capSF_corner",
+      "statement": "∀ {a d f g : ℕ}, f + 2 = a → g + 2 = d → RunGameZ.capSF a d f g = 0",
+      "statement_sha256": "334bde69d00be41ae74d60adb7b805d5d2f0ece1efb0f52fddc4199ff7ab762f"
+    },
+    {
+      "name": "RunGameZ.capSF_dead",
+      "statement": "∀ {a d f g : ℕ}, ¬(f + 1 < a ∧ g + 1 < d) → RunGameZ.capSF a d f g = 0",
+      "statement_sha256": "507e9da47a9e41fae49887b4669be53a624e1def1b5633c097024f63b33c60f0"
+    },
+    {
+      "name": "RunGameZ.capSF_pos_iff",
+      "statement": "∀ {a d f g : ℕ}, 1 ≤ RunGameZ.capSF a d f g ↔ f + 1 < a ∧ g + 1 < d ∧ ¬(f + 2 = a ∧ g + 2 = d)",
+      "statement_sha256": "15aadaa90a4950538553c82bf4f7d72b2fc43aec87b4678032392f2000c9d5ae"
+    },
+    {
+      "name": "RunGameZ.capSF_recurrence",
+      "statement": "∀ {a d f g : ℕ}, 1 ≤ RunGameZ.capSF a d f g → RunGameZ.capSF a d f g = RunGameZ.capSF a d (f + 1) g + RunGameZ.capSF a d f (g + 1) + 1",
+      "statement_sha256": "b5d283b1f76a4dccaf19b8d0eff38fdf1d5fe623373b597acfa67b0d39b27640"
+    },
+    {
+      "name": "RunGameZ.cap_anti",
+      "statement": "∀ {a d f₁ g₁ f₂ g₂ : ℕ}, f₁ ≤ f₂ → g₁ ≤ g₂ → RunGameZ.cap a d f₂ g₂ ≤ RunGameZ.cap a d f₁ g₁",
+      "statement_sha256": "a22263c5a1cd700add30bf04935eb504422b6e790be142c7887bf2772d59771e"
+    },
+    {
+      "name": "RunGameZ.cap_anti_left",
+      "statement": "∀ {a d f g : ℕ}, RunGameZ.cap a d (f + 1) g ≤ RunGameZ.cap a d f g",
+      "statement_sha256": "9bf41902c67d5aa6001821f176f4de5f6c15cf429df2e4f8b66733aebf0e1a78"
+    },
+    {
+      "name": "RunGameZ.cap_anti_right",
+      "statement": "∀ {a d f g : ℕ}, RunGameZ.cap a d f (g + 1) ≤ RunGameZ.cap a d f g",
+      "statement_sha256": "a4c639b63bb2c8df32761346d68ecd608b8374cb1a9f3084089b5239aca4069d"
+    },
+    {
+      "name": "RunGameZ.cap_dead",
+      "statement": "∀ {a d f g : ℕ}, ¬(f + 1 < a ∧ g + 1 < d) → RunGameZ.cap a d f g = 0",
+      "statement_sha256": "7c578803d6bef43bb824c6ef3ef8a8229d55b71841154b6d2eb5d7b91a3a515d"
+    },
+    {
+      "name": "RunGameZ.cap_pos",
+      "statement": "∀ {a d f g : ℕ}, f + 1 < a → g + 1 < d → 1 ≤ RunGameZ.cap a d f g",
+      "statement_sha256": "33c777aa5a43a586dbf1f0a9106dc232fc8d8f8eaf19f6d7076867dc7571741d"
+    },
+    {
+      "name": "RunGameZ.cap_pos_iff",
+      "statement": "∀ {a d f g : ℕ}, 1 ≤ RunGameZ.cap a d f g ↔ f + 1 < a ∧ g + 1 < d",
+      "statement_sha256": "c766613d57a017f6230dbe714ae7f9435abf6db57e7398d39217bee50a87a0c6"
+    },
+    {
+      "name": "RunGameZ.cap_recurrence",
+      "statement": "∀ {a d f g : ℕ}, f + 1 < a → g + 1 < d → RunGameZ.cap a d f g = RunGameZ.cap a d (f + 1) g + RunGameZ.cap a d f (g + 1) + 1",
+      "statement_sha256": "7c148c1ddc7697b3d5d2c18ba0b334212ed3fd9b1aad1bdd754a9752f636ab66"
+    },
+    {
+      "name": "RunGameZ.decEnd_anti_card",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] {r : List α} {u v : α}, u ≤ v → RunGameZ.decEnd r v ≤ RunGameZ.decEnd r u",
+      "statement_sha256": "5cce203b60b8fd05cf935071bc03bab75fb77b317b7a7bd62a051381cafb9182"
+    },
+    {
+      "name": "RunGameZ.decEnd_append_singleton",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] (r : List α) (w v : α), RunGameZ.decEnd (r ++ [w]) v = if v < w then max (RunGameZ.decEnd r v) (RunGameZ.decEnd r w + 1) else RunGameZ.decEnd r v",
+      "statement_sha256": "f1b5c29968aaa628056374f193cb9d518f27d04e807da43fe13839640b601830"
+    },
+    {
+      "name": "RunGameZ.erdos_szekeres_run",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] {a d : ℕ}, 1 ≤ a → 1 ≤ d → ∀ {r : List α}, r.Nodup → (a - 1) * (d - 1) < r.length → RunGameZ.IsTerminal a d r",
+      "statement_sha256": "07be592bdc748856e814caab8febd10d166a2d21e3a09ced0a594c36de070eb6"
+    },
+    {
+      "name": "RunGameZ.exists_between_list_gt",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] [NoMaxOrder α] [DenselyOrdered α] (r : List α) (v : α), ∃ (u : α), v < u ∧ ∀ w ∈ r, v < w → u < w",
+      "statement_sha256": "5b846fbcc0832f8604a7b65f5723eff9aa40c9a1f1403e893ee22572a9edafaa"
+    },
+    {
+      "name": "RunGameZ.exists_between_list_lt",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] [NoMinOrder α] [DenselyOrdered α] (r : List α) (v : α), ∃ u < v, ∀ w ∈ r, w < v → w < u",
+      "statement_sha256": "fcc360d64dfa3d7a7679f1a76be8b68d83b31f216ec96110d22ff15c1298f2e2"
+    },
+    {
+      "name": "RunGameZ.exists_decEnd_witness",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] (r : List α) (v : α), ∃ (sub : List α), sub.Sublist r ∧ sub.length = RunGameZ.decEnd r v ∧ List.Pairwise (fun (x1 x2 : α) => x1 > x2) sub ∧ ∀ x ∈ sub, v < x",
+      "statement_sha256": "13eeb2aab05ee5ddd348a9e763f76141cec10ca0376cf98d00f30c150a716fad"
+    },
+    {
+      "name": "RunGameZ.exists_gt_all",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] [Nonempty α] [NoMaxOrder α] (s : List α), ∃ (y : α), ∀ w ∈ s, w < y",
+      "statement_sha256": "dd637f16824e8de2859589179187e639a8221202f840c380b3d2b339b17ccee8"
+    },
+    {
+      "name": "RunGameZ.exists_incEnd_witness",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] (r : List α) (v : α), ∃ (sub : List α), sub.Sublist r ∧ sub.length = RunGameZ.incEnd r v ∧ List.Pairwise (fun (x1 x2 : α) => x1 < x2) sub ∧ ∀ x ∈ sub, x < v",
+      "statement_sha256": "e07904c32f00316707d0ad1917c4c7107aba336197d51ef5e6936cb0cafebda0"
+    },
+    {
+      "name": "RunGameZ.exists_lt_all",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] [Nonempty α] [NoMinOrder α] (s : List α), ∃ (y : α), ∀ w ∈ s, y < w",
+      "statement_sha256": "0d2bb95a5c53fdb2bcfcf96fdb670e0ee4ec08af0c06f26db2e28ecec3406ebb"
+    },
+    {
+      "name": "RunGameZ.exists_mem_listMax",
+      "statement": "∀ {xs : List ℕ}, xs ≠ [] → RunGameZ.listMax xs ∈ xs",
+      "statement_sha256": "b43bf20c54a18082257c9f95291f1b61624449889f26880e5c05636e9ea2f2c5"
+    },
+    {
+      "name": "RunGameZ.fin3_misere_3_3_le_20",
+      "statement": "RunGameZ.Misere3Draw 3 3 [] ∧ RunGameZ.Misere3Draw 3 3 [] ∧ RunGameZ.Misere3Draw 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 []",
+      "statement_sha256": "490262e4ed0dea0697a679b79f8031a8b6d3a89c785077a987380e27669bb547"
+    },
+    {
+      "name": "RunGameZ.fin3_misere_4_3_le_20",
+      "statement": "RunGameZ.Misere3Draw 4 3 [] ∧ RunGameZ.Misere3Draw 4 3 [] ∧ RunGameZ.Misere3Draw 4 3 [] ∧ RunGameZ.Misere3Draw 4 3 [] ∧ RunGameZ.Misere3Loss 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 []",
+      "statement_sha256": "1f401056a33224e4de5145d0f93890c8b8badd22e3964d307b1f3a437e13c388"
+    },
+    {
+      "name": "RunGameZ.fin3_misere_4_4_le_20",
+      "statement": "RunGameZ.Misere3Draw 4 4 [] ∧ RunGameZ.Misere3Draw 4 4 [] ∧ RunGameZ.Misere3Draw 4 4 [] ∧ RunGameZ.Misere3Draw 4 4 [] ∧ RunGameZ.Misere3Draw 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Loss 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Win 4 4 []",
+      "statement_sha256": "f2d7b1a3a2af6d8d50182f396def91dedb74d373472f113d106e1da5294b4fe7"
+    },
+    {
+      "name": "RunGameZ.fin3_misere_5_3_le_20",
+      "statement": "RunGameZ.Misere3Draw 5 3 [] ∧ RunGameZ.Misere3Draw 5 3 [] ∧ RunGameZ.Misere3Draw 5 3 [] ∧ RunGameZ.Misere3Draw 5 3 [] ∧ RunGameZ.Misere3Draw 5 3 [] ∧ RunGameZ.Misere3Win 5 3 [] ∧ RunGameZ.Misere3Loss 5 3 [] ∧ RunGameZ.Misere3Loss 5 3 [] ∧ RunGameZ.Misere3Loss 5 3 [] ∧ RunGameZ.Misere3Win 5 3 [] ∧ RunGameZ.Misere3Win 5 3 [] ∧ RunGameZ.Misere3Win 5 3 [] ∧ RunGameZ.Misere3Win 5 3 [] ∧ RunGameZ.Misere3Win 5 3 [] ∧ RunGameZ.Misere3Win 5 3 [] ∧ RunGameZ.Misere3Win 5 3 [] ∧ RunGameZ.Misere3Win 5 3 [] ∧ RunGameZ.Misere3Win 5 3 [] ∧ RunGameZ.Misere3Win 5 3 [] ∧ RunGameZ.Misere3Win 5 3 []",
+      "statement_sha256": "29abbb637d1dd93a8bc35960ff15622912881672ef8483f63896da8ec568a64b"
+    },
+    {
+      "name": "RunGameZ.fin3_misere_5_4_le_20",
+      "statement": "RunGameZ.Misere3Draw 5 4 [] ∧ RunGameZ.Misere3Draw 5 4 [] ∧ RunGameZ.Misere3Draw 5 4 [] ∧ RunGameZ.Misere3Draw 5 4 [] ∧ RunGameZ.Misere3Draw 5 4 [] ∧ RunGameZ.Misere3Draw 5 4 [] ∧ RunGameZ.Misere3Draw 5 4 [] ∧ RunGameZ.Misere3Win 5 4 [] ∧ RunGameZ.Misere3Win 5 4 [] ∧ RunGameZ.Misere3Win 5 4 [] ∧ RunGameZ.Misere3Loss 5 4 [] ∧ RunGameZ.Misere3Win 5 4 [] ∧ RunGameZ.Misere3Win 5 4 [] ∧ RunGameZ.Misere3Win 5 4 [] ∧ RunGameZ.Misere3Win 5 4 [] ∧ RunGameZ.Misere3Win 5 4 [] ∧ RunGameZ.Misere3Win 5 4 [] ∧ RunGameZ.Misere3Win 5 4 [] ∧ RunGameZ.Misere3Win 5 4 [] ∧ RunGameZ.Misere3Win 5 4 []",
+      "statement_sha256": "24217c04ed496b8d6d2775e68dae8e3e73f114298bbdbe71b8c476dbe3d46add"
+    },
+    {
+      "name": "RunGameZ.fin3_misere_5_5_le_20",
+      "statement": "RunGameZ.Misere3Draw 5 5 [] ∧ RunGameZ.Misere3Draw 5 5 [] ∧ RunGameZ.Misere3Draw 5 5 [] ∧ RunGameZ.Misere3Draw 5 5 [] ∧ RunGameZ.Misere3Draw 5 5 [] ∧ RunGameZ.Misere3Draw 5 5 [] ∧ RunGameZ.Misere3Draw 5 5 [] ∧ RunGameZ.Misere3Draw 5 5 [] ∧ RunGameZ.Misere3Draw 5 5 [] ∧ RunGameZ.Misere3Draw 5 5 [] ∧ RunGameZ.Misere3Draw 5 5 [] ∧ RunGameZ.Misere3Win 5 5 [] ∧ RunGameZ.Misere3Loss 5 5 [] ∧ RunGameZ.Misere3Win 5 5 [] ∧ RunGameZ.Misere3Loss 5 5 [] ∧ RunGameZ.Misere3Win 5 5 [] ∧ RunGameZ.Misere3Win 5 5 [] ∧ RunGameZ.Misere3Win 5 5 [] ∧ RunGameZ.Misere3Win 5 5 [] ∧ RunGameZ.Misere3Win 5 5 []",
+      "statement_sha256": "16b72702f2b2e339649e1a6722a5be191bce7c60c18b6229f08e2f9c59f1dea4"
+    },
+    {
+      "name": "RunGameZ.fin3_misere_6_3_le_20",
+      "statement": "RunGameZ.Misere3Draw 6 3 [] ∧ RunGameZ.Misere3Draw 6 3 [] ∧ RunGameZ.Misere3Draw 6 3 [] ∧ RunGameZ.Misere3Draw 6 3 [] ∧ RunGameZ.Misere3Draw 6 3 [] ∧ RunGameZ.Misere3Draw 6 3 [] ∧ RunGameZ.Misere3Draw 6 3 [] ∧ RunGameZ.Misere3Win 6 3 [] ∧ RunGameZ.Misere3Win 6 3 [] ∧ RunGameZ.Misere3Win 6 3 [] ∧ RunGameZ.Misere3Win 6 3 [] ∧ RunGameZ.Misere3Win 6 3 [] ∧ RunGameZ.Misere3Win 6 3 [] ∧ RunGameZ.Misere3Win 6 3 [] ∧ RunGameZ.Misere3Win 6 3 [] ∧ RunGameZ.Misere3Win 6 3 [] ∧ RunGameZ.Misere3Win 6 3 [] ∧ RunGameZ.Misere3Win 6 3 [] ∧ RunGameZ.Misere3Win 6 3 [] ∧ RunGameZ.Misere3Win 6 3 []",
+      "statement_sha256": "a6746bf72acff816a2328526cec67b2232b5e56016279a94dc48e4474643556f"
+    },
+    {
+      "name": "RunGameZ.fin3_misere_6_4_le_20",
+      "statement": "RunGameZ.Misere3Draw 6 4 [] ∧ RunGameZ.Misere3Draw 6 4 [] ∧ RunGameZ.Misere3Draw 6 4 [] ∧ RunGameZ.Misere3Draw 6 4 [] ∧ RunGameZ.Misere3Draw 6 4 [] ∧ RunGameZ.Misere3Draw 6 4 [] ∧ RunGameZ.Misere3Draw 6 4 [] ∧ RunGameZ.Misere3Draw 6 4 [] ∧ RunGameZ.Misere3Draw 6 4 [] ∧ RunGameZ.Misere3Win 6 4 [] ∧ RunGameZ.Misere3Loss 6 4 [] ∧ RunGameZ.Misere3Win 6 4 [] ∧ RunGameZ.Misere3Loss 6 4 [] ∧ RunGameZ.Misere3Loss 6 4 [] ∧ RunGameZ.Misere3Win 6 4 [] ∧ RunGameZ.Misere3Win 6 4 [] ∧ RunGameZ.Misere3Win 6 4 [] ∧ RunGameZ.Misere3Win 6 4 [] ∧ RunGameZ.Misere3Win 6 4 [] ∧ RunGameZ.Misere3Win 6 4 []",
+      "statement_sha256": "c37234fe1436230d5b3493ba0332d2048c610a8db4c590569a0feb6c3900bec9"
+    },
+    {
+      "name": "RunGameZ.fin3_misere_6_5_le_20",
+      "statement": "RunGameZ.Misere3Draw 6 5 [] ∧ RunGameZ.Misere3Draw 6 5 [] ∧ RunGameZ.Misere3Draw 6 5 [] ∧ RunGameZ.Misere3Draw 6 5 [] ∧ RunGameZ.Misere3Draw 6 5 [] ∧ RunGameZ.Misere3Draw 6 5 [] ∧ RunGameZ.Misere3Draw 6 5 [] ∧ RunGameZ.Misere3Draw 6 5 [] ∧ RunGameZ.Misere3Draw 6 5 [] ∧ RunGameZ.Misere3Draw 6 5 [] ∧ RunGameZ.Misere3Draw 6 5 [] ∧ RunGameZ.Misere3Win 6 5 [] ∧ RunGameZ.Misere3Loss 6 5 [] ∧ RunGameZ.Misere3Win 6 5 [] ∧ RunGameZ.Misere3Win 6 5 [] ∧ RunGameZ.Misere3Win 6 5 [] ∧ RunGameZ.Misere3Loss 6 5 [] ∧ RunGameZ.Misere3Win 6 5 [] ∧ RunGameZ.Misere3Win 6 5 [] ∧ RunGameZ.Misere3Win 6 5 []",
+      "statement_sha256": "9f0ef19fc2d1c947415f5c84a752fa573ff2735deb6dd948ff6694872240ada4"
+    },
+    {
+      "name": "RunGameZ.fin3_misere_7_3_le_20",
+      "statement": "RunGameZ.Misere3Draw 7 3 [] ∧ RunGameZ.Misere3Draw 7 3 [] ∧ RunGameZ.Misere3Draw 7 3 [] ∧ RunGameZ.Misere3Draw 7 3 [] ∧ RunGameZ.Misere3Draw 7 3 [] ∧ RunGameZ.Misere3Draw 7 3 [] ∧ RunGameZ.Misere3Draw 7 3 [] ∧ RunGameZ.Misere3Draw 7 3 [] ∧ RunGameZ.Misere3Loss 7 3 [] ∧ RunGameZ.Misere3Win 7 3 [] ∧ RunGameZ.Misere3Win 7 3 [] ∧ RunGameZ.Misere3Win 7 3 [] ∧ RunGameZ.Misere3Win 7 3 [] ∧ RunGameZ.Misere3Win 7 3 [] ∧ RunGameZ.Misere3Win 7 3 [] ∧ RunGameZ.Misere3Win 7 3 [] ∧ RunGameZ.Misere3Win 7 3 [] ∧ RunGameZ.Misere3Win 7 3 [] ∧ RunGameZ.Misere3Win 7 3 [] ∧ RunGameZ.Misere3Win 7 3 []",
+      "statement_sha256": "63edeb7e0967ee3cc970825e3066e62b2ec086f6f9341fc403612e0c8d9ce694"
+    },
+    {
+      "name": "RunGameZ.fin3_misere_7_4_le_20",
+      "statement": "RunGameZ.Misere3Draw 7 4 [] ∧ RunGameZ.Misere3Draw 7 4 [] ∧ RunGameZ.Misere3Draw 7 4 [] ∧ RunGameZ.Misere3Draw 7 4 [] ∧ RunGameZ.Misere3Draw 7 4 [] ∧ RunGameZ.Misere3Draw 7 4 [] ∧ RunGameZ.Misere3Draw 7 4 [] ∧ RunGameZ.Misere3Draw 7 4 [] ∧ RunGameZ.Misere3Draw 7 4 [] ∧ RunGameZ.Misere3Win 7 4 [] ∧ RunGameZ.Misere3Loss 7 4 [] ∧ RunGameZ.Misere3Win 7 4 [] ∧ RunGameZ.Misere3Win 7 4 [] ∧ RunGameZ.Misere3Win 7 4 [] ∧ RunGameZ.Misere3Win 7 4 [] ∧ RunGameZ.Misere3Win 7 4 [] ∧ RunGameZ.Misere3Win 7 4 [] ∧ RunGameZ.Misere3Win 7 4 [] ∧ RunGameZ.Misere3Win 7 4 [] ∧ RunGameZ.Misere3Win 7 4 []",
+      "statement_sha256": "43b82a9d77cefafe8a5cea8e787b3bf315dc503e1622edde60ef2500677f8e5a"
+    },
+    {
+      "name": "RunGameZ.fin3_misere_7_5_le_20",
+      "statement": "RunGameZ.Misere3Draw 7 5 [] ∧ RunGameZ.Misere3Draw 7 5 [] ∧ RunGameZ.Misere3Draw 7 5 [] ∧ RunGameZ.Misere3Draw 7 5 [] ∧ RunGameZ.Misere3Draw 7 5 [] ∧ RunGameZ.Misere3Draw 7 5 [] ∧ RunGameZ.Misere3Draw 7 5 [] ∧ RunGameZ.Misere3Draw 7 5 [] ∧ RunGameZ.Misere3Draw 7 5 [] ∧ RunGameZ.Misere3Draw 7 5 [] ∧ RunGameZ.Misere3Draw 7 5 [] ∧ RunGameZ.Misere3Win 7 5 [] ∧ RunGameZ.Misere3Draw 7 5 [] ∧ RunGameZ.Misere3Win 7 5 [] ∧ RunGameZ.Misere3Loss 7 5 [] ∧ RunGameZ.Misere3Win 7 5 [] ∧ RunGameZ.Misere3Loss 7 5 [] ∧ RunGameZ.Misere3Win 7 5 [] ∧ RunGameZ.Misere3Win 7 5 [] ∧ RunGameZ.Misere3Loss 7 5 []",
+      "statement_sha256": "ab494c4d503bb69b984f3298c7cc811523ef104ba715a563dcc31bdc5b33f9db"
+    },
+    {
+      "name": "RunGameZ.fin3_misere_8_3_le_20",
+      "statement": "RunGameZ.Misere3Draw 8 3 [] ∧ RunGameZ.Misere3Draw 8 3 [] ∧ RunGameZ.Misere3Draw 8 3 [] ∧ RunGameZ.Misere3Draw 8 3 [] ∧ RunGameZ.Misere3Draw 8 3 [] ∧ RunGameZ.Misere3Draw 8 3 [] ∧ RunGameZ.Misere3Draw 8 3 [] ∧ RunGameZ.Misere3Draw 8 3 [] ∧ RunGameZ.Misere3Draw 8 3 [] ∧ RunGameZ.Misere3Win 8 3 [] ∧ RunGameZ.Misere3Loss 8 3 [] ∧ RunGameZ.Misere3Loss 8 3 [] ∧ RunGameZ.Misere3Win 8 3 [] ∧ RunGameZ.Misere3Win 8 3 [] ∧ RunGameZ.Misere3Win 8 3 [] ∧ RunGameZ.Misere3Win 8 3 [] ∧ RunGameZ.Misere3Win 8 3 [] ∧ RunGameZ.Misere3Win 8 3 [] ∧ RunGameZ.Misere3Win 8 3 [] ∧ RunGameZ.Misere3Win 8 3 []",
+      "statement_sha256": "ae7b4e9d5fbf8a5f45b783483552544b4ec0e483078e9c635725d15a910e3a9a"
+    },
+    {
+      "name": "RunGameZ.fin3_misere_8_4_le_20",
+      "statement": "RunGameZ.Misere3Draw 8 4 [] ∧ RunGameZ.Misere3Draw 8 4 [] ∧ RunGameZ.Misere3Draw 8 4 [] ∧ RunGameZ.Misere3Draw 8 4 [] ∧ RunGameZ.Misere3Draw 8 4 [] ∧ RunGameZ.Misere3Draw 8 4 [] ∧ RunGameZ.Misere3Draw 8 4 [] ∧ RunGameZ.Misere3Draw 8 4 [] ∧ RunGameZ.Misere3Draw 8 4 [] ∧ RunGameZ.Misere3Draw 8 4 [] ∧ RunGameZ.Misere3Draw 8 4 [] ∧ RunGameZ.Misere3Win 8 4 [] ∧ RunGameZ.Misere3Win 8 4 [] ∧ RunGameZ.Misere3Win 8 4 [] ∧ RunGameZ.Misere3Draw 8 4 [] ∧ RunGameZ.Misere3Win 8 4 [] ∧ RunGameZ.Misere3Win 8 4 [] ∧ RunGameZ.Misere3Win 8 4 [] ∧ RunGameZ.Misere3Win 8 4 [] ∧ RunGameZ.Misere3Loss 8 4 []",
+      "statement_sha256": "ad490306e5c9e38c4cada14be28c1aac243ea4d829cf3ac42df5bc297818fcd1"
+    },
+    {
+      "name": "RunGameZ.fin3_misere_9_3_le_20",
+      "statement": "RunGameZ.Misere3Draw 9 3 [] ∧ RunGameZ.Misere3Draw 9 3 [] ∧ RunGameZ.Misere3Draw 9 3 [] ∧ RunGameZ.Misere3Draw 9 3 [] ∧ RunGameZ.Misere3Draw 9 3 [] ∧ RunGameZ.Misere3Draw 9 3 [] ∧ RunGameZ.Misere3Draw 9 3 [] ∧ RunGameZ.Misere3Draw 9 3 [] ∧ RunGameZ.Misere3Draw 9 3 [] ∧ RunGameZ.Misere3Draw 9 3 [] ∧ RunGameZ.Misere3Draw 9 3 [] ∧ RunGameZ.Misere3Win 9 3 [] ∧ RunGameZ.Misere3Win 9 3 [] ∧ RunGameZ.Misere3Win 9 3 [] ∧ RunGameZ.Misere3Win 9 3 [] ∧ RunGameZ.Misere3Win 9 3 [] ∧ RunGameZ.Misere3Win 9 3 [] ∧ RunGameZ.Misere3Win 9 3 [] ∧ RunGameZ.Misere3Win 9 3 [] ∧ RunGameZ.Misere3Win 9 3 []",
+      "statement_sha256": "8322d3e1c416cbca239d24936cb838169b14d8d12a4e76c0a61477b784bd5b91"
+    },
+    {
+      "name": "RunGameZ.fin3_misere_9_4_le_20",
+      "statement": "RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Win 9 4 [] ∧ RunGameZ.Misere3Loss 9 4 [] ∧ RunGameZ.Misere3Win 9 4 [] ∧ RunGameZ.Misere3Loss 9 4 [] ∧ RunGameZ.Misere3Win 9 4 [] ∧ RunGameZ.Misere3Win 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 []",
+      "statement_sha256": "149cc67d9c0ced7ae43388ddf3316e1d29d65ed8a25e65234f151032435fbc8b"
+    },
+    {
+      "name": "RunGameZ.hasDecRun_append_singleton_iff",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] (d : ℕ) (r : List α) (v : α), RunGameZ.HasDecRun d (r ++ [v]) ↔ RunGameZ.HasDecRun d r ∨ d ≤ RunGameZ.decEnd r v + 1",
+      "statement_sha256": "5a17d6e91c529e3ec8ab8a5a6b4bbb6177806ac95355eedf409516d2a541232a"
+    },
+    {
+      "name": "RunGameZ.hasDecRun_map_add",
+      "statement": "∀ (d : ℕ) (c : ℤ) (r : List ℤ), RunGameZ.HasDecRun d (List.map (fun (x : ℤ) => x + c) r) ↔ RunGameZ.HasDecRun d r",
+      "statement_sha256": "7afae738d43440c807ca3fcd4a896beced5497c2c17ea3b8ea7b8640728ec808"
+    },
+    {
+      "name": "RunGameZ.hasDecRun_mono_len",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] {d₁ d₂ : ℕ} {r : List α}, d₁ ≤ d₂ → RunGameZ.HasDecRun d₂ r → RunGameZ.HasDecRun d₁ r",
+      "statement_sha256": "34b39eaf7ee87777b88991a6387ed79a63906083c15a46661c230dc8a128f44c"
+    },
+    {
+      "name": "RunGameZ.hasDecRun_sublist",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] {d : ℕ} {r₁ r₂ : List α}, r₁.Sublist r₂ → RunGameZ.HasDecRun d r₁ → RunGameZ.HasDecRun d r₂",
+      "statement_sha256": "ee95c7c03593083c06ff0fe348602158193e825ce2d6f48eb1d337780410f02a"
+    },
+    {
+      "name": "RunGameZ.hasDecRun_zero_cons_shift",
+      "statement": "∀ {d : ℕ}, 2 ≤ d → ∀ (s : List ℕ), RunGameZ.HasDecRun d (0 :: List.map (fun (x : ℕ) => x + 1) s) ↔ RunGameZ.HasDecRun d s",
+      "statement_sha256": "909765ef080ea9616a8a8326d023adbafbeb3e3ab9dec52a620ae77154b6c6da"
+    },
+    {
+      "name": "RunGameZ.hasIncRun_append_singleton_iff",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] (a : ℕ) (r : List α) (v : α), RunGameZ.HasIncRun a (r ++ [v]) ↔ RunGameZ.HasIncRun a r ∨ a ≤ RunGameZ.incEnd r v + 1",
+      "statement_sha256": "f66923fba4cfcba530f36102bca43432fe34f104c5b03ac4a6afa568905e6de0"
+    },
+    {
+      "name": "RunGameZ.hasIncRun_map_add",
+      "statement": "∀ (a : ℕ) (c : ℤ) (r : List ℤ), RunGameZ.HasIncRun a (List.map (fun (x : ℤ) => x + c) r) ↔ RunGameZ.HasIncRun a r",
+      "statement_sha256": "d3a923daf3182312f6fcd24861c00050d3affa6a1b54e1b2a82c1772fdde5220"
+    },
+    {
+      "name": "RunGameZ.hasIncRun_mono_len",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] {a₁ a₂ : ℕ} {r : List α}, a₁ ≤ a₂ → RunGameZ.HasIncRun a₂ r → RunGameZ.HasIncRun a₁ r",
+      "statement_sha256": "d0ac47780ebffc7ecc45c3d1d17af75fbe1d9e912f6414bcc4ceacf9407af302"
+    },
+    {
+      "name": "RunGameZ.hasIncRun_sublist",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] {a : ℕ} {r₁ r₂ : List α}, r₁.Sublist r₂ → RunGameZ.HasIncRun a r₁ → RunGameZ.HasIncRun a r₂",
+      "statement_sha256": "132a6300021dd0285123120898d00f7f9c56bdbd62c2657431dee9b0f26b3985"
+    },
+    {
+      "name": "RunGameZ.hasIncRun_zero_cons_shift",
+      "statement": "∀ {a : ℕ} (s : List ℕ), RunGameZ.HasIncRun (a + 1) (0 :: List.map (fun (x : ℕ) => x + 1) s) ↔ RunGameZ.HasIncRun a s",
+      "statement_sha256": "b85feedcca0d654ab215953b01ee81a4e5bdfdceaa18477dee15bcfc51efa7a2"
+    },
+    {
+      "name": "RunGameZ.incEnd_append_singleton",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] (r : List α) (w v : α), RunGameZ.incEnd (r ++ [w]) v = if w < v then max (RunGameZ.incEnd r v) (RunGameZ.incEnd r w + 1) else RunGameZ.incEnd r v",
+      "statement_sha256": "760dddfe9270a5768583262672025c4b69330c203a7b0384feee1ae2fe8f7aaa"
+    },
+    {
+      "name": "RunGameZ.incEnd_mono_card",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] {r : List α} {u v : α}, u ≤ v → RunGameZ.incEnd r u ≤ RunGameZ.incEnd r v",
+      "statement_sha256": "b30f36c83242f2670a0e566c1cb504fb0a63fc3163386522ddf3485514ed57d4"
+    },
+    {
+      "name": "RunGameZ.isTerminal_append_singleton_iff",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] {a d : ℕ} {r : List α}, ¬RunGameZ.IsTerminal a d r → ∀ (v : α), RunGameZ.IsTerminal a d (r ++ [v]) ↔ a ≤ RunGameZ.incEnd r v + 1 ∨ d ≤ RunGameZ.decEnd r v + 1",
+      "statement_sha256": "9976cc86aebe4eb24320c98b0a94a5fbdfac9e01f035663664e4bb3f0f699a9b"
+    },
+    {
+      "name": "RunGameZ.isTerminal_map_add",
+      "statement": "∀ (a d : ℕ) (c : ℤ) (r : List ℤ), RunGameZ.IsTerminal a d (List.map (fun (x : ℤ) => x + c) r) ↔ RunGameZ.IsTerminal a d r",
+      "statement_sha256": "544409cbf8ab85cc39ffc09a8555d5139df8798a989a28d5c2b551abe2f13712"
+    },
+    {
+      "name": "RunGameZ.isTerminal_sublist",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] {a d : ℕ} {r₁ r₂ : List α}, r₁.Sublist r₂ → RunGameZ.IsTerminal a d r₁ → RunGameZ.IsTerminal a d r₂",
+      "statement_sha256": "5b37ba4529fbca4209d5efa1f1a0511c2bc8cedacb7c3f646df121761027056f"
+    },
+    {
+      "name": "RunGameZ.isTerminal_zero_cons_shift",
+      "statement": "∀ {a d : ℕ}, 2 ≤ d → ∀ (s : List ℕ), RunGameZ.IsTerminal (a + 1) d (0 :: List.map (fun (x : ℕ) => x + 1) s) ↔ RunGameZ.IsTerminal a d s",
+      "statement_sha256": "8f584fc49a53d290e735d9ab2d53ff7335a7e8fbdd73cf4b31502989d6de4a9c"
+    },
+    {
+      "name": "RunGameZ.le_decEnd_of_witness",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] {r sub : List α} {v : α}, sub.Sublist r → List.Pairwise (fun (x1 x2 : α) => x1 > x2) sub → (∀ x ∈ sub, v < x) → sub.length ≤ RunGameZ.decEnd r v",
+      "statement_sha256": "e598f42dd59d484e68040834899bfaa55229df6a148d20715b826865e4ea8486"
+    },
+    {
+      "name": "RunGameZ.le_incEnd_of_witness",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] {r sub : List α} {v : α}, sub.Sublist r → List.Pairwise (fun (x1 x2 : α) => x1 < x2) sub → (∀ x ∈ sub, x < v) → sub.length ≤ RunGameZ.incEnd r v",
+      "statement_sha256": "ed28aed61d2604bca4dee671170780b538aa35a0122bff40bb2e65598037c5b9"
+    },
+    {
+      "name": "RunGameZ.le_listMax",
+      "statement": "∀ {xs : List ℕ} {x : ℕ}, x ∈ xs → x ≤ RunGameZ.listMax xs",
+      "statement_sha256": "a0c7d7babc7fb8f69f770e04fba5ea27b4f79ed8758fddc9d763eff5bd917b09"
+    },
+    {
+      "name": "RunGameZ.listMax_le",
+      "statement": "∀ {xs : List ℕ} {m : ℕ}, (∀ x ∈ xs, x ≤ m) → RunGameZ.listMax xs ≤ m",
+      "statement_sha256": "ef1f3b65d93273db1b102dcb96a7a252fcbc6bbf87f50fbd2f3ac38c65a6a326"
+    },
+    {
+      "name": "RunGameZ.misere3_iff_misere_of_card_ge",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] [inst_1 : Fintype α] {a d : ℕ}, 1 ≤ a → 1 ≤ d → (a - 1) * (d - 1) + 1 ≤ Fintype.card α → ∀ {r : List α}, r.Nodup → ¬RunGameZ.IsTerminal a d r → (RunGameZ.Misere3Win a d r ↔ RunGameZ.MisereWin a d r) ∧ (RunGameZ.Misere3Loss a d r ↔ RunGameZ.MisereLoss a d r)",
+      "statement_sha256": "f5645728086cb0efe4919f09806de245dc2091a3669685e7af5f60d3f6f1d92c"
+    },
+    {
+      "name": "RunGameZ.misereLoss_iff_not_misereWin",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] {a d : ℕ}, 1 ≤ a → 1 ≤ d → ∀ {r : List α}, r.Nodup → (RunGameZ.MisereLoss a d r ↔ ¬RunGameZ.MisereWin a d r)",
+      "statement_sha256": "cf6e2333ca5eb75adfa30761f35ce8f0cb3524769b4dfe4eedb5224583e93fac"
+    },
+    {
+      "name": "RunGameZ.misereWin_nil_iff_misereLoss_singleton_zero",
+      "statement": "∀ {a d : ℕ}, 2 ≤ a → 2 ≤ d → (RunGameZ.MisereWin a d [] ↔ RunGameZ.MisereLoss a d [0])",
+      "statement_sha256": "66a61aa4124d5a74128d518575ab36e088c1d7fa44bec874b09ccdafcffbe99f"
+    },
+    {
+      "name": "RunGameZ.misere_10_3_N_first_wins",
+      "statement": "RunGameZ.MisereWin 10 3 []",
+      "statement_sha256": "ea798c19e47c91af33ae859cc29c7aa256d459f6375627b65e91606dd6224218"
+    },
+    {
+      "name": "RunGameZ.misere_10_3_Q_first_wins",
+      "statement": "RunGameZ.MisereWin 10 3 []",
+      "statement_sha256": "ea798c19e47c91af33ae859cc29c7aa256d459f6375627b65e91606dd6224218"
+    },
+    {
+      "name": "RunGameZ.misere_10_3_Z_first_wins",
+      "statement": "RunGameZ.MisereWin 10 3 []",
+      "statement_sha256": "ea798c19e47c91af33ae859cc29c7aa256d459f6375627b65e91606dd6224218"
+    },
+    {
+      "name": "RunGameZ.misere_10_4_N_first_wins",
+      "statement": "RunGameZ.MisereWin 10 4 []",
+      "statement_sha256": "e93ac5cd14ae71ef7414cb6e311b2d3a4a707937003182b45a50ca0da9c4af22"
+    },
+    {
+      "name": "RunGameZ.misere_10_4_Q_first_wins",
+      "statement": "RunGameZ.MisereWin 10 4 []",
+      "statement_sha256": "e93ac5cd14ae71ef7414cb6e311b2d3a4a707937003182b45a50ca0da9c4af22"
+    },
+    {
+      "name": "RunGameZ.misere_11_4_Q_first_wins",
+      "statement": "RunGameZ.MisereWin 11 4 []",
+      "statement_sha256": "4584224614bdd915876643887004394be8ece1ae63db5c84d335997503b4af35"
+    },
+    {
+      "name": "RunGameZ.misere_3_3_N_first_wins",
+      "statement": "RunGameZ.MisereWin 3 3 []",
+      "statement_sha256": "582ff77aeed9be6b1f87a2c3911baaa68a33f6ac915823679ff6ce6fb8775508"
+    },
+    {
+      "name": "RunGameZ.misere_3_3_Q_0_1_neg1_half_safe",
+      "statement": "¬RunGameZ.IsTerminal 3 3 [0, 1, -1, 1 / 2]",
+      "statement_sha256": "10bebd44bbee455f630a0eab676d77244931de879ca356209fe8ecda3bc4299a"
+    },
+    {
+      "name": "RunGameZ.misere_3_3_Q_first_wins",
+      "statement": "RunGameZ.MisereWin 3 3 []",
+      "statement_sha256": "582ff77aeed9be6b1f87a2c3911baaa68a33f6ac915823679ff6ce6fb8775508"
+    },
+    {
+      "name": "RunGameZ.misere_3_3_Z_0_1_neg1_all_term",
+      "statement": "∀ x ∉ [0, 1, -1], RunGameZ.IsTerminal 3 3 ([0, 1, -1] ++ [x])",
+      "statement_sha256": "bb1846fc84c480989786c3c483e049918926437e1d1ff706cbf9d22b4b4f8eff"
+    },
+    {
+      "name": "RunGameZ.misere_3_3_Z_first_wins",
+      "statement": "RunGameZ.MisereWin 3 3 []",
+      "statement_sha256": "582ff77aeed9be6b1f87a2c3911baaa68a33f6ac915823679ff6ce6fb8775508"
+    },
+    {
+      "name": "RunGameZ.misere_4_3_N_first_wins",
+      "statement": "RunGameZ.MisereWin 4 3 []",
+      "statement_sha256": "9c8a0e01fe14fb7e28e6729264830f010d29334ffbfdad5fb76c983a153c5c23"
+    },
+    {
+      "name": "RunGameZ.misere_4_3_Q_first_wins",
+      "statement": "RunGameZ.MisereWin 4 3 []",
+      "statement_sha256": "9c8a0e01fe14fb7e28e6729264830f010d29334ffbfdad5fb76c983a153c5c23"
+    },
+    {
+      "name": "RunGameZ.misere_4_3_Z_first_wins",
+      "statement": "RunGameZ.MisereWin 4 3 []",
+      "statement_sha256": "9c8a0e01fe14fb7e28e6729264830f010d29334ffbfdad5fb76c983a153c5c23"
+    },
+    {
+      "name": "RunGameZ.misere_4_4_N_first_wins",
+      "statement": "RunGameZ.MisereWin 4 4 []",
+      "statement_sha256": "584bbfb6309d0ccc7d380b2930fe33157b9a7e8b487295948458f4422b377c1a"
+    },
+    {
+      "name": "RunGameZ.misere_4_4_Q_first_wins",
+      "statement": "RunGameZ.MisereWin 4 4 []",
+      "statement_sha256": "584bbfb6309d0ccc7d380b2930fe33157b9a7e8b487295948458f4422b377c1a"
+    },
+    {
+      "name": "RunGameZ.misere_4_4_Z_first_wins",
+      "statement": "RunGameZ.MisereWin 4 4 []",
+      "statement_sha256": "584bbfb6309d0ccc7d380b2930fe33157b9a7e8b487295948458f4422b377c1a"
+    },
+    {
+      "name": "RunGameZ.misere_4_4_Z_no_winning_reply",
+      "statement": "∀ (x : ℤ), x ≠ 0 → RunGameZ.MisereWin 4 4 [0, x]",
+      "statement_sha256": "bf28b9d9070de09798806065bf0ab527074145933606b62360e18968ece8aaca"
+    },
+    {
+      "name": "RunGameZ.misere_5_3_N_first_wins",
+      "statement": "RunGameZ.MisereWin 5 3 []",
+      "statement_sha256": "61aef9f142c888b2cc73437650eab3f0355e2a70552c203730b066fcc7c6a206"
+    },
+    {
+      "name": "RunGameZ.misere_5_3_Q_first_wins",
+      "statement": "RunGameZ.MisereWin 5 3 []",
+      "statement_sha256": "61aef9f142c888b2cc73437650eab3f0355e2a70552c203730b066fcc7c6a206"
+    },
+    {
+      "name": "RunGameZ.misere_5_3_Z_first_wins",
+      "statement": "RunGameZ.MisereWin 5 3 []",
+      "statement_sha256": "61aef9f142c888b2cc73437650eab3f0355e2a70552c203730b066fcc7c6a206"
+    },
+    {
+      "name": "RunGameZ.misere_5_4_N_second_wins",
+      "statement": "RunGameZ.MisereLoss 5 4 []",
+      "statement_sha256": "8b2ee608f87019df0ae8615db0997a0d45a51561e5fedaaeb7df6611915f46d4"
+    },
+    {
+      "name": "RunGameZ.misere_5_4_Q_first_wins",
+      "statement": "RunGameZ.MisereWin 5 4 []",
+      "statement_sha256": "0e644fb9b845c99b53cf55963489d1e787457e5be86fa2611094fe9b7f5731a9"
+    },
+    {
+      "name": "RunGameZ.misere_5_4_Z_second_wins",
+      "statement": "RunGameZ.MisereLoss 5 4 []",
+      "statement_sha256": "8b2ee608f87019df0ae8615db0997a0d45a51561e5fedaaeb7df6611915f46d4"
+    },
+    {
+      "name": "RunGameZ.misere_5_4_Z_winning_replies",
+      "statement": "∀ (x : ℤ), x ≠ 0 → (x ∈ [-4, -3, -2, -1, 1, 2, 3] → RunGameZ.MisereLoss 5 4 [0, x]) ∧ (x ∉ [-4, -3, -2, -1, 1, 2, 3] → RunGameZ.MisereWin 5 4 [0, x])",
+      "statement_sha256": "0316b7d0a0651614b7e6b955b5069d0d9f320df1dc54c6fc68a3a2b867db6629"
+    },
+    {
+      "name": "RunGameZ.misere_5_4_and_6_4_N_contrast",
+      "statement": "RunGameZ.MisereLoss 5 4 [] ∧ RunGameZ.MisereWin 6 4 []",
+      "statement_sha256": "894dcd6d32479c86297f66d4752858c8e509577c7cc3bdb88a1d0a0895fbff97"
+    },
+    {
+      "name": "RunGameZ.misere_5_4_fin_ge_34",
+      "statement": "∀ (n : ℕ), 34 ≤ n → RunGameZ.MisereWin 5 4 []",
+      "statement_sha256": "c6d63236c65c2583d894ec24606f464ed557af0e4643a27ea4fd8c2f84266d69"
+    },
+    {
+      "name": "RunGameZ.misere_5_5_N_first_wins",
+      "statement": "RunGameZ.MisereWin 5 5 []",
+      "statement_sha256": "270683e9b119b85f8a1094fd81675097d0b2117759d1789190da6854c7287711"
+    },
+    {
+      "name": "RunGameZ.misere_5_5_Q_first_wins",
+      "statement": "RunGameZ.MisereWin 5 5 []",
+      "statement_sha256": "270683e9b119b85f8a1094fd81675097d0b2117759d1789190da6854c7287711"
+    },
+    {
+      "name": "RunGameZ.misere_5_5_Z_first_wins",
+      "statement": "RunGameZ.MisereWin 5 5 []",
+      "statement_sha256": "270683e9b119b85f8a1094fd81675097d0b2117759d1789190da6854c7287711"
+    },
+    {
+      "name": "RunGameZ.misere_6_3_N_first_wins",
+      "statement": "RunGameZ.MisereWin 6 3 []",
+      "statement_sha256": "6a76b4fa54eed637faa028b49419e03c2c8d8a76a43d9683eb228e6eab6702bb"
+    },
+    {
+      "name": "RunGameZ.misere_6_3_Q_first_wins",
+      "statement": "RunGameZ.MisereWin 6 3 []",
+      "statement_sha256": "6a76b4fa54eed637faa028b49419e03c2c8d8a76a43d9683eb228e6eab6702bb"
+    },
+    {
+      "name": "RunGameZ.misere_6_3_Z_first_wins",
+      "statement": "RunGameZ.MisereWin 6 3 []",
+      "statement_sha256": "6a76b4fa54eed637faa028b49419e03c2c8d8a76a43d9683eb228e6eab6702bb"
+    },
+    {
+      "name": "RunGameZ.misere_6_4_N_first_wins",
+      "statement": "RunGameZ.MisereWin 6 4 []",
+      "statement_sha256": "58b0698269c1c2a081744407084663742670e81656a1e834c744fc2b8a19e650"
+    },
+    {
+      "name": "RunGameZ.misere_6_4_Q_first_wins",
+      "statement": "RunGameZ.MisereWin 6 4 []",
+      "statement_sha256": "58b0698269c1c2a081744407084663742670e81656a1e834c744fc2b8a19e650"
+    },
+    {
+      "name": "RunGameZ.misere_6_4_Z_second_wins",
+      "statement": "RunGameZ.MisereLoss 6 4 []",
+      "statement_sha256": "883c9e4405a7510ea9472b1758546ebe29dfae4b7c5ad502a107abeece70d6c3"
+    },
+    {
+      "name": "RunGameZ.misere_6_4_Z_winning_replies",
+      "statement": "∀ (x : ℤ), x ≠ 0 → (x ≤ -6 ∨ 6 ≤ x → RunGameZ.MisereLoss 6 4 [0, x]) ∧ (¬(x ≤ -6 ∨ 6 ≤ x) → RunGameZ.MisereWin 6 4 [0, x])",
+      "statement_sha256": "cc36f3f38b8b196b979d436d3113d12e8b192374ef0614319f9f32608a4040c2"
+    },
+    {
+      "name": "RunGameZ.misere_6_4_fin_ge_55",
+      "statement": "∀ (n : ℕ), 55 ≤ n → RunGameZ.MisereWin 6 4 []",
+      "statement_sha256": "284d569820e16b957196ac375f6bec9c828ff775a79845f9ba90c5dbf0d52267"
+    },
+    {
+      "name": "RunGameZ.misere_6_5_N_first_wins",
+      "statement": "RunGameZ.MisereWin 6 5 []",
+      "statement_sha256": "261f18e07a8b800a0585aac40a328b29c78a6c33ee0d76f5519d9e1fff898cc4"
+    },
+    {
+      "name": "RunGameZ.misere_6_5_Q_first_wins",
+      "statement": "RunGameZ.MisereWin 6 5 []",
+      "statement_sha256": "261f18e07a8b800a0585aac40a328b29c78a6c33ee0d76f5519d9e1fff898cc4"
+    },
+    {
+      "name": "RunGameZ.misere_6_5_Z_first_wins",
+      "statement": "RunGameZ.MisereWin 6 5 []",
+      "statement_sha256": "261f18e07a8b800a0585aac40a328b29c78a6c33ee0d76f5519d9e1fff898cc4"
+    },
+    {
+      "name": "RunGameZ.misere_6_5_Z_no_winning_reply",
+      "statement": "∀ (x : ℤ), x ≠ 0 → RunGameZ.MisereWin 6 5 [0, x]",
+      "statement_sha256": "69c9a5f2c4b875e801bebadc845d1a83fb3607f3657955666bfb953b687a9874"
+    },
+    {
+      "name": "RunGameZ.misere_7_3_N_first_wins",
+      "statement": "RunGameZ.MisereWin 7 3 []",
+      "statement_sha256": "92243c844606185b352a6fdd0bf9028ce9ee1fe3b16bb6a4932b06da7c435d64"
+    },
+    {
+      "name": "RunGameZ.misere_7_3_Q_first_wins",
+      "statement": "RunGameZ.MisereWin 7 3 []",
+      "statement_sha256": "92243c844606185b352a6fdd0bf9028ce9ee1fe3b16bb6a4932b06da7c435d64"
+    },
+    {
+      "name": "RunGameZ.misere_7_3_Z_first_wins",
+      "statement": "RunGameZ.MisereWin 7 3 []",
+      "statement_sha256": "92243c844606185b352a6fdd0bf9028ce9ee1fe3b16bb6a4932b06da7c435d64"
+    },
+    {
+      "name": "RunGameZ.misere_7_4_N_first_wins",
+      "statement": "RunGameZ.MisereWin 7 4 []",
+      "statement_sha256": "8665f13ab2bcbb013eda78ce6d031be3a44fd39775f2c5d0ab1e2aff30e3f619"
+    },
+    {
+      "name": "RunGameZ.misere_7_4_Q_first_wins",
+      "statement": "RunGameZ.MisereWin 7 4 []",
+      "statement_sha256": "8665f13ab2bcbb013eda78ce6d031be3a44fd39775f2c5d0ab1e2aff30e3f619"
+    },
+    {
+      "name": "RunGameZ.misere_7_4_Z_first_wins",
+      "statement": "RunGameZ.MisereWin 7 4 []",
+      "statement_sha256": "8665f13ab2bcbb013eda78ce6d031be3a44fd39775f2c5d0ab1e2aff30e3f619"
+    },
+    {
+      "name": "RunGameZ.misere_7_4_Z_no_winning_reply",
+      "statement": "∀ (x : ℤ), x ≠ 0 → RunGameZ.MisereWin 7 4 [0, x]",
+      "statement_sha256": "5cd39cd3bb8c0758e1f3b37e487dd324b16948b1b3b2263ee128f4a486aa47d7"
+    },
+    {
+      "name": "RunGameZ.misere_8_3_N_first_wins",
+      "statement": "RunGameZ.MisereWin 8 3 []",
+      "statement_sha256": "47a9072d637ee1069ac6b69b4d2a80e34b80fa04b502813cba0decf17c74031e"
+    },
+    {
+      "name": "RunGameZ.misere_8_3_Q_first_wins",
+      "statement": "RunGameZ.MisereWin 8 3 []",
+      "statement_sha256": "47a9072d637ee1069ac6b69b4d2a80e34b80fa04b502813cba0decf17c74031e"
+    },
+    {
+      "name": "RunGameZ.misere_8_3_Z_first_wins",
+      "statement": "RunGameZ.MisereWin 8 3 []",
+      "statement_sha256": "47a9072d637ee1069ac6b69b4d2a80e34b80fa04b502813cba0decf17c74031e"
+    },
+    {
+      "name": "RunGameZ.misere_8_4_N_first_wins",
+      "statement": "RunGameZ.MisereWin 8 4 []",
+      "statement_sha256": "b94630d245e1cf9c540b5d85469e75f600d2b2da8cdedeeb5e730428ed7ccdcf"
+    },
+    {
+      "name": "RunGameZ.misere_8_4_Q_first_wins",
+      "statement": "RunGameZ.MisereWin 8 4 []",
+      "statement_sha256": "b94630d245e1cf9c540b5d85469e75f600d2b2da8cdedeeb5e730428ed7ccdcf"
+    },
+    {
+      "name": "RunGameZ.misere_8_4_Z_first_wins",
+      "statement": "RunGameZ.MisereWin 8 4 []",
+      "statement_sha256": "b94630d245e1cf9c540b5d85469e75f600d2b2da8cdedeeb5e730428ed7ccdcf"
+    },
+    {
+      "name": "RunGameZ.misere_8_4_Z_no_winning_reply",
+      "statement": "∀ (x : ℤ), x ≠ 0 → RunGameZ.MisereWin 8 4 [0, x]",
+      "statement_sha256": "460a0b47e94e4402271bc2e3d5145b7f5100603fa4f00ffed5e0485ec81df080"
+    },
+    {
+      "name": "RunGameZ.misere_9_3_N_first_wins",
+      "statement": "RunGameZ.MisereWin 9 3 []",
+      "statement_sha256": "ff70bfb0b940c123396e36a15a8af491e54a01cda071af8a4659e912b9b5cfd0"
+    },
+    {
+      "name": "RunGameZ.misere_9_3_Q_first_wins",
+      "statement": "RunGameZ.MisereWin 9 3 []",
+      "statement_sha256": "ff70bfb0b940c123396e36a15a8af491e54a01cda071af8a4659e912b9b5cfd0"
+    },
+    {
+      "name": "RunGameZ.misere_9_3_Z_first_wins",
+      "statement": "RunGameZ.MisereWin 9 3 []",
+      "statement_sha256": "ff70bfb0b940c123396e36a15a8af491e54a01cda071af8a4659e912b9b5cfd0"
+    },
+    {
+      "name": "RunGameZ.misere_9_4_N_second_wins",
+      "statement": "RunGameZ.MisereLoss 9 4 []",
+      "statement_sha256": "bcfe4986944ab1b252ef3d87de525bb13f7c8558ec6d0d6338ba67f8ccdb0dd3"
+    },
+    {
+      "name": "RunGameZ.misere_9_4_Q_first_wins",
+      "statement": "RunGameZ.MisereWin 9 4 []",
+      "statement_sha256": "ebecddce1c715de844ae05cd39f28262ac003e4bef6608b1fd5d122f39f5ccaf"
+    },
+    {
+      "name": "RunGameZ.misere_9_4_Z_second_wins",
+      "statement": "RunGameZ.MisereLoss 9 4 []",
+      "statement_sha256": "bcfe4986944ab1b252ef3d87de525bb13f7c8558ec6d0d6338ba67f8ccdb0dd3"
+    },
+    {
+      "name": "RunGameZ.misere_9_4_Z_winning_replies",
+      "statement": "∀ (x : ℤ), x ≠ 0 → (x ∈ [-6, -5, -4, -3, -2, -1, 1, 2, 3] → RunGameZ.MisereLoss 9 4 [0, x]) ∧ (x ∉ [-6, -5, -4, -3, -2, -1, 1, 2, 3] → RunGameZ.MisereWin 9 4 [0, x])",
+      "statement_sha256": "9a4d29b654ec7b247f145e85206c452249c0c3169d02a375f248267446ba44d5"
+    },
+    {
+      "name": "RunGameZ.misere_determinacy",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] {a d : ℕ}, 1 ≤ a → 1 ≤ d → ∀ {r : List α}, r.Nodup → RunGameZ.MisereWin a d r ∨ RunGameZ.MisereLoss a d r",
+      "statement_sha256": "42d0071feba1195db1bda88789f9fb7726446f305ca1e7577ffcadccb81eefb4"
+    },
+    {
+      "name": "RunGameZ.misere_k_2_even_win",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] [Nonempty α] [NoMaxOrder α] {k : ℕ}, 2 ≤ k → Even k → RunGameZ.MisereWin k 2 []",
+      "statement_sha256": "524848c740393ab5c2c4fc70dd7ad76cf02899a8aed50dddb6b98ed6ff2c2388"
+    },
+    {
+      "name": "RunGameZ.misere_k_2_odd_loss",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] [Nonempty α] [NoMaxOrder α] {k : ℕ}, 1 ≤ k → Odd k → RunGameZ.MisereLoss k 2 []",
+      "statement_sha256": "13990f9ed26d0b33ce5d14c5a4fda67f2c6ebb10683c8706cbad018197588f3c"
+    },
+    {
+      "name": "RunGameZ.misere_no_winning_reply_of_win",
+      "statement": "∀ {a d : ℕ}, 3 ≤ a → 3 ≤ d → RunGameZ.MisereWin a d [] → ∀ (x : ℤ), x ≠ 0 → RunGameZ.MisereWin a d [0, x]",
+      "statement_sha256": "52029436851b7cdc1b682dfbc1bf8344135929ea24e4cb254f5b098ef6453e92"
+    },
+    {
+      "name": "RunGameZ.misere_not_both",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] {a d : ℕ} {r : List α}, ¬(RunGameZ.MisereWin a d r ∧ RunGameZ.MisereLoss a d r)",
+      "statement_sha256": "4575f18e04622ea81059321e1de392c9a6da097a8e90d9274e68e30929d3d0f9"
+    },
+    {
+      "name": "RunGameZ.misere_shift_zero_cons",
+      "statement": "∀ {a d : ℕ}, 2 ≤ d → (∀ (s : List ℕ), RunGameZ.MisereWin a d s → RunGameZ.MisereWin (a + 1) d (0 :: List.map (fun (x : ℕ) => x + 1) s)) ∧ ∀ (s : List ℕ), RunGameZ.MisereLoss a d s → RunGameZ.MisereLoss (a + 1) d (0 :: List.map (fun (x : ℕ) => x + 1) s)",
+      "statement_sha256": "3f1c75ad0e25bfe875d6fd72336488c0d209867c5ce9f6338c01106c6fa2d9d4"
+    },
+    {
+      "name": "RunGameZ.misere_translate_int",
+      "statement": "∀ (a d : ℕ) (c : ℤ), (∀ (r : List ℤ), RunGameZ.MisereWin a d r → RunGameZ.MisereWin a d (List.map (fun (x : ℤ) => x + c) r)) ∧ ∀ (r : List ℤ), RunGameZ.MisereLoss a d r → RunGameZ.MisereLoss a d (List.map (fun (x : ℤ) => x + c) r)",
+      "statement_sha256": "56780265e0a7e2b024077509463eeb4b8a313db3097844f42c514d32ab9cf215"
+    },
+    {
+      "name": "RunGameZ.nat_misere_lift",
+      "statement": "∀ {a d : ℕ}, 1 ≤ a → 2 ≤ d → RunGameZ.MisereLoss a d [] → RunGameZ.MisereWin (a + 1) d []",
+      "statement_sha256": "4bb33f1ef65b9b9fbab1f323fa8e7b7ee2b16ec692c09f366d6ec237790c7187"
+    },
+    {
+      "name": "RunGameZ.nat_normal_lift",
+      "statement": "∀ {a d : ℕ}, 1 ≤ a → 2 ≤ d → RunGameZ.NormalLoss a d [] → RunGameZ.NormalWin (a + 1) d []",
+      "statement_sha256": "43ad4e65692507ca4b35362ffa435838eb7ee8003a1c27d7ce6600090656bcb3"
+    },
+    {
+      "name": "RunGameZ.noMinMax_exists_term_of_pred_term",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] [Nonempty α] [NoMinOrder α] [NoMaxOrder α] {a d : ℕ}, 2 ≤ a → 2 ≤ d → ∀ {s : List α}, RunGameZ.IsTerminal (a - 1) (d - 1) s → ∃ y ∉ s, RunGameZ.IsTerminal a d (s ++ [y])",
+      "statement_sha256": "44d2095fa636992f93dc8cf458c986de4c04ce82966f97aec6604b0638842bff"
+    },
+    {
+      "name": "RunGameZ.normalLoss_fin_iff_not_normalWin",
+      "statement": "∀ {a d n : ℕ}, 1 ≤ a → 1 ≤ d → (a - 1) * (d - 1) + 1 ≤ n → ∀ {r : List (Fin n)}, r.Nodup → ¬RunGameZ.IsTerminal a d r → (RunGameZ.NormalLoss a d r ↔ ¬RunGameZ.NormalWin a d r)",
+      "statement_sha256": "e1474c3c14e7f47b8455412931ba6b26de90ed2003dc9dc86eec88df9dcbd728"
+    },
+    {
+      "name": "RunGameZ.normalLoss_iff_not_normalWin",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] [Infinite α] {a d : ℕ}, 1 ≤ a → 1 ≤ d → ∀ {r : List α}, r.Nodup → (RunGameZ.NormalLoss a d r ↔ ¬RunGameZ.NormalWin a d r)",
+      "statement_sha256": "f7c815bb175757ff6e773ca8b4a69efd303fd0de4a2872cd285c1e0543ac07ad"
+    },
+    {
+      "name": "RunGameZ.normal_10_3_N_second_wins",
+      "statement": "RunGameZ.NormalLoss 10 3 []",
+      "statement_sha256": "67ed295131005a88b4e982daf3ebacd3b77cd7fe8b19da29f121c0ba7a9dd4bf"
+    },
+    {
+      "name": "RunGameZ.normal_10_3_Q_second_wins",
+      "statement": "RunGameZ.NormalLoss 10 3 []",
+      "statement_sha256": "67ed295131005a88b4e982daf3ebacd3b77cd7fe8b19da29f121c0ba7a9dd4bf"
+    },
+    {
+      "name": "RunGameZ.normal_10_3_Z_second_wins",
+      "statement": "RunGameZ.NormalLoss 10 3 []",
+      "statement_sha256": "67ed295131005a88b4e982daf3ebacd3b77cd7fe8b19da29f121c0ba7a9dd4bf"
+    },
+    {
+      "name": "RunGameZ.normal_3_3_N_first_wins",
+      "statement": "RunGameZ.NormalWin 3 3 []",
+      "statement_sha256": "0115271d687c1b6a579ab1790104b26f2c974c74cf739593573c08776d908bf8"
+    },
+    {
+      "name": "RunGameZ.normal_3_3_Q_first_wins",
+      "statement": "RunGameZ.NormalWin 3 3 []",
+      "statement_sha256": "0115271d687c1b6a579ab1790104b26f2c974c74cf739593573c08776d908bf8"
+    },
+    {
+      "name": "RunGameZ.normal_3_3_Z_first_wins",
+      "statement": "RunGameZ.NormalWin 3 3 []",
+      "statement_sha256": "0115271d687c1b6a579ab1790104b26f2c974c74cf739593573c08776d908bf8"
+    },
+    {
+      "name": "RunGameZ.normal_4_3_N_second_wins",
+      "statement": "RunGameZ.NormalLoss 4 3 []",
+      "statement_sha256": "21eac13415da6e74986852b3ba49455080631711e1faab18e4caac4efcbd12f5"
+    },
+    {
+      "name": "RunGameZ.normal_4_3_Q_second_wins",
+      "statement": "RunGameZ.NormalLoss 4 3 []",
+      "statement_sha256": "21eac13415da6e74986852b3ba49455080631711e1faab18e4caac4efcbd12f5"
+    },
+    {
+      "name": "RunGameZ.normal_4_3_Z_second_wins",
+      "statement": "RunGameZ.NormalLoss 4 3 []",
+      "statement_sha256": "21eac13415da6e74986852b3ba49455080631711e1faab18e4caac4efcbd12f5"
+    },
+    {
+      "name": "RunGameZ.normal_4_4_N_first_wins",
+      "statement": "RunGameZ.NormalWin 4 4 []",
+      "statement_sha256": "cdba28a55d6951885a0e7fd1aeee2609bccddfca666efb248c433774a3536306"
+    },
+    {
+      "name": "RunGameZ.normal_4_4_Q_first_wins",
+      "statement": "RunGameZ.NormalWin 4 4 []",
+      "statement_sha256": "cdba28a55d6951885a0e7fd1aeee2609bccddfca666efb248c433774a3536306"
+    },
+    {
+      "name": "RunGameZ.normal_4_4_Z_first_wins",
+      "statement": "RunGameZ.NormalWin 4 4 []",
+      "statement_sha256": "cdba28a55d6951885a0e7fd1aeee2609bccddfca666efb248c433774a3536306"
+    },
+    {
+      "name": "RunGameZ.normal_5_3_N_first_wins",
+      "statement": "RunGameZ.NormalWin 5 3 []",
+      "statement_sha256": "d14a89ea81c6f829cc40da83dbf35cb999b7b4e73d7069942561be3f74f79d2c"
+    },
+    {
+      "name": "RunGameZ.normal_5_3_Q_first_wins",
+      "statement": "RunGameZ.NormalWin 5 3 []",
+      "statement_sha256": "d14a89ea81c6f829cc40da83dbf35cb999b7b4e73d7069942561be3f74f79d2c"
+    },
+    {
+      "name": "RunGameZ.normal_5_3_Z_first_wins",
+      "statement": "RunGameZ.NormalWin 5 3 []",
+      "statement_sha256": "d14a89ea81c6f829cc40da83dbf35cb999b7b4e73d7069942561be3f74f79d2c"
+    },
+    {
+      "name": "RunGameZ.normal_5_4_N_first_wins",
+      "statement": "RunGameZ.NormalWin 5 4 []",
+      "statement_sha256": "f5d6278ce32b376ce565c7052ca6cab14d20397ff9abe482b9bd10342f58b497"
+    },
+    {
+      "name": "RunGameZ.normal_5_4_Q_first_wins",
+      "statement": "RunGameZ.NormalWin 5 4 []",
+      "statement_sha256": "f5d6278ce32b376ce565c7052ca6cab14d20397ff9abe482b9bd10342f58b497"
+    },
+    {
+      "name": "RunGameZ.normal_5_4_Z_first_wins",
+      "statement": "RunGameZ.NormalWin 5 4 []",
+      "statement_sha256": "f5d6278ce32b376ce565c7052ca6cab14d20397ff9abe482b9bd10342f58b497"
+    },
+    {
+      "name": "RunGameZ.normal_5_5_N_first_wins",
+      "statement": "RunGameZ.NormalWin 5 5 []",
+      "statement_sha256": "2a1ddc4c0054501e9a92ff910e81ac3ec36e43e7cd11d1fe1b72f9cd9bef369e"
+    },
+    {
+      "name": "RunGameZ.normal_5_5_Q_first_wins",
+      "statement": "RunGameZ.NormalWin 5 5 []",
+      "statement_sha256": "2a1ddc4c0054501e9a92ff910e81ac3ec36e43e7cd11d1fe1b72f9cd9bef369e"
+    },
+    {
+      "name": "RunGameZ.normal_5_5_Z_first_wins",
+      "statement": "RunGameZ.NormalWin 5 5 []",
+      "statement_sha256": "2a1ddc4c0054501e9a92ff910e81ac3ec36e43e7cd11d1fe1b72f9cd9bef369e"
+    },
+    {
+      "name": "RunGameZ.normal_6_3_N_second_wins",
+      "statement": "RunGameZ.NormalLoss 6 3 []",
+      "statement_sha256": "9a5fc6841844f82a8449d2bf197b9c18a95acf717b2cb443b378545a925463ec"
+    },
+    {
+      "name": "RunGameZ.normal_6_3_Q_second_wins",
+      "statement": "RunGameZ.NormalLoss 6 3 []",
+      "statement_sha256": "9a5fc6841844f82a8449d2bf197b9c18a95acf717b2cb443b378545a925463ec"
+    },
+    {
+      "name": "RunGameZ.normal_6_3_Z_second_wins",
+      "statement": "RunGameZ.NormalLoss 6 3 []",
+      "statement_sha256": "9a5fc6841844f82a8449d2bf197b9c18a95acf717b2cb443b378545a925463ec"
+    },
+    {
+      "name": "RunGameZ.normal_6_4_N_first_wins",
+      "statement": "RunGameZ.NormalWin 6 4 []",
+      "statement_sha256": "1f323fa18e38ccc5f36f943201d5394caa569a53fbf64af50ef0dbed5e7ee0df"
+    },
+    {
+      "name": "RunGameZ.normal_6_4_Q_first_wins",
+      "statement": "RunGameZ.NormalWin 6 4 []",
+      "statement_sha256": "1f323fa18e38ccc5f36f943201d5394caa569a53fbf64af50ef0dbed5e7ee0df"
+    },
+    {
+      "name": "RunGameZ.normal_6_4_Z_first_wins",
+      "statement": "RunGameZ.NormalWin 6 4 []",
+      "statement_sha256": "1f323fa18e38ccc5f36f943201d5394caa569a53fbf64af50ef0dbed5e7ee0df"
+    },
+    {
+      "name": "RunGameZ.normal_6_5_N_second_wins",
+      "statement": "RunGameZ.NormalLoss 6 5 []",
+      "statement_sha256": "3ce3d24ea03c8ffc540b7dfd8fecbc9d886be62d9217e6cdbdce71a7896cf837"
+    },
+    {
+      "name": "RunGameZ.normal_6_5_Q_first_wins",
+      "statement": "RunGameZ.NormalWin 6 5 []",
+      "statement_sha256": "e36f06829fd4a390e8ea8328cfb07f006888ca3acfb7d9ace9fb084e394715c3"
+    },
+    {
+      "name": "RunGameZ.normal_6_5_Z_second_wins",
+      "statement": "RunGameZ.NormalLoss 6 5 []",
+      "statement_sha256": "3ce3d24ea03c8ffc540b7dfd8fecbc9d886be62d9217e6cdbdce71a7896cf837"
+    },
+    {
+      "name": "RunGameZ.normal_6_5_fin_ge_251",
+      "statement": "∀ (n : ℕ), 251 ≤ n → RunGameZ.NormalWin 6 5 []",
+      "statement_sha256": "78b833f6c60f39812a832a9fa29829ff8bb0c88a036cb04613870b1ff87c976e"
+    },
+    {
+      "name": "RunGameZ.normal_6_5_fin_ge_251_iff",
+      "statement": "∀ {n : ℕ}, 251 ≤ n → (RunGameZ.NormalWin 6 5 [] ↔ RunGameZ.NormalWin 6 5 []) ∧ (RunGameZ.NormalLoss 6 5 [] ↔ RunGameZ.NormalLoss 6 5 [])",
+      "statement_sha256": "0f2f4e1079284798862c4a99958eb8dbb8c9d500cfbafb5f4a8ad581d33aa232"
+    },
+    {
+      "name": "RunGameZ.normal_6_5_fin_ge_90",
+      "statement": "∀ (n : ℕ), 90 ≤ n → RunGameZ.NormalWin 6 5 []",
+      "statement_sha256": "0bd3646e59a7cabe95272c54a31b1db8263f56f43fcef31f5ed32e745f745545"
+    },
+    {
+      "name": "RunGameZ.normal_7_3_N_first_wins",
+      "statement": "RunGameZ.NormalWin 7 3 []",
+      "statement_sha256": "393fa55d51a39dd98e9c3aabb2d405493be73fe045d15333319906714d88b5e5"
+    },
+    {
+      "name": "RunGameZ.normal_7_3_Q_first_wins",
+      "statement": "RunGameZ.NormalWin 7 3 []",
+      "statement_sha256": "393fa55d51a39dd98e9c3aabb2d405493be73fe045d15333319906714d88b5e5"
+    },
+    {
+      "name": "RunGameZ.normal_7_3_Z_first_wins",
+      "statement": "RunGameZ.NormalWin 7 3 []",
+      "statement_sha256": "393fa55d51a39dd98e9c3aabb2d405493be73fe045d15333319906714d88b5e5"
+    },
+    {
+      "name": "RunGameZ.normal_7_4_N_first_wins",
+      "statement": "RunGameZ.NormalWin 7 4 []",
+      "statement_sha256": "5212330f1ecc6ec9a6abf83f1aa92e1e0a440942e8c6c72a10ff09451a43351c"
+    },
+    {
+      "name": "RunGameZ.normal_7_4_Q_first_wins",
+      "statement": "RunGameZ.NormalWin 7 4 []",
+      "statement_sha256": "5212330f1ecc6ec9a6abf83f1aa92e1e0a440942e8c6c72a10ff09451a43351c"
+    },
+    {
+      "name": "RunGameZ.normal_7_4_Z_first_wins",
+      "statement": "RunGameZ.NormalWin 7 4 []",
+      "statement_sha256": "5212330f1ecc6ec9a6abf83f1aa92e1e0a440942e8c6c72a10ff09451a43351c"
+    },
+    {
+      "name": "RunGameZ.normal_7_5_N_first_wins",
+      "statement": "RunGameZ.NormalWin 7 5 []",
+      "statement_sha256": "2b2802653e6d2622da415d0309c7ae60b080338e3ce9f9a83db8cde2d144c88c"
+    },
+    {
+      "name": "RunGameZ.normal_7_5_Q_first_wins",
+      "statement": "RunGameZ.NormalWin 7 5 []",
+      "statement_sha256": "2b2802653e6d2622da415d0309c7ae60b080338e3ce9f9a83db8cde2d144c88c"
+    },
+    {
+      "name": "RunGameZ.normal_7_5_Z_second_wins",
+      "statement": "RunGameZ.NormalLoss 7 5 []",
+      "statement_sha256": "78cc22661b6b64bd08f849ff34cefabc2d4bced28a78b879e685ed1d9b375f90"
+    },
+    {
+      "name": "RunGameZ.normal_8_3_N_second_wins",
+      "statement": "RunGameZ.NormalLoss 8 3 []",
+      "statement_sha256": "7afce1115582cb08ea6ba6d3b192fd01a804bcf4b3cd652f9620774c84556961"
+    },
+    {
+      "name": "RunGameZ.normal_8_3_Q_second_wins",
+      "statement": "RunGameZ.NormalLoss 8 3 []",
+      "statement_sha256": "7afce1115582cb08ea6ba6d3b192fd01a804bcf4b3cd652f9620774c84556961"
+    },
+    {
+      "name": "RunGameZ.normal_8_3_Z_second_wins",
+      "statement": "RunGameZ.NormalLoss 8 3 []",
+      "statement_sha256": "7afce1115582cb08ea6ba6d3b192fd01a804bcf4b3cd652f9620774c84556961"
+    },
+    {
+      "name": "RunGameZ.normal_8_4_N_first_wins",
+      "statement": "RunGameZ.NormalWin 8 4 []",
+      "statement_sha256": "5e7a03e81e2be9105ad888fc3f15f7d49e3d82a9a7fd3f79fd2d8b05a717f22c"
+    },
+    {
+      "name": "RunGameZ.normal_8_4_Q_first_wins",
+      "statement": "RunGameZ.NormalWin 8 4 []",
+      "statement_sha256": "5e7a03e81e2be9105ad888fc3f15f7d49e3d82a9a7fd3f79fd2d8b05a717f22c"
+    },
+    {
+      "name": "RunGameZ.normal_8_4_Z_first_wins",
+      "statement": "RunGameZ.NormalWin 8 4 []",
+      "statement_sha256": "5e7a03e81e2be9105ad888fc3f15f7d49e3d82a9a7fd3f79fd2d8b05a717f22c"
+    },
+    {
+      "name": "RunGameZ.normal_9_3_N_first_wins",
+      "statement": "RunGameZ.NormalWin 9 3 []",
+      "statement_sha256": "93b2a435427301aa38c41bd54a2307c6fd4d51e0c3b045f3951bb09be48a7dd3"
+    },
+    {
+      "name": "RunGameZ.normal_9_3_Q_first_wins",
+      "statement": "RunGameZ.NormalWin 9 3 []",
+      "statement_sha256": "93b2a435427301aa38c41bd54a2307c6fd4d51e0c3b045f3951bb09be48a7dd3"
+    },
+    {
+      "name": "RunGameZ.normal_9_3_Z_first_wins",
+      "statement": "RunGameZ.NormalWin 9 3 []",
+      "statement_sha256": "93b2a435427301aa38c41bd54a2307c6fd4d51e0c3b045f3951bb09be48a7dd3"
+    },
+    {
+      "name": "RunGameZ.normal_a_3_even_loss",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] [Nonempty α] [NoMinOrder α] [NoMaxOrder α] {a : ℕ}, 2 ≤ a → Even a → RunGameZ.NormalLoss a 3 []",
+      "statement_sha256": "01bceedf4920200554254d2ad891282d81f23ad21e7458c3e33be383e1ae565a"
+    },
+    {
+      "name": "RunGameZ.normal_a_3_odd_win",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] [Nonempty α] [NoMinOrder α] [NoMaxOrder α] {a : ℕ}, 3 ≤ a → Odd a → RunGameZ.NormalWin a 3 []",
+      "statement_sha256": "c7a9cd716551b49c129bff3db550e34265aa8fdaa37c2ba06956a00174e56934"
+    },
+    {
+      "name": "RunGameZ.normal_determinacy",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] [Infinite α] {a d : ℕ}, 1 ≤ a → 1 ≤ d → ∀ {r : List α}, r.Nodup → RunGameZ.NormalWin a d r ∨ RunGameZ.NormalLoss a d r",
+      "statement_sha256": "89dba53ed8c87034708362d7c8d4c2f27de591b6d8e961820c84af8996b7c59c"
+    },
+    {
+      "name": "RunGameZ.normal_fin_determinacy",
+      "statement": "∀ {a d n : ℕ}, 1 ≤ a → 1 ≤ d → (a - 1) * (d - 1) + 1 ≤ n → ∀ {r : List (Fin n)}, r.Nodup → ¬RunGameZ.IsTerminal a d r → RunGameZ.NormalWin a d r ∨ RunGameZ.NormalLoss a d r",
+      "statement_sha256": "1d6bef4de4c5671e3df0cdd31683f15b09afa5ce31fc9c101329cb2c6d2168ff"
+    },
+    {
+      "name": "RunGameZ.normal_fin_ge_cap1_equiv",
+      "statement": "∀ {a d n m : ℕ}, 1 ≤ a → 1 ≤ d → RunGameZ.cap1 a d 0 0 ≤ n → RunGameZ.cap1 a d 0 0 ≤ m → (RunGameZ.NormalWin a d [] ↔ RunGameZ.NormalWin a d []) ∧ (RunGameZ.NormalLoss a d [] ↔ RunGameZ.NormalLoss a d [])",
+      "statement_sha256": "33ae4a6d1e6ef45d01c1c2e23ec48bcfe53a4b1ea3e074bcbbd8f0195eadf410"
+    },
+    {
+      "name": "RunGameZ.normal_fin_ge_cap1_iff",
+      "statement": "∀ {a d n : ℕ}, 1 ≤ a → 1 ≤ d → RunGameZ.cap1 a d 0 0 ≤ n → (RunGameZ.NormalWin a d [] ↔ RunGameZ.NormalWin a d []) ∧ (RunGameZ.NormalLoss a d [] ↔ RunGameZ.NormalLoss a d [])",
+      "statement_sha256": "9e8f75fb4677cc337f1e3928c88713de6de083af9f4826fee47c9cf933067252"
+    },
+    {
+      "name": "RunGameZ.normal_fin_nil_determinacy",
+      "statement": "∀ {a d n : ℕ}, 1 ≤ a → 1 ≤ d → (a - 1) * (d - 1) + 1 ≤ n → RunGameZ.NormalWin a d [] ∨ RunGameZ.NormalLoss a d []",
+      "statement_sha256": "72f028c346c158414f4b06e0879dafd704cb1c55d31bbb2fa723dc772d43c5e9"
+    },
+    {
+      "name": "RunGameZ.normal_fintype_determinacy",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] [inst_1 : Fintype α] {a d : ℕ}, 1 ≤ a → 1 ≤ d → (a - 1) * (d - 1) + 1 ≤ Fintype.card α → ∀ {r : List α}, r.Nodup → ¬RunGameZ.IsTerminal a d r → RunGameZ.NormalWin a d r ∨ RunGameZ.NormalLoss a d r",
+      "statement_sha256": "88c44a87abd3005f1e473ab6f33e205a89347f42127cc2b268f9abfd97f75fd3"
+    },
+    {
+      "name": "RunGameZ.normal_iff_misere_nil",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] [Nonempty α] [NoMinOrder α] [NoMaxOrder α] {a d : ℕ}, 2 ≤ a → 2 ≤ d → (RunGameZ.NormalWin a d [] ↔ RunGameZ.MisereWin (a - 1) (d - 1) []) ∧ (RunGameZ.NormalLoss a d [] ↔ RunGameZ.MisereLoss (a - 1) (d - 1) [])",
+      "statement_sha256": "33c68b93fd048c989ca4b29ba1703aa82ba9f9cc8f2960f2f7504b69d97a47cf"
+    },
+    {
+      "name": "RunGameZ.normal_iff_misere_of_noMinMax",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] [Nonempty α] [NoMinOrder α] [NoMaxOrder α] {a d : ℕ}, 2 ≤ a → 2 ≤ d → ∀ {r : List α}, r.Nodup → ¬RunGameZ.IsTerminal (a - 1) (d - 1) r → (RunGameZ.NormalWin a d r ↔ RunGameZ.MisereWin (a - 1) (d - 1) r) ∧ (RunGameZ.NormalLoss a d r ↔ RunGameZ.MisereLoss (a - 1) (d - 1) r)",
+      "statement_sha256": "0134284c23dd15d48a0b698e9cac5eae3bece20df69f822fe008e6de3352072a"
+    },
+    {
+      "name": "RunGameZ.normal_not_both",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] {a d : ℕ} {r : List α}, ¬(RunGameZ.NormalWin a d r ∧ RunGameZ.NormalLoss a d r)",
+      "statement_sha256": "9367aebf79129c5ce12a7f4d70be09bee1843c37ceba33e913b729590b5c940b"
+    },
+    {
+      "name": "RunGameZ.normal_shift_zero_cons",
+      "statement": "∀ {a d : ℕ}, 2 ≤ d → (∀ (s : List ℕ), RunGameZ.NormalWin a d s → RunGameZ.NormalWin (a + 1) d (0 :: List.map (fun (x : ℕ) => x + 1) s)) ∧ ∀ (s : List ℕ), RunGameZ.NormalLoss a d s → RunGameZ.NormalLoss (a + 1) d (0 :: List.map (fun (x : ℕ) => x + 1) s)",
+      "statement_sha256": "9e6886ab5e3cebe04b4599182ef1f25f8fb82469c39916e424cf4b9932c405be"
+    },
+    {
+      "name": "RunGameZ.not_misereWin_of_misereLoss",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] {a d : ℕ} {r : List α}, RunGameZ.MisereLoss a d r → ¬RunGameZ.MisereWin a d r",
+      "statement_sha256": "2848740c156a76071e9019e5f57b96d05aaf37d92dcd62b657f91a26f00a0a40"
+    },
+    {
+      "name": "RunGameZ.not_misere_5_4_N_first_wins",
+      "statement": "¬RunGameZ.MisereWin 5 4 []",
+      "statement_sha256": "890b076a390ccfa3b847e3d7e6d86913aa28a83fc143f39c0ed865a6994382b9"
+    },
+    {
+      "name": "RunGameZ.not_misere_5_4_Z_first_wins",
+      "statement": "¬RunGameZ.MisereWin 5 4 []",
+      "statement_sha256": "890b076a390ccfa3b847e3d7e6d86913aa28a83fc143f39c0ed865a6994382b9"
+    },
+    {
+      "name": "RunGameZ.not_misere_6_4_Z_first_wins",
+      "statement": "¬RunGameZ.MisereWin 6 4 []",
+      "statement_sha256": "d1d1cd5c3d38c4e524ea80f1a59c43404c241aa13eacc06c9ad02c89c01ad6d0"
+    },
+    {
+      "name": "RunGameZ.not_misere_9_4_N_first_wins",
+      "statement": "¬RunGameZ.MisereWin 9 4 []",
+      "statement_sha256": "fec6480a3eb33eeb769e3d5f72b904a7d7e2c554ba1e7c6b8812ce270fe30158"
+    },
+    {
+      "name": "RunGameZ.not_misere_9_4_Z_first_wins",
+      "statement": "¬RunGameZ.MisereWin 9 4 []",
+      "statement_sha256": "fec6480a3eb33eeb769e3d5f72b904a7d7e2c554ba1e7c6b8812ce270fe30158"
+    },
+    {
+      "name": "RunGameZ.not_normalWin_of_normalLoss",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] {a d : ℕ} {r : List α}, RunGameZ.NormalLoss a d r → ¬RunGameZ.NormalWin a d r",
+      "statement_sha256": "b5fc8159ffe72b44e9f32014d8c11c3add4029923a2c7dc43692ef0ff267d9cb"
+    },
+    {
+      "name": "RunGameZ.not_normal_6_5_N_first_wins",
+      "statement": "¬RunGameZ.NormalWin 6 5 []",
+      "statement_sha256": "774f8d6e24520b17ccf64124e1da9292fae701d3c4e46026961b1e65be70c435"
+    },
+    {
+      "name": "RunGameZ.not_normal_6_5_Z_first_wins",
+      "statement": "¬RunGameZ.NormalWin 6 5 []",
+      "statement_sha256": "774f8d6e24520b17ccf64124e1da9292fae701d3c4e46026961b1e65be70c435"
+    },
+    {
+      "name": "RunGameZ.not_normal_7_5_Z_first_wins",
+      "statement": "¬RunGameZ.NormalWin 7 5 []",
+      "statement_sha256": "32a6e4091647f81bea94dc272011e0ff19efa90b73e184dd42a3d61f73413b8a"
+    },
+    {
+      "name": "RunGameZ.not_terminal_of_not_pred_terminal_append",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] {a d : ℕ}, 2 ≤ a → 2 ≤ d → ∀ {r : List α}, ¬RunGameZ.IsTerminal (a - 1) (d - 1) r → ∀ (x : α), ¬RunGameZ.IsTerminal a d (r ++ [x])",
+      "statement_sha256": "b5c3d4d668e73cd874fa52315168a279fe35a026b93c0fff1d84698a0a32112c"
+    },
+    {
+      "name": "RunGameZ.prop_fin3_misere_table_le_20",
+      "statement": "(RunGameZ.Misere3Draw 3 3 [] ∧ RunGameZ.Misere3Draw 3 3 [] ∧ RunGameZ.Misere3Draw 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 []) ∧ (RunGameZ.Misere3Draw 4 3 [] ∧ RunGameZ.Misere3Draw 4 3 [] ∧ RunGameZ.Misere3Draw 4 3 [] ∧ RunGameZ.Misere3Draw 4 3 [] ∧ RunGameZ.Misere3Loss 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 []) ∧ (RunGameZ.Misere3Draw 5 3 [] ∧ RunGameZ.Misere3Draw 5 3 [] ∧ RunGameZ.Misere3Draw 5 3 [] ∧ RunGameZ.Misere3Draw 5 3 [] ∧ RunGameZ.Misere3Draw 5 3 [] ∧ RunGameZ.Misere3Win 5 3 [] ∧ RunGameZ.Misere3Loss 5 3 [] ∧ RunGameZ.Misere3Loss 5 3 [] ∧ RunGameZ.Misere3Loss 5 3 [] ∧ RunGameZ.Misere3Win 5 3 [] ∧ RunGameZ.Misere3Win 5 3 [] ∧ RunGameZ.Misere3Win 5 3 [] ∧ RunGameZ.Misere3Win 5 3 [] ∧ RunGameZ.Misere3Win 5 3 [] ∧ RunGameZ.Misere3Win 5 3 [] ∧ RunGameZ.Misere3Win 5 3 [] ∧ RunGameZ.Misere3Win 5 3 [] ∧ RunGameZ.Misere3Win 5 3 [] ∧ RunGameZ.Misere3Win 5 3 [] ∧ RunGameZ.Misere3Win 5 3 []) ∧ (RunGameZ.Misere3Draw 6 3 [] ∧ RunGameZ.Misere3Draw 6 3 [] ∧ RunGameZ.Misere3Draw 6 3 [] ∧ RunGameZ.Misere3Draw 6 3 [] ∧ RunGameZ.Misere3Draw 6 3 [] ∧ RunGameZ.Misere3Draw 6 3 [] ∧ RunGameZ.Misere3Draw 6 3 [] ∧ RunGameZ.Misere3Win 6 3 [] ∧ RunGameZ.Misere3Win 6 3 [] ∧ RunGameZ.Misere3Win 6 3 [] ∧ RunGameZ.Misere3Win 6 3 [] ∧ RunGameZ.Misere3Win 6 3 [] ∧ RunGameZ.Misere3Win 6 3 [] ∧ RunGameZ.Misere3Win 6 3 [] ∧ RunGameZ.Misere3Win 6 3 [] ∧ RunGameZ.Misere3Win 6 3 [] ∧ RunGameZ.Misere3Win 6 3 [] ∧ RunGameZ.Misere3Win 6 3 [] ∧ RunGameZ.Misere3Win 6 3 [] ∧ RunGameZ.Misere3Win 6 3 []) ∧ (RunGameZ.Misere3Draw 7 3 [] ∧ RunGameZ.Misere3Draw 7 3 [] ∧ RunGameZ.Misere3Draw 7 3 [] ∧ RunGameZ.Misere3Draw 7 3 [] ∧ RunGameZ.Misere3Draw 7 3 [] ∧ RunGameZ.Misere3Draw 7 3 [] ∧ RunGameZ.Misere3Draw 7 3 [] ∧ RunGameZ.Misere3Draw 7 3 [] ∧ RunGameZ.Misere3Loss 7 3 [] ∧ RunGameZ.Misere3Win 7 3 [] ∧ RunGameZ.Misere3Win 7 3 [] ∧ RunGameZ.Misere3Win 7 3 [] ∧ RunGameZ.Misere3Win 7 3 [] ∧ RunGameZ.Misere3Win 7 3 [] ∧ RunGameZ.Misere3Win 7 3 [] ∧ RunGameZ.Misere3Win 7 3 [] ∧ RunGameZ.Misere3Win 7 3 [] ∧ RunGameZ.Misere3Win 7 3 [] ∧ RunGameZ.Misere3Win 7 3 [] ∧ RunGameZ.Misere3Win 7 3 []) ∧ (RunGameZ.Misere3Draw 8 3 [] ∧ RunGameZ.Misere3Draw 8 3 [] ∧ RunGameZ.Misere3Draw 8 3 [] ∧ RunGameZ.Misere3Draw 8 3 [] ∧ RunGameZ.Misere3Draw 8 3 [] ∧ RunGameZ.Misere3Draw 8 3 [] ∧ RunGameZ.Misere3Draw 8 3 [] ∧ RunGameZ.Misere3Draw 8 3 [] ∧ RunGameZ.Misere3Draw 8 3 [] ∧ RunGameZ.Misere3Win 8 3 [] ∧ RunGameZ.Misere3Loss 8 3 [] ∧ RunGameZ.Misere3Loss 8 3 [] ∧ RunGameZ.Misere3Win 8 3 [] ∧ RunGameZ.Misere3Win 8 3 [] ∧ RunGameZ.Misere3Win 8 3 [] ∧ RunGameZ.Misere3Win 8 3 [] ∧ RunGameZ.Misere3Win 8 3 [] ∧ RunGameZ.Misere3Win 8 3 [] ∧ RunGameZ.Misere3Win 8 3 [] ∧ RunGameZ.Misere3Win 8 3 []) ∧ (RunGameZ.Misere3Draw 9 3 [] ∧ RunGameZ.Misere3Draw 9 3 [] ∧ RunGameZ.Misere3Draw 9 3 [] ∧ RunGameZ.Misere3Draw 9 3 [] ∧ RunGameZ.Misere3Draw 9 3 [] ∧ RunGameZ.Misere3Draw 9 3 [] ∧ RunGameZ.Misere3Draw 9 3 [] ∧ RunGameZ.Misere3Draw 9 3 [] ∧ RunGameZ.Misere3Draw 9 3 [] ∧ RunGameZ.Misere3Draw 9 3 [] ∧ RunGameZ.Misere3Draw 9 3 [] ∧ RunGameZ.Misere3Win 9 3 [] ∧ RunGameZ.Misere3Win 9 3 [] ∧ RunGameZ.Misere3Win 9 3 [] ∧ RunGameZ.Misere3Win 9 3 [] ∧ RunGameZ.Misere3Win 9 3 [] ∧ RunGameZ.Misere3Win 9 3 [] ∧ RunGameZ.Misere3Win 9 3 [] ∧ RunGameZ.Misere3Win 9 3 [] ∧ RunGameZ.Misere3Win 9 3 []) ∧ (RunGameZ.Misere3Draw 4 4 [] ∧ RunGameZ.Misere3Draw 4 4 [] ∧ RunGameZ.Misere3Draw 4 4 [] ∧ RunGameZ.Misere3Draw 4 4 [] ∧ RunGameZ.Misere3Draw 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Loss 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Win 4 4 []) ∧ (RunGameZ.Misere3Draw 5 4 [] ∧ RunGameZ.Misere3Draw 5 4 [] ∧ RunGameZ.Misere3Draw 5 4 [] ∧ RunGameZ.Misere3Draw 5 4 [] ∧ RunGameZ.Misere3Draw 5 4 [] ∧ RunGameZ.Misere3Draw 5 4 [] ∧ RunGameZ.Misere3Draw 5 4 [] ∧ RunGameZ.Misere3Win 5 4 [] ∧ RunGameZ.Misere3Win 5 4 [] ∧ RunGameZ.Misere3Win 5 4 [] ∧ RunGameZ.Misere3Loss 5 4 [] ∧ RunGameZ.Misere3Win 5 4 [] ∧ RunGameZ.Misere3Win 5 4 [] ∧ RunGameZ.Misere3Win 5 4 [] ∧ RunGameZ.Misere3Win 5 4 [] ∧ RunGameZ.Misere3Win 5 4 [] ∧ RunGameZ.Misere3Win 5 4 [] ∧ RunGameZ.Misere3Win 5 4 [] ∧ RunGameZ.Misere3Win 5 4 [] ∧ RunGameZ.Misere3Win 5 4 []) ∧ (RunGameZ.Misere3Draw 6 4 [] ∧ RunGameZ.Misere3Draw 6 4 [] ∧ RunGameZ.Misere3Draw 6 4 [] ∧ RunGameZ.Misere3Draw 6 4 [] ∧ RunGameZ.Misere3Draw 6 4 [] ∧ RunGameZ.Misere3Draw 6 4 [] ∧ RunGameZ.Misere3Draw 6 4 [] ∧ RunGameZ.Misere3Draw 6 4 [] ∧ RunGameZ.Misere3Draw 6 4 [] ∧ RunGameZ.Misere3Win 6 4 [] ∧ RunGameZ.Misere3Loss 6 4 [] ∧ RunGameZ.Misere3Win 6 4 [] ∧ RunGameZ.Misere3Loss 6 4 [] ∧ RunGameZ.Misere3Loss 6 4 [] ∧ RunGameZ.Misere3Win 6 4 [] ∧ RunGameZ.Misere3Win 6 4 [] ∧ RunGameZ.Misere3Win 6 4 [] ∧ RunGameZ.Misere3Win 6 4 [] ∧ RunGameZ.Misere3Win 6 4 [] ∧ RunGameZ.Misere3Win 6 4 []) ∧ (RunGameZ.Misere3Draw 7 4 [] ∧ RunGameZ.Misere3Draw 7 4 [] ∧ RunGameZ.Misere3Draw 7 4 [] ∧ RunGameZ.Misere3Draw 7 4 [] ∧ RunGameZ.Misere3Draw 7 4 [] ∧ RunGameZ.Misere3Draw 7 4 [] ∧ RunGameZ.Misere3Draw 7 4 [] ∧ RunGameZ.Misere3Draw 7 4 [] ∧ RunGameZ.Misere3Draw 7 4 [] ∧ RunGameZ.Misere3Win 7 4 [] ∧ RunGameZ.Misere3Loss 7 4 [] ∧ RunGameZ.Misere3Win 7 4 [] ∧ RunGameZ.Misere3Win 7 4 [] ∧ RunGameZ.Misere3Win 7 4 [] ∧ RunGameZ.Misere3Win 7 4 [] ∧ RunGameZ.Misere3Win 7 4 [] ∧ RunGameZ.Misere3Win 7 4 [] ∧ RunGameZ.Misere3Win 7 4 [] ∧ RunGameZ.Misere3Win 7 4 [] ∧ RunGameZ.Misere3Win 7 4 []) ∧ (RunGameZ.Misere3Draw 8 4 [] ∧ RunGameZ.Misere3Draw 8 4 [] ∧ RunGameZ.Misere3Draw 8 4 [] ∧ RunGameZ.Misere3Draw 8 4 [] ∧ RunGameZ.Misere3Draw 8 4 [] ∧ RunGameZ.Misere3Draw 8 4 [] ∧ RunGameZ.Misere3Draw 8 4 [] ∧ RunGameZ.Misere3Draw 8 4 [] ∧ RunGameZ.Misere3Draw 8 4 [] ∧ RunGameZ.Misere3Draw 8 4 [] ∧ RunGameZ.Misere3Draw 8 4 [] ∧ RunGameZ.Misere3Win 8 4 [] ∧ RunGameZ.Misere3Win 8 4 [] ∧ RunGameZ.Misere3Win 8 4 [] ∧ RunGameZ.Misere3Draw 8 4 [] ∧ RunGameZ.Misere3Win 8 4 [] ∧ RunGameZ.Misere3Win 8 4 [] ∧ RunGameZ.Misere3Win 8 4 [] ∧ RunGameZ.Misere3Win 8 4 [] ∧ RunGameZ.Misere3Loss 8 4 []) ∧ (RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Win 9 4 [] ∧ RunGameZ.Misere3Loss 9 4 [] ∧ RunGameZ.Misere3Win 9 4 [] ∧ RunGameZ.Misere3Loss 9 4 [] ∧ RunGameZ.Misere3Win 9 4 [] ∧ RunGameZ.Misere3Win 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 []) ∧ (RunGameZ.Misere3Draw 5 5 [] ∧ RunGameZ.Misere3Draw 5 5 [] ∧ RunGameZ.Misere3Draw 5 5 [] ∧ RunGameZ.Misere3Draw 5 5 [] ∧ RunGameZ.Misere3Draw 5 5 [] ∧ RunGameZ.Misere3Draw 5 5 [] ∧ RunGameZ.Misere3Draw 5 5 [] ∧ RunGameZ.Misere3Draw 5 5 [] ∧ RunGameZ.Misere3Draw 5 5 [] ∧ RunGameZ.Misere3Draw 5 5 [] ∧ RunGameZ.Misere3Draw 5 5 [] ∧ RunGameZ.Misere3Win 5 5 [] ∧ RunGameZ.Misere3Loss 5 5 [] ∧ RunGameZ.Misere3Win 5 5 [] ∧ RunGameZ.Misere3Loss 5 5 [] ∧ RunGameZ.Misere3Win 5 5 [] ∧ RunGameZ.Misere3Win 5 5 [] ∧ RunGameZ.Misere3Win 5 5 [] ∧ RunGameZ.Misere3Win 5 5 [] ∧ RunGameZ.Misere3Win 5 5 []) ∧ (RunGameZ.Misere3Draw 6 5 [] ∧ RunGameZ.Misere3Draw 6 5 [] ∧ RunGameZ.Misere3Draw 6 5 [] ∧ RunGameZ.Misere3Draw 6 5 [] ∧ RunGameZ.Misere3Draw 6 5 [] ∧ RunGameZ.Misere3Draw 6 5 [] ∧ RunGameZ.Misere3Draw 6 5 [] ∧ RunGameZ.Misere3Draw 6 5 [] ∧ RunGameZ.Misere3Draw 6 5 [] ∧ RunGameZ.Misere3Draw 6 5 [] ∧ RunGameZ.Misere3Draw 6 5 [] ∧ RunGameZ.Misere3Win 6 5 [] ∧ RunGameZ.Misere3Loss 6 5 [] ∧ RunGameZ.Misere3Win 6 5 [] ∧ RunGameZ.Misere3Win 6 5 [] ∧ RunGameZ.Misere3Win 6 5 [] ∧ RunGameZ.Misere3Loss 6 5 [] ∧ RunGameZ.Misere3Win 6 5 [] ∧ RunGameZ.Misere3Win 6 5 [] ∧ RunGameZ.Misere3Win 6 5 []) ∧ RunGameZ.Misere3Draw 7 5 [] ∧ RunGameZ.Misere3Draw 7 5 [] ∧ RunGameZ.Misere3Draw 7 5 [] ∧ RunGameZ.Misere3Draw 7 5 [] ∧ RunGameZ.Misere3Draw 7 5 [] ∧ RunGameZ.Misere3Draw 7 5 [] ∧ RunGameZ.Misere3Draw 7 5 [] ∧ RunGameZ.Misere3Draw 7 5 [] ∧ RunGameZ.Misere3Draw 7 5 [] ∧ RunGameZ.Misere3Draw 7 5 [] ∧ RunGameZ.Misere3Draw 7 5 [] ∧ RunGameZ.Misere3Win 7 5 [] ∧ RunGameZ.Misere3Draw 7 5 [] ∧ RunGameZ.Misere3Win 7 5 [] ∧ RunGameZ.Misere3Loss 7 5 [] ∧ RunGameZ.Misere3Win 7 5 [] ∧ RunGameZ.Misere3Loss 7 5 [] ∧ RunGameZ.Misere3Win 7 5 [] ∧ RunGameZ.Misere3Win 7 5 [] ∧ RunGameZ.Misere3Loss 7 5 []",
+      "statement_sha256": "76cdc0871c2cb7cf31968158d346b368df1fc68bf55db9eff36d109d3814a570"
+    },
+    {
+      "name": "RunGameZ.prop_finite_decks_complete",
+      "statement": "(∀ (n : ℕ), 34 ≤ n → RunGameZ.MisereWin 5 4 []) ∧ (∀ (n : ℕ), 55 ≤ n → RunGameZ.MisereWin 6 4 []) ∧ (∀ (n : ℕ), 90 ≤ n → RunGameZ.NormalWin 6 5 []) ∧ ∀ (n : ℕ), 251 ≤ n → RunGameZ.NormalWin 6 5 []",
+      "statement_sha256": "f0202c9d5e4ac505fbbf06f1e917f739c0fa0d5db78de378815899f91435cc0d"
+    },
+    {
+      "name": "RunGameZ.prop_finite_decks_misere_54_64",
+      "statement": "(∀ (n : ℕ), 34 ≤ n → RunGameZ.MisereWin 5 4 []) ∧ ∀ (n : ℕ), 55 ≤ n → RunGameZ.MisereWin 6 4 []",
+      "statement_sha256": "c0b06a3d2ab4c687707e74fbb4bc34b0d94cbd4f03a5f36e520f9c592a87bfbd"
+    },
+    {
+      "name": "RunGameZ.prop_grid_finite_draft6_core",
+      "statement": "((RunGameZ.MisereWin 3 3 [] ∧ RunGameZ.MisereWin 3 3 [] ∧ RunGameZ.MisereWin 3 3 []) ∧ (RunGameZ.MisereWin 4 3 [] ∧ RunGameZ.MisereWin 4 3 [] ∧ RunGameZ.MisereWin 4 3 []) ∧ (RunGameZ.MisereWin 5 3 [] ∧ RunGameZ.MisereWin 5 3 [] ∧ RunGameZ.MisereWin 5 3 []) ∧ (RunGameZ.MisereWin 6 3 [] ∧ RunGameZ.MisereWin 6 3 [] ∧ RunGameZ.MisereWin 6 3 []) ∧ (RunGameZ.MisereWin 7 3 [] ∧ RunGameZ.MisereWin 7 3 [] ∧ RunGameZ.MisereWin 7 3 []) ∧ (RunGameZ.MisereWin 8 3 [] ∧ RunGameZ.MisereWin 8 3 [] ∧ RunGameZ.MisereWin 8 3 []) ∧ (RunGameZ.MisereWin 9 3 [] ∧ RunGameZ.MisereWin 9 3 [] ∧ RunGameZ.MisereWin 9 3 []) ∧ RunGameZ.MisereWin 10 3 [] ∧ RunGameZ.MisereWin 10 3 [] ∧ RunGameZ.MisereWin 10 3 []) ∧ ((RunGameZ.NormalWin 3 3 [] ∧ RunGameZ.NormalWin 3 3 [] ∧ RunGameZ.NormalWin 3 3 []) ∧ (RunGameZ.NormalLoss 4 3 [] ∧ RunGameZ.NormalLoss 4 3 [] ∧ RunGameZ.NormalLoss 4 3 []) ∧ (RunGameZ.NormalWin 5 3 [] ∧ RunGameZ.NormalWin 5 3 [] ∧ RunGameZ.NormalWin 5 3 []) ∧ (RunGameZ.NormalLoss 6 3 [] ∧ RunGameZ.NormalLoss 6 3 [] ∧ RunGameZ.NormalLoss 6 3 []) ∧ (RunGameZ.NormalWin 7 3 [] ∧ RunGameZ.NormalWin 7 3 [] ∧ RunGameZ.NormalWin 7 3 []) ∧ (RunGameZ.NormalLoss 8 3 [] ∧ RunGameZ.NormalLoss 8 3 [] ∧ RunGameZ.NormalLoss 8 3 []) ∧ (RunGameZ.NormalWin 9 3 [] ∧ RunGameZ.NormalWin 9 3 [] ∧ RunGameZ.NormalWin 9 3 []) ∧ RunGameZ.NormalLoss 10 3 [] ∧ RunGameZ.NormalLoss 10 3 [] ∧ RunGameZ.NormalLoss 10 3 []) ∧ ((RunGameZ.NormalWin 4 4 [] ∧ RunGameZ.NormalWin 4 4 [] ∧ RunGameZ.NormalWin 4 4 []) ∧ (RunGameZ.NormalWin 5 4 [] ∧ RunGameZ.NormalWin 5 4 [] ∧ RunGameZ.NormalWin 5 4 []) ∧ (RunGameZ.NormalWin 6 4 [] ∧ RunGameZ.NormalWin 6 4 [] ∧ RunGameZ.NormalWin 6 4 []) ∧ (RunGameZ.NormalWin 7 4 [] ∧ RunGameZ.NormalWin 7 4 [] ∧ RunGameZ.NormalWin 7 4 []) ∧ RunGameZ.NormalWin 8 4 [] ∧ RunGameZ.NormalWin 8 4 [] ∧ RunGameZ.NormalWin 8 4 []) ∧ ((RunGameZ.NormalWin 5 5 [] ∧ RunGameZ.NormalWin 5 5 [] ∧ RunGameZ.NormalWin 5 5 []) ∧ (RunGameZ.NormalWin 6 5 [] ∧ RunGameZ.NormalLoss 6 5 [] ∧ RunGameZ.NormalLoss 6 5 []) ∧ RunGameZ.NormalWin 7 5 [] ∧ RunGameZ.NormalWin 7 5 [] ∧ RunGameZ.NormalLoss 7 5 []) ∧ ((RunGameZ.MisereWin 4 4 [] ∧ RunGameZ.MisereWin 5 4 [] ∧ RunGameZ.MisereWin 6 4 [] ∧ RunGameZ.MisereWin 7 4 [] ∧ RunGameZ.MisereWin 8 4 [] ∧ RunGameZ.MisereWin 9 4 [] ∧ RunGameZ.MisereWin 10 4 [] ∧ RunGameZ.MisereWin 11 4 []) ∧ (RunGameZ.MisereWin 4 4 [] ∧ RunGameZ.MisereLoss 5 4 [] ∧ RunGameZ.MisereLoss 6 4 [] ∧ RunGameZ.MisereWin 7 4 [] ∧ RunGameZ.MisereWin 8 4 [] ∧ RunGameZ.MisereLoss 9 4 []) ∧ (RunGameZ.MisereWin 4 4 [] ∧ RunGameZ.MisereLoss 5 4 [] ∧ RunGameZ.MisereWin 6 4 [] ∧ RunGameZ.MisereWin 7 4 [] ∧ RunGameZ.MisereWin 8 4 [] ∧ RunGameZ.MisereLoss 9 4 [] ∧ RunGameZ.MisereWin 10 4 []) ∧ RunGameZ.MisereWin 5 5 [] ∧ RunGameZ.MisereWin 5 5 [] ∧ RunGameZ.MisereWin 5 5 [] ∧ RunGameZ.MisereWin 6 5 [] ∧ RunGameZ.MisereWin 6 5 [] ∧ RunGameZ.MisereWin 6 5 []) ∧ (∀ (x : ℤ), x ≠ 0 → RunGameZ.MisereWin 4 4 [0, x] ∧ ((x ∈ [-4, -3, -2, -1, 1, 2, 3] → RunGameZ.MisereLoss 5 4 [0, x]) ∧ (x ∉ [-4, -3, -2, -1, 1, 2, 3] → RunGameZ.MisereWin 5 4 [0, x])) ∧ ((x ≤ -6 ∨ 6 ≤ x → RunGameZ.MisereLoss 6 4 [0, x]) ∧ (¬(x ≤ -6 ∨ 6 ≤ x) → RunGameZ.MisereWin 6 4 [0, x])) ∧ RunGameZ.MisereWin 7 4 [0, x] ∧ RunGameZ.MisereWin 8 4 [0, x] ∧ (x ∈ [-6, -5, -4, -3, -2, -1, 1, 2, 3] → RunGameZ.MisereLoss 9 4 [0, x]) ∧ (x ∉ [-6, -5, -4, -3, -2, -1, 1, 2, 3] → RunGameZ.MisereWin 9 4 [0, x])) ∧ ((∀ (n : ℕ), 34 ≤ n → RunGameZ.MisereWin 5 4 []) ∧ (∀ (n : ℕ), 55 ≤ n → RunGameZ.MisereWin 6 4 []) ∧ (∀ (n : ℕ), 90 ≤ n → RunGameZ.NormalWin 6 5 []) ∧ ∀ (n : ℕ), 251 ≤ n → RunGameZ.NormalWin 6 5 []) ∧ (RunGameZ.Misere3Draw 3 3 [] ∧ RunGameZ.Misere3Draw 3 3 [] ∧ RunGameZ.Misere3Draw 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 [] ∧ RunGameZ.Misere3Win 3 3 []) ∧ (RunGameZ.Misere3Draw 4 3 [] ∧ RunGameZ.Misere3Draw 4 3 [] ∧ RunGameZ.Misere3Draw 4 3 [] ∧ RunGameZ.Misere3Draw 4 3 [] ∧ RunGameZ.Misere3Loss 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 [] ∧ RunGameZ.Misere3Win 4 3 []) ∧ (RunGameZ.Misere3Draw 5 3 [] ∧ RunGameZ.Misere3Draw 5 3 [] ∧ RunGameZ.Misere3Draw 5 3 [] ∧ RunGameZ.Misere3Draw 5 3 [] ∧ RunGameZ.Misere3Draw 5 3 [] ∧ RunGameZ.Misere3Win 5 3 [] ∧ RunGameZ.Misere3Loss 5 3 [] ∧ RunGameZ.Misere3Loss 5 3 [] ∧ RunGameZ.Misere3Loss 5 3 [] ∧ RunGameZ.Misere3Win 5 3 [] ∧ RunGameZ.Misere3Win 5 3 [] ∧ RunGameZ.Misere3Win 5 3 [] ∧ RunGameZ.Misere3Win 5 3 [] ∧ RunGameZ.Misere3Win 5 3 [] ∧ RunGameZ.Misere3Win 5 3 [] ∧ RunGameZ.Misere3Win 5 3 [] ∧ RunGameZ.Misere3Win 5 3 [] ∧ RunGameZ.Misere3Win 5 3 [] ∧ RunGameZ.Misere3Win 5 3 [] ∧ RunGameZ.Misere3Win 5 3 []) ∧ (RunGameZ.Misere3Draw 6 3 [] ∧ RunGameZ.Misere3Draw 6 3 [] ∧ RunGameZ.Misere3Draw 6 3 [] ∧ RunGameZ.Misere3Draw 6 3 [] ∧ RunGameZ.Misere3Draw 6 3 [] ∧ RunGameZ.Misere3Draw 6 3 [] ∧ RunGameZ.Misere3Draw 6 3 [] ∧ RunGameZ.Misere3Win 6 3 [] ∧ RunGameZ.Misere3Win 6 3 [] ∧ RunGameZ.Misere3Win 6 3 [] ∧ RunGameZ.Misere3Win 6 3 [] ∧ RunGameZ.Misere3Win 6 3 [] ∧ RunGameZ.Misere3Win 6 3 [] ∧ RunGameZ.Misere3Win 6 3 [] ∧ RunGameZ.Misere3Win 6 3 [] ∧ RunGameZ.Misere3Win 6 3 [] ∧ RunGameZ.Misere3Win 6 3 [] ∧ RunGameZ.Misere3Win 6 3 [] ∧ RunGameZ.Misere3Win 6 3 [] ∧ RunGameZ.Misere3Win 6 3 []) ∧ (RunGameZ.Misere3Draw 7 3 [] ∧ RunGameZ.Misere3Draw 7 3 [] ∧ RunGameZ.Misere3Draw 7 3 [] ∧ RunGameZ.Misere3Draw 7 3 [] ∧ RunGameZ.Misere3Draw 7 3 [] ∧ RunGameZ.Misere3Draw 7 3 [] ∧ RunGameZ.Misere3Draw 7 3 [] ∧ RunGameZ.Misere3Draw 7 3 [] ∧ RunGameZ.Misere3Loss 7 3 [] ∧ RunGameZ.Misere3Win 7 3 [] ∧ RunGameZ.Misere3Win 7 3 [] ∧ RunGameZ.Misere3Win 7 3 [] ∧ RunGameZ.Misere3Win 7 3 [] ∧ RunGameZ.Misere3Win 7 3 [] ∧ RunGameZ.Misere3Win 7 3 [] ∧ RunGameZ.Misere3Win 7 3 [] ∧ RunGameZ.Misere3Win 7 3 [] ∧ RunGameZ.Misere3Win 7 3 [] ∧ RunGameZ.Misere3Win 7 3 [] ∧ RunGameZ.Misere3Win 7 3 []) ∧ (RunGameZ.Misere3Draw 8 3 [] ∧ RunGameZ.Misere3Draw 8 3 [] ∧ RunGameZ.Misere3Draw 8 3 [] ∧ RunGameZ.Misere3Draw 8 3 [] ∧ RunGameZ.Misere3Draw 8 3 [] ∧ RunGameZ.Misere3Draw 8 3 [] ∧ RunGameZ.Misere3Draw 8 3 [] ∧ RunGameZ.Misere3Draw 8 3 [] ∧ RunGameZ.Misere3Draw 8 3 [] ∧ RunGameZ.Misere3Win 8 3 [] ∧ RunGameZ.Misere3Loss 8 3 [] ∧ RunGameZ.Misere3Loss 8 3 [] ∧ RunGameZ.Misere3Win 8 3 [] ∧ RunGameZ.Misere3Win 8 3 [] ∧ RunGameZ.Misere3Win 8 3 [] ∧ RunGameZ.Misere3Win 8 3 [] ∧ RunGameZ.Misere3Win 8 3 [] ∧ RunGameZ.Misere3Win 8 3 [] ∧ RunGameZ.Misere3Win 8 3 [] ∧ RunGameZ.Misere3Win 8 3 []) ∧ (RunGameZ.Misere3Draw 9 3 [] ∧ RunGameZ.Misere3Draw 9 3 [] ∧ RunGameZ.Misere3Draw 9 3 [] ∧ RunGameZ.Misere3Draw 9 3 [] ∧ RunGameZ.Misere3Draw 9 3 [] ∧ RunGameZ.Misere3Draw 9 3 [] ∧ RunGameZ.Misere3Draw 9 3 [] ∧ RunGameZ.Misere3Draw 9 3 [] ∧ RunGameZ.Misere3Draw 9 3 [] ∧ RunGameZ.Misere3Draw 9 3 [] ∧ RunGameZ.Misere3Draw 9 3 [] ∧ RunGameZ.Misere3Win 9 3 [] ∧ RunGameZ.Misere3Win 9 3 [] ∧ RunGameZ.Misere3Win 9 3 [] ∧ RunGameZ.Misere3Win 9 3 [] ∧ RunGameZ.Misere3Win 9 3 [] ∧ RunGameZ.Misere3Win 9 3 [] ∧ RunGameZ.Misere3Win 9 3 [] ∧ RunGameZ.Misere3Win 9 3 [] ∧ RunGameZ.Misere3Win 9 3 []) ∧ (RunGameZ.Misere3Draw 4 4 [] ∧ RunGameZ.Misere3Draw 4 4 [] ∧ RunGameZ.Misere3Draw 4 4 [] ∧ RunGameZ.Misere3Draw 4 4 [] ∧ RunGameZ.Misere3Draw 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Loss 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Win 4 4 [] ∧ RunGameZ.Misere3Win 4 4 []) ∧ (RunGameZ.Misere3Draw 5 4 [] ∧ RunGameZ.Misere3Draw 5 4 [] ∧ RunGameZ.Misere3Draw 5 4 [] ∧ RunGameZ.Misere3Draw 5 4 [] ∧ RunGameZ.Misere3Draw 5 4 [] ∧ RunGameZ.Misere3Draw 5 4 [] ∧ RunGameZ.Misere3Draw 5 4 [] ∧ RunGameZ.Misere3Win 5 4 [] ∧ RunGameZ.Misere3Win 5 4 [] ∧ RunGameZ.Misere3Win 5 4 [] ∧ RunGameZ.Misere3Loss 5 4 [] ∧ RunGameZ.Misere3Win 5 4 [] ∧ RunGameZ.Misere3Win 5 4 [] ∧ RunGameZ.Misere3Win 5 4 [] ∧ RunGameZ.Misere3Win 5 4 [] ∧ RunGameZ.Misere3Win 5 4 [] ∧ RunGameZ.Misere3Win 5 4 [] ∧ RunGameZ.Misere3Win 5 4 [] ∧ RunGameZ.Misere3Win 5 4 [] ∧ RunGameZ.Misere3Win 5 4 []) ∧ (RunGameZ.Misere3Draw 6 4 [] ∧ RunGameZ.Misere3Draw 6 4 [] ∧ RunGameZ.Misere3Draw 6 4 [] ∧ RunGameZ.Misere3Draw 6 4 [] ∧ RunGameZ.Misere3Draw 6 4 [] ∧ RunGameZ.Misere3Draw 6 4 [] ∧ RunGameZ.Misere3Draw 6 4 [] ∧ RunGameZ.Misere3Draw 6 4 [] ∧ RunGameZ.Misere3Draw 6 4 [] ∧ RunGameZ.Misere3Win 6 4 [] ∧ RunGameZ.Misere3Loss 6 4 [] ∧ RunGameZ.Misere3Win 6 4 [] ∧ RunGameZ.Misere3Loss 6 4 [] ∧ RunGameZ.Misere3Loss 6 4 [] ∧ RunGameZ.Misere3Win 6 4 [] ∧ RunGameZ.Misere3Win 6 4 [] ∧ RunGameZ.Misere3Win 6 4 [] ∧ RunGameZ.Misere3Win 6 4 [] ∧ RunGameZ.Misere3Win 6 4 [] ∧ RunGameZ.Misere3Win 6 4 []) ∧ (RunGameZ.Misere3Draw 7 4 [] ∧ RunGameZ.Misere3Draw 7 4 [] ∧ RunGameZ.Misere3Draw 7 4 [] ∧ RunGameZ.Misere3Draw 7 4 [] ∧ RunGameZ.Misere3Draw 7 4 [] ∧ RunGameZ.Misere3Draw 7 4 [] ∧ RunGameZ.Misere3Draw 7 4 [] ∧ RunGameZ.Misere3Draw 7 4 [] ∧ RunGameZ.Misere3Draw 7 4 [] ∧ RunGameZ.Misere3Win 7 4 [] ∧ RunGameZ.Misere3Loss 7 4 [] ∧ RunGameZ.Misere3Win 7 4 [] ∧ RunGameZ.Misere3Win 7 4 [] ∧ RunGameZ.Misere3Win 7 4 [] ∧ RunGameZ.Misere3Win 7 4 [] ∧ RunGameZ.Misere3Win 7 4 [] ∧ RunGameZ.Misere3Win 7 4 [] ∧ RunGameZ.Misere3Win 7 4 [] ∧ RunGameZ.Misere3Win 7 4 [] ∧ RunGameZ.Misere3Win 7 4 []) ∧ (RunGameZ.Misere3Draw 8 4 [] ∧ RunGameZ.Misere3Draw 8 4 [] ∧ RunGameZ.Misere3Draw 8 4 [] ∧ RunGameZ.Misere3Draw 8 4 [] ∧ RunGameZ.Misere3Draw 8 4 [] ∧ RunGameZ.Misere3Draw 8 4 [] ∧ RunGameZ.Misere3Draw 8 4 [] ∧ RunGameZ.Misere3Draw 8 4 [] ∧ RunGameZ.Misere3Draw 8 4 [] ∧ RunGameZ.Misere3Draw 8 4 [] ∧ RunGameZ.Misere3Draw 8 4 [] ∧ RunGameZ.Misere3Win 8 4 [] ∧ RunGameZ.Misere3Win 8 4 [] ∧ RunGameZ.Misere3Win 8 4 [] ∧ RunGameZ.Misere3Draw 8 4 [] ∧ RunGameZ.Misere3Win 8 4 [] ∧ RunGameZ.Misere3Win 8 4 [] ∧ RunGameZ.Misere3Win 8 4 [] ∧ RunGameZ.Misere3Win 8 4 [] ∧ RunGameZ.Misere3Loss 8 4 []) ∧ (RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 [] ∧ RunGameZ.Misere3Win 9 4 [] ∧ RunGameZ.Misere3Loss 9 4 [] ∧ RunGameZ.Misere3Win 9 4 [] ∧ RunGameZ.Misere3Loss 9 4 [] ∧ RunGameZ.Misere3Win 9 4 [] ∧ RunGameZ.Misere3Win 9 4 [] ∧ RunGameZ.Misere3Draw 9 4 []) ∧ (RunGameZ.Misere3Draw 5 5 [] ∧ RunGameZ.Misere3Draw 5 5 [] ∧ RunGameZ.Misere3Draw 5 5 [] ∧ RunGameZ.Misere3Draw 5 5 [] ∧ RunGameZ.Misere3Draw 5 5 [] ∧ RunGameZ.Misere3Draw 5 5 [] ∧ RunGameZ.Misere3Draw 5 5 [] ∧ RunGameZ.Misere3Draw 5 5 [] ∧ RunGameZ.Misere3Draw 5 5 [] ∧ RunGameZ.Misere3Draw 5 5 [] ∧ RunGameZ.Misere3Draw 5 5 [] ∧ RunGameZ.Misere3Win 5 5 [] ∧ RunGameZ.Misere3Loss 5 5 [] ∧ RunGameZ.Misere3Win 5 5 [] ∧ RunGameZ.Misere3Loss 5 5 [] ∧ RunGameZ.Misere3Win 5 5 [] ∧ RunGameZ.Misere3Win 5 5 [] ∧ RunGameZ.Misere3Win 5 5 [] ∧ RunGameZ.Misere3Win 5 5 [] ∧ RunGameZ.Misere3Win 5 5 []) ∧ (RunGameZ.Misere3Draw 6 5 [] ∧ RunGameZ.Misere3Draw 6 5 [] ∧ RunGameZ.Misere3Draw 6 5 [] ∧ RunGameZ.Misere3Draw 6 5 [] ∧ RunGameZ.Misere3Draw 6 5 [] ∧ RunGameZ.Misere3Draw 6 5 [] ∧ RunGameZ.Misere3Draw 6 5 [] ∧ RunGameZ.Misere3Draw 6 5 [] ∧ RunGameZ.Misere3Draw 6 5 [] ∧ RunGameZ.Misere3Draw 6 5 [] ∧ RunGameZ.Misere3Draw 6 5 [] ∧ RunGameZ.Misere3Win 6 5 [] ∧ RunGameZ.Misere3Loss 6 5 [] ∧ RunGameZ.Misere3Win 6 5 [] ∧ RunGameZ.Misere3Win 6 5 [] ∧ RunGameZ.Misere3Win 6 5 [] ∧ RunGameZ.Misere3Loss 6 5 [] ∧ RunGameZ.Misere3Win 6 5 [] ∧ RunGameZ.Misere3Win 6 5 [] ∧ RunGameZ.Misere3Win 6 5 []) ∧ RunGameZ.Misere3Draw 7 5 [] ∧ RunGameZ.Misere3Draw 7 5 [] ∧ RunGameZ.Misere3Draw 7 5 [] ∧ RunGameZ.Misere3Draw 7 5 [] ∧ RunGameZ.Misere3Draw 7 5 [] ∧ RunGameZ.Misere3Draw 7 5 [] ∧ RunGameZ.Misere3Draw 7 5 [] ∧ RunGameZ.Misere3Draw 7 5 [] ∧ RunGameZ.Misere3Draw 7 5 [] ∧ RunGameZ.Misere3Draw 7 5 [] ∧ RunGameZ.Misere3Draw 7 5 [] ∧ RunGameZ.Misere3Win 7 5 [] ∧ RunGameZ.Misere3Draw 7 5 [] ∧ RunGameZ.Misere3Win 7 5 [] ∧ RunGameZ.Misere3Loss 7 5 [] ∧ RunGameZ.Misere3Win 7 5 [] ∧ RunGameZ.Misere3Loss 7 5 [] ∧ RunGameZ.Misere3Win 7 5 [] ∧ RunGameZ.Misere3Win 7 5 [] ∧ RunGameZ.Misere3Loss 7 5 []",
+      "statement_sha256": "7fa4faad1a3a74789cb8b75f7181180e4c9362c74c453b9ab0b82b7c886593ba"
+    },
+    {
+      "name": "RunGameZ.prop_grid_finite_lean_core",
+      "statement": "((RunGameZ.MisereWin 3 3 [] ∧ RunGameZ.MisereWin 3 3 [] ∧ RunGameZ.MisereWin 3 3 []) ∧ (RunGameZ.MisereWin 4 3 [] ∧ RunGameZ.MisereWin 4 3 [] ∧ RunGameZ.MisereWin 4 3 []) ∧ (RunGameZ.MisereWin 5 3 [] ∧ RunGameZ.MisereWin 5 3 [] ∧ RunGameZ.MisereWin 5 3 []) ∧ (RunGameZ.MisereWin 6 3 [] ∧ RunGameZ.MisereWin 6 3 [] ∧ RunGameZ.MisereWin 6 3 []) ∧ (RunGameZ.MisereWin 7 3 [] ∧ RunGameZ.MisereWin 7 3 [] ∧ RunGameZ.MisereWin 7 3 []) ∧ (RunGameZ.MisereWin 8 3 [] ∧ RunGameZ.MisereWin 8 3 [] ∧ RunGameZ.MisereWin 8 3 []) ∧ (RunGameZ.MisereWin 9 3 [] ∧ RunGameZ.MisereWin 9 3 [] ∧ RunGameZ.MisereWin 9 3 []) ∧ RunGameZ.MisereWin 10 3 [] ∧ RunGameZ.MisereWin 10 3 [] ∧ RunGameZ.MisereWin 10 3 []) ∧ ((RunGameZ.NormalWin 3 3 [] ∧ RunGameZ.NormalWin 3 3 [] ∧ RunGameZ.NormalWin 3 3 []) ∧ (RunGameZ.NormalLoss 4 3 [] ∧ RunGameZ.NormalLoss 4 3 [] ∧ RunGameZ.NormalLoss 4 3 []) ∧ (RunGameZ.NormalWin 5 3 [] ∧ RunGameZ.NormalWin 5 3 [] ∧ RunGameZ.NormalWin 5 3 []) ∧ (RunGameZ.NormalLoss 6 3 [] ∧ RunGameZ.NormalLoss 6 3 [] ∧ RunGameZ.NormalLoss 6 3 []) ∧ (RunGameZ.NormalWin 7 3 [] ∧ RunGameZ.NormalWin 7 3 [] ∧ RunGameZ.NormalWin 7 3 []) ∧ (RunGameZ.NormalLoss 8 3 [] ∧ RunGameZ.NormalLoss 8 3 [] ∧ RunGameZ.NormalLoss 8 3 []) ∧ (RunGameZ.NormalWin 9 3 [] ∧ RunGameZ.NormalWin 9 3 [] ∧ RunGameZ.NormalWin 9 3 []) ∧ RunGameZ.NormalLoss 10 3 [] ∧ RunGameZ.NormalLoss 10 3 [] ∧ RunGameZ.NormalLoss 10 3 []) ∧ ((RunGameZ.NormalWin 4 4 [] ∧ RunGameZ.NormalWin 4 4 [] ∧ RunGameZ.NormalWin 4 4 []) ∧ (RunGameZ.NormalWin 5 4 [] ∧ RunGameZ.NormalWin 5 4 [] ∧ RunGameZ.NormalWin 5 4 []) ∧ (RunGameZ.NormalWin 6 4 [] ∧ RunGameZ.NormalWin 6 4 [] ∧ RunGameZ.NormalWin 6 4 []) ∧ (RunGameZ.NormalWin 7 4 [] ∧ RunGameZ.NormalWin 7 4 [] ∧ RunGameZ.NormalWin 7 4 []) ∧ RunGameZ.NormalWin 8 4 [] ∧ RunGameZ.NormalWin 8 4 [] ∧ RunGameZ.NormalWin 8 4 []) ∧ ((RunGameZ.NormalWin 5 5 [] ∧ RunGameZ.NormalWin 5 5 [] ∧ RunGameZ.NormalWin 5 5 []) ∧ (RunGameZ.NormalWin 6 5 [] ∧ RunGameZ.NormalLoss 6 5 [] ∧ RunGameZ.NormalLoss 6 5 []) ∧ RunGameZ.NormalWin 7 5 [] ∧ RunGameZ.NormalWin 7 5 [] ∧ RunGameZ.NormalLoss 7 5 []) ∧ ((RunGameZ.MisereWin 4 4 [] ∧ RunGameZ.MisereWin 5 4 [] ∧ RunGameZ.MisereWin 6 4 [] ∧ RunGameZ.MisereWin 7 4 [] ∧ RunGameZ.MisereWin 8 4 [] ∧ RunGameZ.MisereWin 9 4 [] ∧ RunGameZ.MisereWin 10 4 [] ∧ RunGameZ.MisereWin 11 4 []) ∧ (RunGameZ.MisereWin 4 4 [] ∧ RunGameZ.MisereLoss 5 4 [] ∧ RunGameZ.MisereLoss 6 4 [] ∧ RunGameZ.MisereWin 7 4 [] ∧ RunGameZ.MisereWin 8 4 []) ∧ (RunGameZ.MisereWin 4 4 [] ∧ RunGameZ.MisereLoss 5 4 [] ∧ RunGameZ.MisereWin 6 4 [] ∧ RunGameZ.MisereWin 7 4 []) ∧ RunGameZ.MisereWin 5 5 [] ∧ RunGameZ.MisereWin 5 5 [] ∧ RunGameZ.MisereWin 5 5 [] ∧ RunGameZ.MisereWin 6 5 []) ∧ (∀ (x : ℤ), x ≠ 0 → RunGameZ.MisereWin 4 4 [0, x] ∧ ((x ∈ [-4, -3, -2, -1, 1, 2, 3] → RunGameZ.MisereLoss 5 4 [0, x]) ∧ (x ∉ [-4, -3, -2, -1, 1, 2, 3] → RunGameZ.MisereWin 5 4 [0, x])) ∧ ((x ≤ -6 ∨ 6 ≤ x → RunGameZ.MisereLoss 6 4 [0, x]) ∧ (¬(x ≤ -6 ∨ 6 ≤ x) → RunGameZ.MisereWin 6 4 [0, x])) ∧ RunGameZ.MisereWin 7 4 [0, x] ∧ RunGameZ.MisereWin 8 4 [0, x]) ∧ (∀ (n : ℕ), 34 ≤ n → RunGameZ.MisereWin 5 4 []) ∧ ∀ (n : ℕ), 55 ≤ n → RunGameZ.MisereWin 6 4 []",
+      "statement_sha256": "912a90c6248a3f8fc3227df8780b801c46508fae6e70bb9429685b13e25999ee"
+    },
+    {
+      "name": "RunGameZ.prop_grid_misere_d3_complete",
+      "statement": "(RunGameZ.MisereWin 3 3 [] ∧ RunGameZ.MisereWin 3 3 [] ∧ RunGameZ.MisereWin 3 3 []) ∧ (RunGameZ.MisereWin 4 3 [] ∧ RunGameZ.MisereWin 4 3 [] ∧ RunGameZ.MisereWin 4 3 []) ∧ (RunGameZ.MisereWin 5 3 [] ∧ RunGameZ.MisereWin 5 3 [] ∧ RunGameZ.MisereWin 5 3 []) ∧ (RunGameZ.MisereWin 6 3 [] ∧ RunGameZ.MisereWin 6 3 [] ∧ RunGameZ.MisereWin 6 3 []) ∧ (RunGameZ.MisereWin 7 3 [] ∧ RunGameZ.MisereWin 7 3 [] ∧ RunGameZ.MisereWin 7 3 []) ∧ (RunGameZ.MisereWin 8 3 [] ∧ RunGameZ.MisereWin 8 3 [] ∧ RunGameZ.MisereWin 8 3 []) ∧ (RunGameZ.MisereWin 9 3 [] ∧ RunGameZ.MisereWin 9 3 [] ∧ RunGameZ.MisereWin 9 3 []) ∧ RunGameZ.MisereWin 10 3 [] ∧ RunGameZ.MisereWin 10 3 [] ∧ RunGameZ.MisereWin 10 3 []",
+      "statement_sha256": "0aa8ab9886a278ecf0bca9f6974c9ce4070782e8a51576b9b5be3feef78e001c"
+    },
+    {
+      "name": "RunGameZ.prop_grid_misere_d4_d5_99_of_101",
+      "statement": "(RunGameZ.MisereWin 4 4 [] ∧ RunGameZ.MisereWin 5 4 [] ∧ RunGameZ.MisereWin 6 4 [] ∧ RunGameZ.MisereWin 7 4 [] ∧ RunGameZ.MisereWin 8 4 [] ∧ RunGameZ.MisereWin 9 4 [] ∧ RunGameZ.MisereWin 10 4 [] ∧ RunGameZ.MisereWin 11 4 []) ∧ (RunGameZ.MisereWin 4 4 [] ∧ RunGameZ.MisereLoss 5 4 [] ∧ RunGameZ.MisereLoss 6 4 [] ∧ RunGameZ.MisereWin 7 4 [] ∧ RunGameZ.MisereWin 8 4 [] ∧ RunGameZ.MisereLoss 9 4 []) ∧ (RunGameZ.MisereWin 4 4 [] ∧ RunGameZ.MisereLoss 5 4 [] ∧ RunGameZ.MisereWin 6 4 [] ∧ RunGameZ.MisereWin 7 4 [] ∧ RunGameZ.MisereWin 8 4 [] ∧ RunGameZ.MisereLoss 9 4 [] ∧ RunGameZ.MisereWin 10 4 []) ∧ RunGameZ.MisereWin 5 5 [] ∧ RunGameZ.MisereWin 5 5 [] ∧ RunGameZ.MisereWin 5 5 [] ∧ RunGameZ.MisereWin 6 5 [] ∧ RunGameZ.MisereWin 6 5 [] ∧ RunGameZ.MisereWin 6 5 []",
+      "statement_sha256": "4fc78048ec1c99d0069f7c37b7a34f293f609cc1203c52504ead09086e30b01a"
+    },
+    {
+      "name": "RunGameZ.prop_grid_misere_d4_d5_proved",
+      "statement": "(RunGameZ.MisereWin 4 4 [] ∧ RunGameZ.MisereWin 5 4 [] ∧ RunGameZ.MisereWin 6 4 [] ∧ RunGameZ.MisereWin 7 4 [] ∧ RunGameZ.MisereWin 8 4 [] ∧ RunGameZ.MisereWin 9 4 [] ∧ RunGameZ.MisereWin 10 4 [] ∧ RunGameZ.MisereWin 11 4 []) ∧ (RunGameZ.MisereWin 4 4 [] ∧ RunGameZ.MisereLoss 5 4 [] ∧ RunGameZ.MisereLoss 6 4 [] ∧ RunGameZ.MisereWin 7 4 [] ∧ RunGameZ.MisereWin 8 4 []) ∧ (RunGameZ.MisereWin 4 4 [] ∧ RunGameZ.MisereLoss 5 4 [] ∧ RunGameZ.MisereWin 6 4 [] ∧ RunGameZ.MisereWin 7 4 []) ∧ RunGameZ.MisereWin 5 5 [] ∧ RunGameZ.MisereWin 5 5 [] ∧ RunGameZ.MisereWin 5 5 [] ∧ RunGameZ.MisereWin 6 5 []",
+      "statement_sha256": "472c1ffe8ebaf787cfca5338b32b8a0413cbb1a08eebc0b47ae3f48fdeba939b"
+    },
+    {
+      "name": "RunGameZ.prop_grid_normal_d3_complete",
+      "statement": "(RunGameZ.NormalWin 3 3 [] ∧ RunGameZ.NormalWin 3 3 [] ∧ RunGameZ.NormalWin 3 3 []) ∧ (RunGameZ.NormalLoss 4 3 [] ∧ RunGameZ.NormalLoss 4 3 [] ∧ RunGameZ.NormalLoss 4 3 []) ∧ (RunGameZ.NormalWin 5 3 [] ∧ RunGameZ.NormalWin 5 3 [] ∧ RunGameZ.NormalWin 5 3 []) ∧ (RunGameZ.NormalLoss 6 3 [] ∧ RunGameZ.NormalLoss 6 3 [] ∧ RunGameZ.NormalLoss 6 3 []) ∧ (RunGameZ.NormalWin 7 3 [] ∧ RunGameZ.NormalWin 7 3 [] ∧ RunGameZ.NormalWin 7 3 []) ∧ (RunGameZ.NormalLoss 8 3 [] ∧ RunGameZ.NormalLoss 8 3 [] ∧ RunGameZ.NormalLoss 8 3 []) ∧ (RunGameZ.NormalWin 9 3 [] ∧ RunGameZ.NormalWin 9 3 [] ∧ RunGameZ.NormalWin 9 3 []) ∧ RunGameZ.NormalLoss 10 3 [] ∧ RunGameZ.NormalLoss 10 3 [] ∧ RunGameZ.NormalLoss 10 3 []",
+      "statement_sha256": "12ae1b59ce163953e97274c460d284f79576f70362e53cf2b603cbb712771676"
+    },
+    {
+      "name": "RunGameZ.prop_grid_normal_d4_complete",
+      "statement": "(RunGameZ.NormalWin 4 4 [] ∧ RunGameZ.NormalWin 4 4 [] ∧ RunGameZ.NormalWin 4 4 []) ∧ (RunGameZ.NormalWin 5 4 [] ∧ RunGameZ.NormalWin 5 4 [] ∧ RunGameZ.NormalWin 5 4 []) ∧ (RunGameZ.NormalWin 6 4 [] ∧ RunGameZ.NormalWin 6 4 [] ∧ RunGameZ.NormalWin 6 4 []) ∧ (RunGameZ.NormalWin 7 4 [] ∧ RunGameZ.NormalWin 7 4 [] ∧ RunGameZ.NormalWin 7 4 []) ∧ RunGameZ.NormalWin 8 4 [] ∧ RunGameZ.NormalWin 8 4 [] ∧ RunGameZ.NormalWin 8 4 []",
+      "statement_sha256": "a3a9975c2f1cf4cb832b3a65a5dbaa7b8a32357d12e3a968ab29d994f190181c"
+    },
+    {
+      "name": "RunGameZ.prop_grid_normal_d5_complete",
+      "statement": "(RunGameZ.NormalWin 5 5 [] ∧ RunGameZ.NormalWin 5 5 [] ∧ RunGameZ.NormalWin 5 5 []) ∧ (RunGameZ.NormalWin 6 5 [] ∧ RunGameZ.NormalLoss 6 5 [] ∧ RunGameZ.NormalLoss 6 5 []) ∧ RunGameZ.NormalWin 7 5 [] ∧ RunGameZ.NormalWin 7 5 [] ∧ RunGameZ.NormalLoss 7 5 []",
+      "statement_sha256": "c6f3a073e711c084fbb85dcf595f28c460962971c73d4858c8d50c8e3dd27827"
+    },
+    {
+      "name": "RunGameZ.prop_normal75_complete",
+      "statement": "RunGameZ.NormalWin 7 5 [] ∧ RunGameZ.NormalWin 7 5 [] ∧ RunGameZ.NormalLoss 7 5 []",
+      "statement_sha256": "60951623f7ea630e68ebe3744ab301b3a7708b465aaf98381beabc4aeaf20c4d"
+    },
+    {
+      "name": "RunGameZ.prop_second_moves_Z_4_to_8",
+      "statement": "∀ (x : ℤ), x ≠ 0 → RunGameZ.MisereWin 4 4 [0, x] ∧ ((x ∈ [-4, -3, -2, -1, 1, 2, 3] → RunGameZ.MisereLoss 5 4 [0, x]) ∧ (x ∉ [-4, -3, -2, -1, 1, 2, 3] → RunGameZ.MisereWin 5 4 [0, x])) ∧ ((x ≤ -6 ∨ 6 ≤ x → RunGameZ.MisereLoss 6 4 [0, x]) ∧ (¬(x ≤ -6 ∨ 6 ≤ x) → RunGameZ.MisereWin 6 4 [0, x])) ∧ RunGameZ.MisereWin 7 4 [0, x] ∧ RunGameZ.MisereWin 8 4 [0, x]",
+      "statement_sha256": "c764f7c2a18e650f5058f789256331e1645d4582681a9ed92473add2d5ca0278"
+    },
+    {
+      "name": "RunGameZ.prop_second_moves_Z_4_to_9",
+      "statement": "∀ (x : ℤ), x ≠ 0 → RunGameZ.MisereWin 4 4 [0, x] ∧ ((x ∈ [-4, -3, -2, -1, 1, 2, 3] → RunGameZ.MisereLoss 5 4 [0, x]) ∧ (x ∉ [-4, -3, -2, -1, 1, 2, 3] → RunGameZ.MisereWin 5 4 [0, x])) ∧ ((x ≤ -6 ∨ 6 ≤ x → RunGameZ.MisereLoss 6 4 [0, x]) ∧ (¬(x ≤ -6 ∨ 6 ≤ x) → RunGameZ.MisereWin 6 4 [0, x])) ∧ RunGameZ.MisereWin 7 4 [0, x] ∧ RunGameZ.MisereWin 8 4 [0, x] ∧ (x ∈ [-6, -5, -4, -3, -2, -1, 1, 2, 3] → RunGameZ.MisereLoss 9 4 [0, x]) ∧ (x ∉ [-6, -5, -4, -3, -2, -1, 1, 2, 3] → RunGameZ.MisereWin 9 4 [0, x])",
+      "statement_sha256": "c341dc763011f5881008fa6b2c9ad2d5815454e23f9b707a00921f0b898267fc"
+    },
+    {
+      "name": "RunGameZ.sublist_append_singleton_cases",
+      "statement": "∀ {α : Type u_1} {r sub : List α} {w : α}, sub.Sublist (r ++ [w]) → sub.Sublist r ∨ ∃ (sub' : List α), sub'.Sublist r ∧ sub = sub' ++ [w]",
+      "statement_sha256": "330aa392c89e092877274a813291ad40916481c0083d4f891e0c9da49f9ccd49"
+    },
+    {
+      "name": "RunGameZ.thm_misere64_complete",
+      "statement": "RunGameZ.MisereWin 6 4 [] ∧ RunGameZ.MisereWin 6 4 [] ∧ RunGameZ.MisereLoss 6 4 []",
+      "statement_sha256": "3dd25c14b3af8ece4cc4ff29bb3dc502cf8f05b266814135cbe6e4fa80a3e03f"
+    },
+    {
+      "name": "RunGameZ.thm_normal65_complete",
+      "statement": "RunGameZ.NormalWin 6 5 [] ∧ RunGameZ.NormalLoss 6 5 [] ∧ RunGameZ.NormalLoss 6 5 []",
+      "statement_sha256": "73cfe450c4d808c98b428b63c41c2187981b0b74189ff7ced7d8eb3e2efbfce6"
+    }
+  ]
+}
