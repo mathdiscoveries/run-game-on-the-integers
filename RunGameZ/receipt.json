@@ -237,7 +237,7 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "RunGameZ/Sanity.lean",
   "source_files": 733,
-  "sources_sha256": "41876bf04367f5c63435afcbe0f91cef8dda2b4606fba966f8ef08f43f85aa5b",
+  "sources_sha256": "c81b59d5deba79ce1cc294759085d49bd5da89634a2f2557a14b40527d37b103",
   "per_file_sha256": {
     "RunGameZ.lean": "e0a8b4b4201a1be3aa9a919439702d648a12dabf59437317984d9db1128fd0dd",
     "RunGameZ/BlockGame.lean": "6557b26d699fbe74a81126bc4891711345843fd4010f58a2c039de7ef88f12fc",
@@ -971,7 +971,7 @@
     "RunGameZ/ShardHelpers.lean": "140887bf610f0de896ef13dfd30a2dd4e904ae4ffae94d3b88faf6b2bebea702",
     "RunGameZ/SharpFinKernel.lean": "cb59d786c5228ee8dcef06377b3b6179149b94dc96c05c172bb2fd4904a63313",
     "RunGameZ/Verify.lean": "a1dba228f8525a47477302470a41337d641bfe818a0daa398a8a6cd054bc1d8e",
-    "RunGameZ/VerifyDraft2.lean": "901b36dc22b11e9c38987aa6190e5f2aae26a3f44bbed968fcb2147dfbc77a6f"
+    "RunGameZ/VerifyDraft2.lean": "b807d4fb864c23354eea140544783ee5e623e935e2e758152d04c1728b2ecffc"
   },
   "inputs_sha256": {
     "RunGameZ/Verify.lean": "a1dba228f8525a47477302470a41337d641bfe818a0daa398a8a6cd054bc1d8e",

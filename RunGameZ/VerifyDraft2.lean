@@ -17,7 +17,7 @@ normal-play base-1 / `SharpFin` finite-deck theorems/lemmas = `507`
 explicitly queried public theorems and lemmas of the `RunGameZ.PaperDraft2`
 interface). Definitions, structures, and the 139 test and witness theorems of
 `RunGameZ/Sanity.lean` are not queried. A clean pure-kernel audit must show ONLY Lean's standard
-axioms (`propext`, `Classical.choice`, `Quot.sound`) or axiom-free proofs —
+axioms (`propext`, `Classical.choice`, `Quot.sound`) or none —
 NEVER `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom.
 -/
 
