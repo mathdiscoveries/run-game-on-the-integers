@@ -1,0 +1,71 @@
+  (3,3) normal n=1..8 plain search DDDDNNNN
+  (3,3) misere n=1..8 plain search DDDNNNNN
+  (4,3) normal n=1..8 plain search DDDDNNNN
+  (4,3) misere n=1..8 plain search DDDDPNNN
+  (3,4) normal n=1..8 plain search DDDDNNNN
+  (3,4) misere n=1..8 plain search DDDDPNNN
+  (5,3) normal n=1..8 plain search DDDDDDNN
+  (5,3) misere n=1..8 plain search DDDDDNPP
+  (4,4) normal n=1..8 plain search DDDDDDDD
+  (4,4) misere n=1..8 plain search DDDDDNPN
+  (2,4) normal n=1..8 plain search DDDPPPPP
+  (2,4) misere n=1..8 plain search DNNNNNNN
+  (4,2) normal n=1..8 plain search DDDPPPPP
+  (4,2) misere n=1..8 plain search DNNNNNNN
+plain search against the block solver (uncapped, base 0, base 1): 112 decks, 0 mismatches
+  (3,3) printed DDDNNNNNNNNNNNNNNNNN solver DDDNNNNNNNNNNNNNNNNN ok
+  (4,3) printed DDDDPNNNNNNNNNNNNNNN solver DDDDPNNNNNNNNNNNNNNN ok
+  (5,3) printed DDDDDNPPPNNNNNNNNNNN solver DDDDDNPPPNNNNNNNNNNN ok
+  (6,3) printed DDDDDDDNNNNNNNNNNNNN solver DDDDDDDNNNNNNNNNNNNN ok
+  (7,3) printed DDDDDDDDPNNNNNNNNNNN solver DDDDDDDDPNNNNNNNNNNN ok
+  (8,3) printed DDDDDDDDDNPPNNNNNNNN solver DDDDDDDDDNPPNNNNNNNN ok
+  (9,3) printed DDDDDDDDDDDNNNNNNNNN solver DDDDDDDDDDDNNNNNNNNN ok
+  (4,4) printed DDDDDNPNNNNNNNNNNNNN solver DDDDDNPNNNNNNNNNNNNN ok
+  (5,4) printed DDDDDDDNNNPNNNNNNNNN solver DDDDDDDNNNPNNNNNNNNN ok
+  (6,4) printed DDDDDDDDDNPNPPNNNNNN solver DDDDDDDDDNPNPPNNNNNN ok
+  (7,4) printed DDDDDDDDDNPNNNNNNNNN solver DDDDDDDDDNPNNNNNNNNN ok
+  (8,4) printed DDDDDDDDDDDNNNDNNNNP solver DDDDDDDDDDDNNNDNNNNP ok
+  (9,4) printed DDDDDDDDDDDDDNPNPNND solver DDDDDDDDDDDDDNPNPNND ok
+  (5,5) printed DDDDDDDDDDDNPNPNNNNN solver DDDDDDDDDDDNPNPNNNNN ok
+  (6,5) printed DDDDDDDDDDDNPNNNPNNN solver DDDDDDDDDDDNPNNNPNNN ok
+  (7,5) printed DDDDDDDDDDDNDNPNPNNP solver DDDDDDDDDDDNDNPNPNNP ok
+printed misere table: 320 entries, 0 mismatches
+  normal (3,3,Q)                     print N solver N
+  normal (4,3,Q)                     print P solver P
+  normal (5,3,Q)                     print N solver N
+  normal (6,3,Q)                     print P solver P
+  normal (7,3,Q)                     print N solver N
+  normal (8,3,Q)                     print P solver P
+  normal (4,4,Q)                     print N solver N
+  normal (5,4,Q)                     print N solver N
+  normal (6,4,Q)                     print N solver N
+  normal (7,4,Q)                     print N solver N
+  normal (8,4,Q)                     print N solver N
+  normal (5,5,Q)                     print N solver N
+  normal (6,5,Q)                     print N solver N
+  normal (7,5,Q)                     print N solver N
+  normal (8,5,Q)                     print N solver N
+  misere (3,3,Q) = normal (4,4,Q)    print N solver N
+  misere (4,3,Q) = normal (5,4,Q)    print N solver N
+  misere (5,3,Q) = normal (6,4,Q)    print N solver N
+  misere (4,4,Q) = normal (5,5,Q)    print N solver N
+  misere (5,4,Q) = normal (6,5,Q)    print N solver N
+  misere (6,4,Q) = normal (7,5,Q)    print N solver N
+  misere (7,4,Q) = normal (8,5,Q)    print N solver N
+deck Q against Theorem 9 and Proposition 7: 22 values, 0 mismatches
+  normal (3,2,N), by hand            want N solver N
+  normal (4,2,N), by hand            want P solver P
+  normal (5,2,N), by hand            want N solver N
+  normal (6,2,N), by hand            want P solver P
+  normal (2,3,N), by hand            want P solver P
+  normal (2,4,N), by hand            want P solver P
+  normal (2,5,N), by hand            want P solver P
+  normal (3,4,Z) = (4,3,Z)           want P solver P
+  normal (3,5,Z) = (5,3,Z)           want N solver N
+  normal (4,5,Z) = (5,4,Z)           want N solver N
+  misere (3,4,Z) = (4,3,Z)           want N solver N
+  misere (3,5,Z) = (5,3,Z)           want N solver N
+  misere (4,5,Z) = (5,4,Z)           want P solver P
+  misere (4,6,Z) = (6,4,Z)           want P solver P
+infinite ends (hand values on N, mirror on Z): 14 values, 0 mismatches
+CPU 148 s

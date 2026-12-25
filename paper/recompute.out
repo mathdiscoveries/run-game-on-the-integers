@@ -1,0 +1,53 @@
+=== 1. Cap recurrence and Erdos-Szekeres bounds ===
+  (3,3): ES_max_moves=5, root_cap_base0=5, root_cap_base1=11
+  (4,4): ES_max_moves=10, root_cap_base0=19, root_cap_base1=39
+  (5,4): ES_max_moves=13, root_cap_base0=34, root_cap_base1=69
+  (5,5): ES_max_moves=17, root_cap_base0=69, root_cap_base1=139
+  (6,4): ES_max_moves=16, root_cap_base0=55, root_cap_base1=111
+  (6,5): ES_max_moves=21, root_cap_base0=125, root_cap_base1=251
+  (7,5): ES_max_moves=25, root_cap_base0=209, root_cap_base1=419
+  (9,4): ES_max_moves=25, root_cap_base0=164, root_cap_base1=329
+  (10,4): ES_max_moves=28, root_cap_base0=219, root_cap_base1=439
+  Sharp Half-Lemma S cap for normal (6,5) on N: cap(5,5) = 69 (vs base-1 cap 251)
+  Two-sided SharpFin cap for normal (6,5) on Fin n: capSF(6,5,0,0) = 90 (vs base-1 cap 251)
+=== 2. Hand case misere (3,3) on Z vs Q & Section 1 Python box ===
+  [0, 1, -1] traps every unused Z in [-20, 20]: True; 1/2 and -1/2 safe on Q: True
+  First Player reply rule verified on all 40 replies in [-20, 20] \ {0}: OK
+=== 3. Plain unabstracted brute force vs block solver (n <= 7) ===
+  checked 56 finite decks (n=1..7, 4 pairs, both plays): 0 mismatches
+=== 4. Exact infinite-deck outcomes (Q, N, Z) and large finite decks ===
+  misere (3,3): Q=N(6), N=N(8), Z=N(8)
+  misere (4,3): Q=N(9), N=N(32), Z=N(21)
+  misere (5,3): Q=N(12), N=N(95), Z=N(47)
+  misere (6,3): Q=N(15), N=N(253), Z=N(113)
+  normal (3,3): Q=N(6), N=N(9), Z=N(17)
+  normal (4,3): Q=P(10), N=P(136), Z=P(46)
+  normal (5,3): Q=N(15), N=N(137), Z=N(178)
+  normal (6,3): Q=P(21), N=P(1106), Z=P(623)
+  misere (4,4): Q=N(18), N=N(77), Z=N(136)
+  misere (5,4): Q=N(26), N=P(1362), Z=P(350)
+  misere (6,4): Q=N(34), N=N(1363), Z=P(4532)
+  misere (7,4): Q=N(42), N=N(45871), Z=N(24046)
+  misere (8,4): Q=N(50), N=N(104941), Z=N(87358)
+  normal (4,4): Q=N(17), N=N(327), Z=N(314)
+  normal (5,4): Q=N(28), N=N(1429), Z=N(3571)
+  normal (6,4): Q=N(42), N=N(39169), Z=N(24333)
+  misere (5,5): Q=N(55), N=N(9313), Z=N(18989)
+  normal (6,5): Q=N(96)
+  finite misere (5,4) n>=34: N(2030); finite misere (6,4) n>=55: N(30332)
+=== 5. Base-0 vs Base-1 cap consistency (misere (4,4), (5,4), (6,4)) ===
+  misere (4,4) on N: base0=N(77) == base1=N(302)
+  misere (4,4) on Z: base0=N(136) == base1=N(759)
+  misere (5,4) on N: base0=P(1362) == base1=P(9519)
+  misere (5,4) on Z: base0=P(350) == base1=P(2016)
+  misere (6,4) on N: base0=N(1363) == base1=N(9520)
+  misere (6,4) on Z: base0=P(4532) == base1=P(41808)
+=== 6. Second-move winning replies to 0 on Z in [-10, 10] ===
+  misere (4,4) on Z winning replies in [-10,10]: []
+  misere (5,4) on Z winning replies in [-10,10]: [-4, -3, -2, -1, 1, 2, 3]
+  misere (6,4) on Z winning replies in [-10,10]: [-10, -9, -8, -7, -6, 6, 7, 8, 9, 10]
+  misere (7,4) on Z winning replies in [-10,10]: []
+  misere (8,4) on Z winning replies in [-10,10]: []
+=== 7. Lemma S and smallest-card lift cross-checks ===
+  Lemma S (6 pairs on Q/Z) and smallest-card lift on N: 0 mismatches
+ALL CHECKS PASSED

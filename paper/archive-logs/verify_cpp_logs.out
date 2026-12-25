@@ -1,0 +1,6 @@
+table_small.log: misere (6,5) N=N, Z=N verified
+chain_a10d4mN.log (esg_v3): misere (10,4) N=N (870,886 states) verified
+falsify+review chain_a11d4mZ.log (esg_v3 + esr): misere (11,4) Z=N (2 independent C++ solvers) verified
+second_moves.log (esr): misere (9,4) all-Z exact 9 signed gap classes {-6..-1, 1..3} verified
+finite_normal65.log (esg_v3): normal (6,5) F251, F252, F300 = N cross-check verified (all n >= 90 proved in Lean 4)
+ALL ARCHIVED CPP LOG CHECKS PASSED

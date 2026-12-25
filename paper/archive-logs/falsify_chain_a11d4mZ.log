@@ -1,0 +1,14 @@
+# chain a11d4mZ: esg_v3 11 4 m Z -o 0 (max 1200 CPU-s), started 2026-11-20T06:49:21Z
+run 1 2026-11-20T06:58:24Z: A=11 D=4 play=misere deck=Z : UNFINISHED after 541 s wall; memo loaded=0, now=18557734 states, new this run=18557734 real 541.86 user 82.96 sys 1.87 exit=3 
+run 2 2026-11-20T07:08:25Z: real 600.23 user 66.94 sys 1.39 exit=124 
+STOPPED: unexpected exit, total CPU 153.16 s
+# note 2026-11-20T07:10:28Z: run 2 lost its work (two short scout runs of mine shared the core and the 540 s budget left too little wall time to write the checkpoint); chain restarted with a 420 s budget from the run-1 checkpoint (18,557,734 states)
+# chain a11d4mZ: esg_v3 11 4 m Z -o 0 (max 1050 CPU-s), started 2026-11-20T07:11:01Z
+run 1 2026-11-20T07:21:02Z: real 600.05 user 72.95 sys 1.84 exit=124 
+  (run 1 hit the 600 s cap before its checkpoint was written: its work is lost, the previous checkpoint stands)
+run 2 2026-11-20T07:22:49Z: time: command terminated abnormally real 104.47 user 11.08 sys 0.26 exit=143 
+STOPPED: unexpected exit, total CPU 86.13 s
+# note 2026-11-20T07:23:08Z: the two lost runs were a bug of mine in the checkpoint loader (slot-ordered inserts into a growing table: quadratic probing), not the scouts; fixed in esg_v3.cpp (table sized from the file before loading). Chain restarted from the run-1 checkpoint.
+# chain a11d4mZ: esg_v3 11 4 m Z -o 0 (max 950 CPU-s), started 2026-11-20T07:23:38Z
+run 1 2026-11-20T07:30:41Z: A=11 D=4 play=misere deck=Z capmul=1 capadd=0 rootcap=285 : N  states=11007243 lookups=11112272 real 423.19 user 51.87 sys 1.41 exit=0 
+DONE after 1 runs, total CPU 53.28 s

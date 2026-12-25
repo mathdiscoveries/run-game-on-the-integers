@@ -1,0 +1,13 @@
+link 1 start 2026-11-20T08:10:24Z
+checkpoint state/a11d4mZ.ck written: 67108864 slots
+misere (11,4) deck Z cap=lemma rootcap=285 order=3 : TIMEOUT  nodes=6701056 stored=6701039 overwritten=0 hits=114686 cpu=36.8s
+link 1 exit 3 2026-11-20T08:19:47Z
+link 2 start 2026-11-20T08:19:47Z
+checkpoint state/a11d4mZ.ck loaded: 67108864 slots read, 6701039 entries
+checkpoint state/a11d4mZ.ck written: 67108864 slots
+misere (11,4) deck Z cap=lemma rootcap=285 order=3 : TIMEOUT  nodes=17399808 stored=17399600 overwritten=189 hits=471230 cpu=106.8s
+link 2 exit 3 2026-11-20T08:29:17Z
+link 3 start 2026-11-20T08:29:18Z
+checkpoint state/a11d4mZ.ck loaded: 67108864 slots read, 24100639 entries
+misere (11,4) deck Z cap=lemma rootcap=285 order=3 : N  nodes=2192116 stored=2191712 overwritten=404 hits=35709 cpu=15.6s
+link 3 exit 0 2026-11-20T08:31:12Z

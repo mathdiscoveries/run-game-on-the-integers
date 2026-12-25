@@ -1,0 +1,121 @@
+kind  play   a  d deck winner positions cpu_s
+case  misere  3  3 Q    N              6    0.0
+case  misere  3  3 N    N              8    0.0
+case  misere  3  3 Z    N              8    0.0
+case  misere  4  3 Q    N              9    0.0
+case  misere  4  3 N    N             32    0.0
+case  misere  4  3 Z    N             21    0.0
+case  misere  5  3 Q    N             12    0.0
+case  misere  5  3 N    N             95    0.0
+case  misere  5  3 Z    N             47    0.0
+case  misere  6  3 Q    N             15    0.0
+case  misere  6  3 N    N            253    0.0
+case  misere  6  3 Z    N            113    0.0
+case  misere  7  3 Q    N             18    0.0
+case  misere  7  3 N    N            640    0.0
+case  misere  7  3 Z    N            274    0.0
+case  misere  8  3 Q    N             21    0.0
+case  misere  8  3 N    N           1565    0.0
+case  misere  8  3 Z    N            664    0.0
+case  misere  9  3 Q    N             24    0.0
+case  misere  9  3 N    N           3745    0.1
+case  misere  9  3 Z    N           1592    0.0
+case  misere 10  3 Q    N             27    0.0
+case  misere 10  3 N    N           8816    0.2
+case  misere 10  3 Z    N           3775    0.1
+case  normal  3  3 Q    N              6    0.0
+case  normal  3  3 N    N              9    0.0
+case  normal  3  3 Z    N             17    0.0
+case  normal  4  3 Q    P             10    0.0
+case  normal  4  3 N    P            136    0.0
+case  normal  4  3 Z    P             46    0.0
+case  normal  5  3 Q    N             15    0.0
+case  normal  5  3 N    N            137    0.0
+case  normal  5  3 Z    N            178    0.0
+case  normal  6  3 Q    P             21    0.0
+case  normal  6  3 N    P           1106    0.0
+case  normal  6  3 Z    P            623    0.0
+case  normal  7  3 Q    N             28    0.0
+case  normal  7  3 N    N           1107    0.0
+case  normal  7  3 Z    N           2308    0.1
+case  normal  8  3 Q    P             36    0.0
+case  normal  8  3 N    P           5381    0.1
+case  normal  8  3 Z    P          10125    0.1
+case  normal  9  3 Q    N             45    0.0
+case  normal  9  3 N    N           5382    0.1
+case  normal  9  3 Z    N          37724    1.6
+case  normal 10  3 Q    P             55    0.0
+case  normal 10  3 N    P          53270    2.9
+case  normal 10  3 Z    P         201489    1.8
+case  misere  4  4 Q    N             18    0.0
+case  misere  4  4 N    N             77    0.0
+case  misere  4  4 Z    N            136    0.0
+case  misere  5  4 Q    N             26    0.0
+case  misere  5  4 N    P           1362    0.0
+case  misere  5  4 Z    P            350    0.0
+case  misere  6  4 Q    N             34    0.0
+case  misere  6  4 N    N           1363    0.1
+case  misere  6  4 Z    P           4532    0.1
+case  misere  7  4 Q    N             42    0.0
+case  misere  7  4 N    N          45871    1.3
+case  misere  7  4 Z    N          24046    0.8
+case  misere  8  4 Q    N             50    0.0
+case  misere  8  4 N    N         104941    3.6
+case  misere  8  4 Z    N          87358    3.3
+case  misere  9  4 Q    N             58    0.0
+case  misere  9  4 N    P        2216805  102.9
+case  misere  9  4 Z    P         226386    9.1
+case  normal  4  4 Q    N             17    0.0
+case  normal  4  4 N    N            327    0.0
+case  normal  4  4 Z    N            314    0.0
+case  normal  5  4 Q    N             28    0.0
+case  normal  5  4 N    N           1429    0.0
+case  normal  5  4 Z    N           3571    0.0
+case  normal  6  4 Q    N             42    0.0
+case  normal  6  4 N    N          39169    1.4
+case  normal  6  4 Z    N          24333    0.5
+case  normal  7  4 Q    N             59    0.0
+case  normal  7  4 N    N         119021    2.9
+case  normal  7  4 Z    N         205812    9.2
+case  normal  5  5 Q    N             61    0.0
+case  normal  5  5 N    N          66116    3.2
+case  normal  5  5 Z    N         319814    5.6
+case  normal  6  5 Q    N             96    0.0
+case  normal  6  5 N    P        2033003  155.5
+case  normal  6  5 Z    P        1614361   67.4
+case  misere  5  5 Q    N             55    0.0
+case  misere  5  5 N    N           9313    0.1
+case  misere  5  5 Z    N          18989    0.4
+
+cap base 1 (Albert et al. Proposition 6) against base 0:
+  misere (4,4) on N: base 1 N (302 positions), base 0 N
+  misere (4,4) on Z: base 1 N (759 positions), base 0 N
+  misere (5,4) on N: base 1 P (9519 positions), base 0 P
+  misere (5,4) on Z: base 1 P (2016 positions), base 0 P
+  misere (6,4) on N: base 1 N (9520 positions), base 0 N
+  misere (6,4) on Z: base 1 P (41808 positions), base 0 P
+cap check: 0 mismatches
+
+Lemma S on Z, normal (a+1, d+1) = misere (a, d):
+  Q: misere (3,3) N, normal (4,4) N
+  Z: misere (3,3) N, normal (4,4) N
+  Q: misere (4,3) N, normal (5,4) N
+  Z: misere (4,3) N, normal (5,4) N
+  Q: misere (4,4) N, normal (5,5) N
+  Z: misere (4,4) N, normal (5,5) N
+  Q: misere (5,3) N, normal (6,4) N
+  Z: misere (5,3) N, normal (6,4) N
+  Q: misere (5,4) N, normal (6,5) N
+  Z: misere (5,4) P, normal (6,5) P
+  Q: misere (6,3) N, normal (7,4) N
+  Z: misere (6,3) N, normal (7,4) N
+Lemma S: 12 pairs, 0 mismatches
+
+on N, a P at (a, d) gives an N at (a+1, d):
+  misere (5,4) P, so (6,4) is N
+  normal (4,3) P, so (5,3) is N
+  normal (6,3) P, so (7,3) is N
+  normal (8,3) P, so (9,3) is N
+remark: 4 pairs, 0 mismatches
+
+CPU 376 s

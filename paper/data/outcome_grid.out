@@ -1,0 +1,61 @@
+misere (3,3): Q N, N N, Z N
+misere (4,3): Q N, N N, Z N
+misere (5,3): Q N, N N, Z N
+misere (6,3): Q N, N N, Z N
+misere (7,3): Q N, N N, Z N
+misere (8,3): Q N, N N, Z N
+misere (9,3): Q N, N N, Z N
+misere (10,3): Q N, N N, Z N
+normal (3,3): Q N, N N, Z N
+normal (4,3): Q P, N P, Z P
+normal (5,3): Q N, N N, Z N
+normal (6,3): Q P, N P, Z P
+normal (7,3): Q N, N N, Z N
+normal (8,3): Q P, N P, Z P
+normal (9,3): Q N, N N, Z N
+normal (10,3): Q P, N P, Z P
+misere (4,4): Q N, N N, Z N
+misere (5,4): Q N, N P, Z P
+misere (6,4): Q N, N N, Z P
+misere (7,4): Q N, N N, Z N
+misere (8,4): Q N, N N, Z N
+misere (9,4): Q N, N P, Z P
+misere (10,4): Q N, N N, Z P
+misere (11,4): Q N, Z N
+normal (4,4): Q N, N N, Z N
+normal (5,4): Q N, N N, Z N
+normal (6,4): Q N, N N, Z N
+normal (7,4): Q N, N N, Z N
+normal (8,4): Q N, N N, Z N
+normal (5,5): Q N, N N, Z N
+normal (6,5): Q N, N P, Z P
+normal (7,5): Q N, N N, Z P
+misere (5,5): Q N, N N, Z N
+misere (6,5): Q N, N N, Z N
+
+quoted cells (not computed by this folder):
+  misere (6,5) on N: N from archived C++ log table_small.log (data/cpp_table_small.txt)
+  misere (6,5) on Q: N from archived C++ log table_small.log (data/cpp_table_small.txt); Albert et al. 2009, Theorem 9 and Proposition 7
+  misere (6,5) on Z: N from archived C++ log table_small.log (data/cpp_table_small.txt)
+  misere (10,4) on N: N from archived C++ log chain_a10d4mN.log (data/cpp_chain_a10d4mN.txt)
+  misere (10,4) on Q: N from Albert et al. 2009, Theorem 9 and Proposition 7
+  misere (11,4) on Q: N from Albert et al. 2009, Theorem 9 and Proposition 7
+  misere (11,4) on Z: N from archived C++ logs chain_a11d4mZ.log (data/cpp_falsify_chain_a11d4mZ.txt; data/cpp_review_chain_a11d4mZ.txt)
+  normal (7,5) on N: N from archived C++ log normal75.log
+  normal (7,5) on Q: N from Albert et al. 2009, Theorem 9 and Proposition 7
+  normal (7,5) on Z: P from archived C++ logs chain_a7d5nZ.log; normal75.log
+  normal (8,4) on N: N from archived C++ log small_table.log
+  normal (8,4) on Q: N from Albert et al. 2009, Theorem 9 and Proposition 7
+  normal (8,4) on Z: N from archived C++ log small_table.log
+
+cells where N or Z differs from Q: 9
+  misere (5,4) on N: P, Q: N
+  misere (5,4) on Z: P, Q: N
+  misere (6,4) on Z: P, Q: N
+  misere (9,4) on N: P, Q: N
+  misere (9,4) on Z: P, Q: N
+  misere (10,4) on Z: P, Q: N
+  normal (6,5) on N: P, Q: N
+  normal (6,5) on Z: P, Q: N
+  normal (7,5) on Z: P, Q: N
+wrote outcomes.png

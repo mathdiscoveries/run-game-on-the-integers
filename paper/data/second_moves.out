@@ -1,0 +1,33 @@
+misere (4,4) on Z: N (136 positions); winning replies to 0 in [-10, 10]: none; CPU 0.0 s
+misere (5,4) on Z: P (350 positions); winning replies to 0 in [-10, 10]: -4 -3 -2 -1 1 2 3; CPU 0.0 s
+  x =  -4: 3 unused cards between 0 and x, below
+  x =  -3: 2 unused cards between 0 and x, below
+  x =  -2: 1 unused cards between 0 and x, below
+  x =  -1: 0 unused cards between 0 and x, below
+  x =   1: 0 unused cards between 0 and x, above
+  x =   2: 1 unused cards between 0 and x, above
+  x =   3: 2 unused cards between 0 and x, above
+misere (6,4) on Z: P (4532 positions); winning replies to 0 in [-10, 10]: -10 -9 -8 -7 -6 6 7 8 9 10; CPU 0.1 s
+  x = -10: 9 unused cards between 0 and x, below
+  x =  -9: 8 unused cards between 0 and x, below
+  x =  -8: 7 unused cards between 0 and x, below
+  x =  -7: 6 unused cards between 0 and x, below
+  x =  -6: 5 unused cards between 0 and x, below
+  x =   6: 5 unused cards between 0 and x, above
+  x =   7: 6 unused cards between 0 and x, above
+  x =   8: 7 unused cards between 0 and x, above
+  x =   9: 8 unused cards between 0 and x, above
+  x =  10: 9 unused cards between 0 and x, above
+misere (7,4) on Z: N (24046 positions); winning replies to 0 in [-10, 10]: none; CPU 0.7 s
+misere (8,4) on Z: N (87358 positions); winning replies to 0 in [-10, 10]: none; CPU 4.5 s
+misere (9,4) on Z: P (226386 positions); winning replies to 0 in [-10, 10]: -6 -5 -4 -3 -2 -1 1 2 3; CPU 97.0 s
+  x =  -6: 5 unused cards between 0 and x, below
+  x =  -5: 4 unused cards between 0 and x, below
+  x =  -4: 3 unused cards between 0 and x, below
+  x =  -3: 2 unused cards between 0 and x, below
+  x =  -2: 1 unused cards between 0 and x, below
+  x =  -1: 0 unused cards between 0 and x, below
+  x =   1: 0 unused cards between 0 and x, above
+  x =   2: 1 unused cards between 0 and x, above
+  x =   3: 2 unused cards between 0 and x, above
+wrote second-moves.png

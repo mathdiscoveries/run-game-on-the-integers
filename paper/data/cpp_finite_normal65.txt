@@ -1,0 +1,3 @@
+A=6 D=5 play=normal deck=F251 capmul=1 capadd=0 rootcap=251 : N  states=2142155 lookups=2144132
+A=6 D=5 play=normal deck=F252 capmul=1 capadd=0 rootcap=251 : N  states=2142155 lookups=2144132
+A=6 D=5 play=normal deck=F300 capmul=1 capadd=0 rootcap=251 : N  states=2142155 lookups=2144132
