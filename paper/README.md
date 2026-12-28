@@ -4,23 +4,28 @@ These are the programs of the paper, with the files they read and write. The Lea
 
 | Program | What it does | Named in | Time |
 | --- | --- | --- | --- |
-| `paper/archive-logs/esg_v3.cpp` | esg.cpp - the monotonic sequence (Erdos-Szekeres) game. | Sections 1, 4 | not run for this page |
-| `paper/archive-logs/esr.cpp` | esr.cpp -- a separate solver for the monotonic sequence game (Harary-Sagan-West). | Sections 1, 4 | not run for this page |
+| `paper/archive-logs/esg_v3.cpp` | An independent implementation of the monotonic sequence game. | Sections 1, 4 | not run for this page |
+| `paper/archive-logs/esr.cpp` | Solver for the monotonic sequence game of Harary, Sagan and West. | Sections 1, 4 | not run for this page |
 | `paper/archive-logs/verify_cpp_logs.py` | Verify archived independent C++ solver logs (esg_v3.cpp and esr.cpp) for Proposition 5. | not named in the text | not run for this page |
 | `paper/checks/check_solver.py` | Check rungame.py where the truth is known without the cap lemma. | Section 4 | not run for this page |
 | `paper/checks/far.py` | Misere (a,4) on Z for larger a, by this folder's solver. | Sections 1, 4 | not run for this page |
 | `paper/checks/outcomes.py` | Who wins the run game on Q, N and Z, by this folder's solver. | Section 4 | not run for this page |
+| `paper/checks/rungame.py` | An exact solver for the run game (the monotonic sequence game). | not named in the text | not run for this page; used by `checks/check_solver.py`, `checks/far.py`, `checks/outcomes.py`, `checks/second_moves.py` |
 | `paper/checks/second_moves.py` | Which second cards win for the second player, misere (a,4) on Z. | Section 4 | not run for this page |
-| `paper/compute.py` | Hermetic exact replay of every computed number in the preprint. | Sections 1, 4, 7 | 48 s |
-| `paper/figures/make_body_figures.py` | Render the body figure (winning replies and d = 4, 5 outcome subgrid) for run-game-on-the-integers Draft 5. | not named in the text | 19 s |
-| `paper/figures/make_hero_run_game_on_the_integers.py` | Render the 3-panel panoramic Page-1 hero figure for run-game-on-the-integers. | not named in the text | 6 s |
-| `paper/recompute.py` | Standalone exact-arithmetic verification script for run-game-on-the-integers Draft 6. | Sections 4, 7 | not run for this page |
+| `paper/checks/style.py` | The figure style of the base-6 Lychrel explainer, shared here. | not named in the text | not run for this page; used by `checks/second_moves.py` |
+| `paper/compute.py` | Hermetic exact replay of every computed number in the preprint. | Sections 1, 4, 7 | 18 s |
+| `paper/figures/make_body_figures.py` | Render the body figure (winning replies and d = 4, 5 outcome subgrid) for run-game-on-the-integers Draft 7. | not named in the text | 2 s |
+| `paper/figures/make_hero_run_game_on_the_integers.py` | Render the 3-panel panoramic Page-1 hero figure for run-game-on-the-integers. | not named in the text | 1 s |
+| `paper/ouropen_emit.py` | Zero-dependency value emitter for standalone `compute.py` scripts. | not named in the text | used by `compute.py` |
+| `paper/recompute.py` | Standalone exact-arithmetic verification script for run-game-on-the-integers Draft 7. | Sections 4, 7 | not run for this page |
 
 ## What rests on a program
 
-| Statement | Proof | Program |
+Programs may also serve as cross-checks. A cross-check repeats a result established independently.
+
+| Statement | Proof and assumptions | Program and role |
 | --- | --- | --- |
-| Prop. 5: Extended 101-cell outcome grid (9 recorded disagreements with Q: 8 in pure-kernel Lean 4, 1 in full-state Python, with the sole C++-only cell supported as matching Q; item (1) pure-kernel Lean 4 core proves 99 of 101 cells, 8 of 9 disagreements, all-Z winning second replies for a = 4..9, all 320 entries of the 1 <= n <= 20 3-valued misere table, and misere Fin n for n >= 34 and n >= 55 via prop_grid_finite_draft6_core, alongside base-1 normal-play stabilization normal_fin_ge_cap1_iff and normal (6, 5) on Fin n for all n >= 90, hence n >= 251, via Lemma 7 prop_finite_decks_complete; item (2) external search covers only the 2 remaining certificate-scale cells: misere (10, 4) on Z settled by full-state Python far.py and misere (11, 4) on Z supported by fingerprint-hashed C++ logs, with no Lean bridge covering item (2)) | by the program, not in Lean | `paper/recompute.py`, `paper/checks/outcomes.py`, `paper/checks/check_solver.py`, `paper/checks/second_moves.py`, `paper/checks/far.py`, `paper/archive-logs/verify_cpp_logs.py` |
+| Prop. 5: Extended 101-cell outcome grid (9 recorded disagreements with Q: 8 in pure-kernel Lean 4, 1 in full-state Python, with the sole C++-only cell supported as matching Q; item (1) pure-kernel Lean 4 core proves 99 of 101 cells, 8 of 9 disagreements, all-Z winning second replies for a = 4..9, all 320 entries of the 1 <= n <= 20 3-valued misere table, and misere Fin n for n >= 34 and n >= 55 via prop_grid_finite_draft6_core, alongside base-1 normal-play stabilization normal_fin_ge_cap1_iff and normal (6, 5) on Fin n for all n >= 90, hence n >= 251, via Lemma 7 prop_finite_decks_complete; item (2) external search covers only the 2 remaining certificate-scale cells: misere (10, 4) on Z settled by full-state Python far.py and misere (11, 4) on Z supported by fingerprint-hashed C++ logs, with no Lean bridge covering item (2)) | The full claim relies on a certificate. Partial Lean result: `RunGameZ.prop_grid_finite_draft6_core`. Item (1): 99 of 101 grid cells, all-Z replies for a = 4..9, all 320 n <= 20 3-valued misere finite-deck entries, and misere Fin n (n >= 34, 55) proved unconditionally in Lean 4.35 pure kernel (4e879d017, RunGameZ.prop_grid_finite_draft6_core), alongside base-1 normal stabilization (RunGameZ.normal_fin_ge_cap1_iff) and normal (6, 5) on Fin n for all n >= 90, hence n >= 251 (Lemma 7, RunGameZ.prop_finite_decks_complete). Item (2) (external computation only, no Lean bridge): misere (10, 4) on Z settled by full-state Python far.py; misere (11, 4) on Z supported by fingerprint-hashed C++ memoized searches. | `paper/recompute.py`, not run for this page; `recompute.out` is what it printed in an earlier run (Standalone deterministic full-state-equality Python verifier discharging misere (8, 4) on N and independently cross-checking caps, the 10-line Section 1 box verbatim, finite decks, and Lean-proved outcomes.)<br>`paper/checks/outcomes.py`, not run for this page; no record of its output lies beside it (Archived deterministic full-state-equality Python solver discharging misere (9, 4) on N and Z and cross-checking 87 grid cells and Lemma S.)<br>`paper/checks/check_solver.py`, not run for this page; no record of its output lies beside it (Archived deterministic Python verifier discharging the 320-entry n <= 20 printed misere table and 112 unabstracted finite-deck cross-checks.)<br>`paper/checks/second_moves.py`, not run for this page; no record of its output lies beside it (Archived deterministic Python solver discharging misere (9, 4) winning second-move replies on [-10, 10] without 0 and cross-checking a = 4..8.)<br>`paper/checks/far.py`, not run for this page; no record of its output lies beside it (Archived full-state-equality Python solver discharging misere (10, 4) on Z.)<br>`paper/archive-logs/verify_cpp_logs.py`, not run for this page; `archive-logs/verify_cpp_logs.out` is what it printed in an earlier run (SHA-256-pinned verifier and bundled source/output record for the independent fingerprint-hashed C++ solver logs (esg_v3.cpp and esr.cpp) supporting misere (11, 4) on Z, the only cell that rests on C++ alone, and cross-checking cells, the nine a = 9 reply classes, and normal (6, 5) on F251/F252/F300, all proved in Lean.) |
 
 ## How to run
 
@@ -29,37 +34,30 @@ These records are from earlier runs that were not repeated for this page: `archi
 They need Python 3 and matplotlib.
 The programs in C need a C compiler.
 
+A folder that the paper names is here inside `paper/`: `archive-logs/` is `paper/archive-logs/`, `data/` is `paper/data/`.
+
 ## Copies with changes
 
 Read by `compute.py`:
 
 - `data/cpp_review_chain_a11d4mZ.txt`: the original.
+- `data/search_scope.out`: a copy; only the three counts per search used by the program are included. SHA-256 of the original: `53d20678776b961bc71ee7c867d9d5bea715053ff41e551869772c2f9a015f96`; of this copy: `427cba1ba40a4a1e50f07b78f2d539ba806315ad5992a50b7ef8a2c8efd45eb2`.
 
 Read by `archive-logs/verify_cpp_logs.py`:
 
 - `archive-logs/review_chain_a11d4mZ.log`: the original.
 
-Programs of which more than a comment is changed:
+Programs supplied with changes:
 
-- `compute.py`: a copy; the counts of our literature searches are typed in, because our search records are not public; the line `sha256_search_scope.out` in `numbers.json` is printed for that private record, and this copy does not check it. SHA-256 of the original: `1752b3f55327c2780d7a387755bda12e4bd9de2e9e8cd157dfa152d158ed286b`; of this copy: `f288a744169e94cdf2ca1b00b6f31dc50a841aef90f8deddffc8edc6fcdb4c7a`.
+- `compute.py`: a copy; the checksum and the grouping of rows refer to the published counts. SHA-256 of the original: `828f8faf03287f9243a2a7d44b3e0daffd8e226ec918f1e1d2e6bc9f44000a50`; of this copy: `9cfdcfa28a48be1f8c034ee6d4b2597e59d7500863da8f6bdae0f41e1627f8c0`.
+- `archive-logs/esg_v3.cpp`: a copy; only the opening comment about the development of this solver has changed. SHA-256 of the original: `08723789177a5039dd1170874e94da50db1b24e7b86ad6461b552775476bbdc1`; of this copy: `9b2e8d92ef1088bd9cd00d91aedd0cc64adb1f18bbeae1e6ec59daefcb2aa86d`.
+- `archive-logs/esr.cpp`: a copy; only the opening comment about the development of this solver has changed. SHA-256 of the original: `fb4a3c6bbf7ee0a7dde481e72c945840c80ddeab0e8b560ff944253a7928dcf7`; of this copy: `9330f4ae6ad509061b34ebe16493b268f4497224202fdd66bb23bb4a79be2bcc`.
 
-## What was run again, and what was not
-
-On 25 December 2026, on a Linux machine:
-
-- `compute.py`, `recompute.py` and the four long checks `checks/check_solver.py`, `checks/outcomes.py`, `checks/second_moves.py` and `checks/far.py` ran in full. All outcomes and counts equal the recorded ones; only the printed processor times differ. The longest took 878 seconds.
-- Of the 101 cells of Proposition 5, 99 are proved in Lean. The misere game (10,4) on the integers rests on `checks/far.py`.
-- The misere game (11,4) on the integers rests on the recorded runs of the two C++ programs in `archive-logs/`. Smaller games with both programs gave the recorded numbers. The programs compare 64-bit hashes without a check for collisions.
-- Both programs also ran that game from the start (`esg_v3 11 4 m Z -o 0` and `esr -a 11 -d 4 -p m -k Z -o 3 -b 26`) and again give a win for the first player. The state counts of one uninterrupted run differ from the recorded counts, which come from runs resumed from saved states. For the normal game (6,5) `esg_v3` needs `-o 0` to give the recorded count.
-
-These files belong to the edition 2026-12-21-v8 of the paper.
+These files belong to the edition 2026-12-28-v9 of the paper.
 
 ## Checksums
 
 `SHA256SUMS` lists every file here; check with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
 
-- `archive-logs/esg_v3.cpp`: only comments differ. SHA-256 of the original: `08723789177a5039dd1170874e94da50db1b24e7b86ad6461b552775476bbdc1`; of this copy: `c89e1a707e08a02b935e7233fea1a8a977699f6aa444c090b0d6d238a6fc6819`.
-- `archive-logs/esr.cpp`: only comments differ. SHA-256 of the original: `fb4a3c6bbf7ee0a7dde481e72c945840c80ddeab0e8b560ff944253a7928dcf7`; of this copy: `80ecafc4d27294581e3e796a9dcb65c1f7f0a89257d37fe47a454f17a2071856`.
-- `checks/rungame.py`: only comments differ. SHA-256 of the original: `08b9e3e0d9eb616cac367819285438418f8caec63369ff484bdebf6fd41d9a09`; of this copy: `6729672689351313fb77e8b0a7f9cd8e69f4ec9292c89d64db3074700ea61055`.
-- `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `739e14b2a5e622f6310c30544b9fc88fa7bae703481317380307694c3e93d37c`; of this copy: `60ebee8b33d67ba391cb37ecd115949f51bb547350bd79be6ee91e553455d263`.
+- `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `78af41db3acc7939fe6964d7170b8e1151cb4957a92d2a762f93e56dd32b5ae1`; of this copy: `14dcd8f5ec0e45cc9f26bd0c029e4495caf7cc6c8ecf392141ce1063d2c0f519`.
 - `ouropen_emit.py`: internal names in comments and messages are neutral, and the output always goes beside the script. SHA-256 of the original: `5578a23615177f555320f150c94aa2c9e13c7e4a982bcbbb709a754b1b91abf1`; of this copy: `5ed4857b29129e76e61fdac0cadfffec920caf0bb12b533b98408cf656c1ee2f`.

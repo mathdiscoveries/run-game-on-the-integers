@@ -35,7 +35,7 @@ misere (6,5): Q N, N N, Z N
 
 quoted cells (not computed by this folder):
   misere (6,5) on N: N from archived C++ log table_small.log (data/cpp_table_small.txt)
-  misere (6,5) on Q: N from archived C++ log table_small.log (data/cpp_table_small.txt); Albert et al. 2009, Theorem 9 and Proposition 7
+  misere (6,5) on Q: N from the Lean proof misere_6_5_Q_first_wins (certQ_6_5_valid, CertQGrid.lean); archived C++ log table_small.log (data/cpp_table_small.txt) agrees
   misere (6,5) on Z: N from archived C++ log table_small.log (data/cpp_table_small.txt)
   misere (10,4) on N: N from archived C++ log chain_a10d4mN.log (data/cpp_chain_a10d4mN.txt)
   misere (10,4) on Q: N from Albert et al. 2009, Theorem 9 and Proposition 7

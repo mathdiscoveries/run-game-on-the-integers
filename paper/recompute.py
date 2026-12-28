@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone exact-arithmetic verification script for run-game-on-the-integers Draft 6.
+"""Standalone exact-arithmetic verification script for run-game-on-the-integers Draft 7.
 
 Independently reproduces:
   1. Sharp misere, Sharp Half-Lemma S, base-1 normal, and two-sided SharpFin

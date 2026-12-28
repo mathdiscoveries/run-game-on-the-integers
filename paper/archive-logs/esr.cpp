@@ -1,6 +1,4 @@
-// esr.cpp -- a separate solver for the monotonic sequence game
-// (Harary-Sagan-West).  Written from the rules, without reading the
-// other solvers' code.
+// Solver for the monotonic sequence game of Harary, Sagan and West.
 //
 // Representation (differs from "step cards plus gaps"): every UNUSED card v
 // carries the label (f, g): f = longest ascending subsequence of the row

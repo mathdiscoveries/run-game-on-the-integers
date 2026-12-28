@@ -1,5 +1,4 @@
-// esg.cpp - the monotonic sequence (Erdos-Szekeres) game.
-// Own implementation, written without reading the other solvers' code.
+// An independent implementation of the monotonic sequence game.
 //
 // Model. A row of distinct cards from a linearly ordered deck. For an unused
 // card v let r(v) = the longest ascending subsequence of the row with all
@@ -15,7 +14,7 @@
 // window of live gaps is kept, with r0 = reddish cards below it and b0 =
 // bluish cards above it.
 //
-// Gap sizes are capped at C(x, y), x = A - r, y = D - b (the
+// Gap sizes are capped at C(x, y), x = A - r, y = D - b (see verdict.md,
 // "cap lemma"): C = 0 (misere) or 1 (normal) when x <= 1 or y <= 1, else
 // C(x, y) = C(x-1, y) + C(x, y-1) + 1. Infinite gaps: UP = omega (above all
 // played cards), DN = omega* (below all, deck Z), BOTH = Z itself (empty

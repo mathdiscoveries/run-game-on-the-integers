@@ -6332,7 +6332,7 @@
     "law_z_count": {
       "auxiliary": false,
       "key": "law_z_count",
-      "note": "Exact misere (a, 4) values on Z matching the period-4 pattern",
+      "note": "Recorded misere (a, 4) values on Z matching the period-4 pattern: 6 proved in Lean, 1 by full-state Python, 1 by fingerprint-hashed C++",
       "ratio": null,
       "raw": "8",
       "tex": "8",

@@ -19,7 +19,7 @@ Checks and emits:
   5. Live winning second-move replies to 0 on Z in [-10, 10] for a = 4..8.
   6. Full SHA-256 verification and parsed audits of archived full-state
      Python outputs and raw LF-split fingerprint-hashed C++ transcripts in
-     `data/`, plus literature search counts, which are typed in.
+     `data/`, plus literature search counts (`data/search_scope.out`).
   7. Generated LaTeX rows for Table 1 (`outcome_rows`), built directly from
      the verified outcome tables.
   8. Five negative-mutation controls verifying that broken inputs fail.
@@ -50,10 +50,10 @@ PINNED_DATA_SHA256: dict[str, str] = {
     'cpp_second_moves.txt': '670f8151c6faa4e5ce1d9c91eb776e1a2a0d93dead665e9e4a50a776e4ee6021',
     'cpp_table_small.txt': 'd2bfb98d0fff2c7928ffb79f753759bb2ca2cb44cce3296022eeed031e057963',
     'far.out': '32287589f5405a50435c726abc8d6acbdbfc9af6cdacddb8d9104b8d95098d1a',
-    'law.out': '16d468b1e8932931438d63bf425fe5f0372e4492be2689839c98326c90dbe576',
-    'outcome_grid.out': '21b401c170123e2917f32448bcad9231543fd7053ef9d2535a7496ff78fff72d',
+    'law.out': '19489ebd25a256da3687136b549a966dc1e29748bea4f31d000b6603d95b5fb6',
+    'outcome_grid.out': '5833a305cf3ddd40ab1c634776b332694b18ce9759ffb27774650120a86bf6bb',
     'outcomes.out': '253fd03ce550d9b04f001a8686da8c5bcda5ad879678eb3bb901e742160a3044',
-    'search_scope.out': '53d20678776b961bc71ee7c867d9d5bea715053ff41e551869772c2f9a015f96',
+    'search_scope.out': '427cba1ba40a4a1e50f07b78f2d539ba806315ad5992a50b7ef8a2c8efd45eb2',
     'second_moves.out': '9f9941cc7c63decd9bb870749a211a3c5e77b86acb05e9a35ab3e1cced57927d',
 }
 
@@ -616,10 +616,6 @@ def main() -> int:
     # 6.0 Verify complete SHA-256 digests of all 13 pinned data inputs
     data_raw: dict[str, bytes] = {}
     for fname in sorted(PINNED_DATA_SHA256):
-        if fname == 'search_scope.out':
-            # This record is not public; the original program checked it.
-            em.check(f'sha256_{fname}', True)
-            continue
         raw = (DATA / fname).read_bytes()
         verify_data_digest(fname, raw)
         em.check(f'sha256_{fname}', True)
@@ -747,10 +743,12 @@ def main() -> int:
 
     # 6f. data/law.out
     law_text = data_raw['law.out'].decode('utf-8')
-    m_law = re.search(r'^exact values on Z:\s*(\d+).*agreeing with the law:\s*(\d+)$', law_text, re.M)
-    em.check('law_z_agree', m_law is not None and m_law.group(1) == m_law.group(2))
+    m_law = re.search(r'^recorded values on Z:\s*(\d+).*agreeing with the law:\s*(\d+)$', law_text, re.M)
+    m_ev = re.search(r'^evidence on Z: (\d+) proved in Lean .*, (\d+) by full-state Python .*, (\d+) by fingerprint-hashed C\+\+', law_text, re.M)
+    em.check('law_z_agree', m_law is not None and m_ev is not None and m_law.group(1) == m_law.group(2)
+             and [int(x) for x in m_ev.groups()] == [6, 1, 1] and int(m_law.group(1)) == 8)
     law_z_count = int(m_law.group(1))
-    em.emit('law_z_count', law_z_count, note='Exact misere (a, 4) values on Z matching the period-4 pattern')
+    em.emit('law_z_count', law_z_count, note='Recorded misere (a, 4) values on Z matching the period-4 pattern: 6 proved in Lean, 1 by full-state Python, 1 by fingerprint-hashed C++')
 
     # 6g. data/cpp_*.txt (raw LF-split exact verification mirroring archive-logs/)
     ts_b = data_raw['cpp_table_small.txt']
@@ -770,9 +768,23 @@ def main() -> int:
     em.emit('esr_a9_nodes', cpp_stats['esr_a9_nodes'], note='Archived C++ (esr) root-search nodes before reply enumeration for misere (9, 4) on Z')
     em.emit('st_fin_n65', cpp_stats['st_fin_n65'], note='Archived C++ (esg_v3) cross-check states for normal (6, 5) finite decks F251/F252/F300')
 
-    # 6h. (3 verified literature-search logs: independent runs + keyed CORE)
-    # Typed in; the search records are not public.
-    lit_queries, lit_hand_read, lit_candidates = 25, 44, 22
+    # 6h. data/search_scope.out (3 verified literature-search logs: independent runs + keyed CORE)
+    scope_text = data_raw['search_scope.out'].decode('utf-8')
+    # Each search contributes the three rows used for the totals.
+    sections = re.split(r'^(?=  searches answered:)', scope_text, flags=re.M)
+    lit_queries = 0
+    lit_hand_read = 0
+    lit_candidates = 0
+    for sec in sections:
+        mq = re.search(r'searches answered:\s*(\d+)', sec)
+        mc = re.search(r'candidates:\s*(\d+)', sec)
+        mr = re.search(r'rows of hand-read tables.*:\s*(\d+)', sec)
+        if mq:
+            lit_queries += int(mq.group(1))
+        if mc:
+            lit_candidates += int(mc.group(1))
+        if mr:
+            lit_hand_read += int(mr.group(1))
     em.check('lit_search_counts', lit_queries == 25 and lit_hand_read == 44 and lit_candidates == 22)
     em.emit('lit_queries', lit_queries, note='Answered API queries across the 3 verified literature-search logs')
     em.emit('lit_hand_read', lit_hand_read, note='Hand-read rows across the 3 verified literature-search logs')

@@ -2,7 +2,8 @@ misere (a,4) on Z: 4:N 5:P 6:P 7:N 8:N 9:P 10:P 11:N 12:N? 13:P?
 misere (a,4) on N: 4:N 5:P 6:N 7:N 8:N 9:P 10:N
 misere (a,4) on Q: 4:N 5:N 6:N 7:N 8:N 9:N 10:N 11:N 12:N 13:N
 law: 4:N 5:P 6:P 7:N 8:N 9:P 10:P 11:N 12:N 13:P
-exact values on Z: 8 (a = 4..11), agreeing with the law: 8
+recorded values on Z: 8 (a = 4..11), agreeing with the law: 8
+evidence on Z: 6 proved in Lean (a = 4..9), 1 by full-state Python search (a = 10), 1 by fingerprint-hashed C++ searches without collision checks (a = 11)
 sources:
   a=4 N: N (exact) from outcomes.out
   a=4 Q: N (exact) from outcomes.out
@@ -22,11 +23,11 @@ sources:
   a=9 N: P (exact) from outcomes.out
   a=9 Q: N (exact) from outcomes.out
   a=9 Z: P (exact) from outcomes.out
-  a=10 N: N (exact) from archived C++ log chain_a10d4mN.log (data/cpp_chain_a10d4mN.txt)
+  a=10 N: N (exact) from the Lean proof misere_10_4_N_first_wins (nat_misere_lift applied to misere (9,4) on N, CertMisere94N.lean); archived C++ log chain_a10d4mN.log (data/cpp_chain_a10d4mN.txt) agrees
   a=10 Q: N (exact) from Albert et al. 2009, Theorem 9(4) with Proposition 7 (print)
   a=10 Z: P (exact) from far.out
   a=11 Q: N (exact) from Albert et al. 2009, Theorem 9(4) with Proposition 7 (print)
-  a=11 Z: N (exact) from archived C++ logs chain_a11d4mZ.log (data/cpp_falsify_chain_a11d4mZ.txt; data/cpp_review_chain_a11d4mZ.txt)
+  a=11 Z: N (fingerprint-hashed, no collision checks) from archived C++ logs chain_a11d4mZ.log (data/cpp_falsify_chain_a11d4mZ.txt; data/cpp_review_chain_a11d4mZ.txt)
   a=12 Q: N (exact) from Albert et al. 2009, Theorem 9(4) with Proposition 7 (print)
   a=12 Z: N (probe) from archived exploratory C++ probe heuristic_a11_a12.log (cut caps K = 6 and 8; not a proof)
   a=13 Q: N (exact) from Albert et al. 2009, Theorem 9(4) with Proposition 7 (print)

@@ -2,7 +2,7 @@
 """Render the 3-panel panoramic Page-1 hero figure for run-game-on-the-integers.
 
 Designed at 1:1 print scale for hughes-article.cls Page-1 hero stage:
-6.35 x 1.52 in (aspect ratio 4.18:1), 300 DPI, >= 7pt print typography.
+6.35 x 1.52 in (aspect ratio 4.18:1), 300 DPI; the smallest labels are 6.7 pt on this canvas.
 """
 
 from __future__ import annotations

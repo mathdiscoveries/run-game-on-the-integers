@@ -7,8 +7,9 @@ other). In normal play the player who completes a run wins; in misere
 play that player loses. Decks: the integers 'Z', the whole numbers 'N'
 (1, 2, 3, ...), the fractions 'Q' and the finite deck 'n' (1 to n).
 
-Written for this folder without reading the three other solvers. The
-idea is the state that one of them uses too: give every unused card v the label (f, g), where f
+Written for this folder by a documentation unit (an agent), without
+reading the swarm's three solvers. The idea is the reviewer's state (a
+different program): give every unused card v the label (f, g), where f
 is the longest rising run of the row ending at a card below v and g the
 longest falling run ending at a card above v. Playing v makes a rising
 run of f + 1 and a falling run of g + 1 that end at v; the cards above v
@@ -20,10 +21,10 @@ unused cards with equal labels, low to high, with their sizes.
 
 A finite block at or above its cap C(a - f, d - g) is stored at the cap.
 That every size at or above the cap gives the same outcome is Albert et
-al.'s Proposition 6 (2009) with infinite ends, as proved
-again for this paper; see the README. With the base cap 1 the root
-cap is their Proposition 6 bound (69 for misere (5,4)); base 0, a
-sharper misere cap (34 at the root of misere (5,4)), is used for
+al.'s Proposition 6 (2009) with infinite ends, as re-proved by the
+falsifier and the reviewer; see the README. With the base cap 1 the root
+cap is their Proposition 6 bound (69 for misere (5,4)); base 0, the
+units' sharper misere cap (34 at the root of misere (5,4)), is used for
 the larger misere runs, and base 1 is run beside it as a check.
 """
 # Standard Library
