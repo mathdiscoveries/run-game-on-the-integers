@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the body figure (winning replies and d = 4, 5 outcome subgrid) for run-game-on-the-integers Draft 7."""
+"""Render the body figure (winning replies and d = 4, 5 outcome subgrid) for run-game-on-the-integers."""
 
 from __future__ import annotations
 

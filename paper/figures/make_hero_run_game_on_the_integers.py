@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Render the 3-panel panoramic Page-1 hero figure for run-game-on-the-integers.
 
-Designed at 1:1 print scale for hughes-article.cls Page-1 hero stage:
-6.35 x 1.52 in (aspect ratio 4.18:1), 300 DPI; the smallest labels are 6.7 pt on this canvas.
+The source canvas is 6.35 x 1.52 in at 300 DPI. The ordinal labels use 6.7 pt before scaling, and the illustrated PDF places the image at about 5.84 in wide.
 """
 
 from __future__ import annotations

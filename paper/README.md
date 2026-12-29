@@ -14,7 +14,7 @@ These are the programs of the paper, with the files they read and write. The Lea
 | `paper/checks/second_moves.py` | Which second cards win for the second player, misere (a,4) on Z. | Section 4 | not run for this page |
 | `paper/checks/style.py` | The figure style of the base-6 Lychrel explainer, shared here. | not named in the text | not run for this page; used by `checks/second_moves.py` |
 | `paper/compute.py` | Hermetic exact replay of every computed number in the preprint. | Sections 1, 4, 7 | 18 s |
-| `paper/figures/make_body_figures.py` | Render the body figure (winning replies and d = 4, 5 outcome subgrid) for run-game-on-the-integers Draft 7. | not named in the text | 2 s |
+| `paper/figures/make_body_figures.py` | Render the body figure (winning replies and d = 4, 5 outcome subgrid) for run-game-on-the-integers. | not named in the text | 2 s |
 | `paper/figures/make_hero_run_game_on_the_integers.py` | Render the 3-panel panoramic Page-1 hero figure for run-game-on-the-integers. | not named in the text | 1 s |
 | `paper/ouropen_emit.py` | Zero-dependency value emitter for standalone `compute.py` scripts. | not named in the text | used by `compute.py` |
 | `paper/recompute.py` | Standalone exact-arithmetic verification script for run-game-on-the-integers Draft 7. | Sections 4, 7 | not run for this page |
@@ -31,7 +31,8 @@ Programs may also serve as cross-checks. A cross-check repeats a result establis
 
 Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte. Pictures were not compared: they, their file sizes and their checksums depend on the drawing library.
 These records are from earlier runs that were not repeated for this page: `archive-logs/verify_cpp_logs.out`, `recompute.out`.
-They need Python 3 and matplotlib.
+The timed runs used Python 3.11.2.
+The Python import scan found matplotlib.
 The programs in C need a C compiler.
 
 A folder that the paper names is here inside `paper/`: `archive-logs/` is `paper/archive-logs/`, `data/` is `paper/data/`.
@@ -53,11 +54,11 @@ Programs supplied with changes:
 - `archive-logs/esg_v3.cpp`: a copy; only the opening comment about the development of this solver has changed. SHA-256 of the original: `08723789177a5039dd1170874e94da50db1b24e7b86ad6461b552775476bbdc1`; of this copy: `9b2e8d92ef1088bd9cd00d91aedd0cc64adb1f18bbeae1e6ec59daefcb2aa86d`.
 - `archive-logs/esr.cpp`: a copy; only the opening comment about the development of this solver has changed. SHA-256 of the original: `fb4a3c6bbf7ee0a7dde481e72c945840c80ddeab0e8b560ff944253a7928dcf7`; of this copy: `9330f4ae6ad509061b34ebe16493b268f4497224202fdd66bb23bb4a79be2bcc`.
 
-These files belong to the edition 2026-12-28-v9 of the paper.
+These files belong to the edition 2026-12-28-v10 of the paper.
 
 ## Checksums
 
-`SHA256SUMS` lists every file here; check with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
+`SHA256SUMS` covers the files in this folder and its subfolders except this `README.md` and `SHA256SUMS` itself. Check them here with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
 
 - `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `78af41db3acc7939fe6964d7170b8e1151cb4957a92d2a762f93e56dd32b5ae1`; of this copy: `14dcd8f5ec0e45cc9f26bd0c029e4495caf7cc6c8ecf392141ce1063d2c0f519`.
 - `ouropen_emit.py`: internal names in comments and messages are neutral, and the output always goes beside the script. SHA-256 of the original: `5578a23615177f555320f150c94aa2c9e13c7e4a982bcbbb709a754b1b91abf1`; of this copy: `5ed4857b29129e76e61fdac0cadfffec920caf0bb12b533b98408cf656c1ee2f`.
