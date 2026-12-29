@@ -54,7 +54,7 @@ Programs supplied with changes:
 - `archive-logs/esg_v3.cpp`: a copy; only the opening comment about the development of this solver has changed. SHA-256 of the original: `08723789177a5039dd1170874e94da50db1b24e7b86ad6461b552775476bbdc1`; of this copy: `9b2e8d92ef1088bd9cd00d91aedd0cc64adb1f18bbeae1e6ec59daefcb2aa86d`.
 - `archive-logs/esr.cpp`: a copy; only the opening comment about the development of this solver has changed. SHA-256 of the original: `fb4a3c6bbf7ee0a7dde481e72c945840c80ddeab0e8b560ff944253a7928dcf7`; of this copy: `9330f4ae6ad509061b34ebe16493b268f4497224202fdd66bb23bb4a79be2bcc`.
 
-These files belong to the edition 2026-12-28-v10 of the paper.
+These files belong to the edition 2026-12-29-v11 of the paper.
 
 ## Checksums
 
