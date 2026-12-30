@@ -2,10 +2,10 @@
 version: "v0.4"
 
 project:
-  name: "A Card Game That Changes on the Integers: Monotonic Sequence Games on N and Z"
+  name: "Monotonic Sequence Game on Z & N (Refutes Albert et al. 2009)"
   description: >-
     Formalizes the monotonic sequence game of Albert et al. (2009) on linear orders in pure-kernel
-    Lean 4.35 + Mathlib (0 sorry in proofs, 0 native_decide, standard axioms). Using
+    Lean 4.35 + Mathlib (sorry-free library proofs, 0 native_decide, standard axioms). Using
     dense-order and locally finite block-cap bisimulations, Lemma S, Sharp Half-Lemma S on N
     (normal (6, 5) cap 69), smallest-card lifting, and sharded P-only certificates, proves 4/5
     main results refuting the Section 6 expectation on N and Z: misere (5, 4) and normal (6, 5)
@@ -27,7 +27,7 @@ classification:
   msc2020: ["91A46", "05A05", "06A05"]
 
 sources:
-  - title: "A Card Game That Changes on the Integers: Monotonic Sequence Games on N and Z"
+  - title: "Monotonic Sequence Game on Z & N (Refutes Albert et al. 2009)"
     authors:
       - "Tyler B. Hughes"
     id: "https://mathdiscoveries.org/results/run-game-on-the-integers"
@@ -141,14 +141,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud VM and local machine"
       prompting_notes: "Statement-first pure-kernel formalization featuring an unconditional locally finite block-cap bisimulation, Sharp Half-Lemma S on N, a three-valued finite-deck misere engine, and sharded P-only bit-packed kernel checkers."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "None on the 4 pure-kernel headline main results (Theorems 1, 2, 3 and Proposition 4). On Proposition 5 (lean_plus_cert), Lean certifies 99/101 grid cells (34/34 Q, 8 Lean-proved disagreements with Q, 8 of 9 in the reported computational grid), complete all-Z second-move winning replies for misere (a, 4) after opening 0 (a = 4..9), the complete 320-entry n <= 20 three-valued finite-deck misere table (Misere3Win/Misere3Loss/Misere3Draw), unconditional base-1 normal-play finite-deck stabilization (n >= cap1 a d 0 0; cap1 6 5 0 0 = 251), and large finite decks Fin n (n >= 34 for misere (5, 4), n >= 55 for misere (6, 4), and n >= 90, hence n >= 251, for normal (6, 5)); outside Lean, only 2/101 cells remain unformalized due to certificate scale: misere (10, 4) on Z is settled by full-state Python search (pruned P-only DAG has 324,524 P-nodes / 9,460,009 edges), and misere (11, 4) on Z (exact state search exceeded 45,408,256 states / 900.2s on a cloud VM) is supported as computational evidence by archived fingerprint-hashed C++ logs without collision checks; Conjecture 6 (a >= 12) remains open."
