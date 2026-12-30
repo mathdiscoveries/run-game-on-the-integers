@@ -1,12 +1,13 @@
 {
   "schema_version": 2,
-  "target": "RunGameZ",
-  "spec_module": "Challenge",
+  "discipline": "pure-math",
   "sources_sha256": "c81b59d5deba79ce1cc294759085d49bd5da89634a2f2557a14b40527d37b103",
-  "verdict": "PASS",
-  "blocking_reds": 0,
-  "external_hypotheses": [],
-  "open_problems": [],
+  "scope": {
+    "axiom_reports": 1010,
+    "compared_theorems": 240,
+    "supporting": 770,
+    "note": "RunGameZ/Verify.lean runs #print axioms on 1,010 declarations: the 240 library theorems that prove the statements compared in Challenge.lean and 770 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
+  },
   "claims": [
     {
       "claim_id": "thm_misere54",
@@ -16,7 +17,8 @@
       "lean_statement_sha256": "aebfcbd7be773d5b17995322bcfb7f7da658a32d2dd52b7c56fe144c0c16bb14",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.albert_et_al_2009_refuted_full combines misère (5,4) wins on ℚ and losses on ℤ and ℕ with a normal (6,5) win on ℚ and loss on ℤ. The negative outcomes are explicit losses. See Challenge.lean line 237 and RunGameZ/Main.lean line 48."
     },
     {
       "claim_id": "thm_normal65",
@@ -26,7 +28,8 @@
       "lean_statement_sha256": "73cfe450c4d808c98b428b63c41c2187981b0b74189ff7ced7d8eb3e2efbfce6",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.thm_normal65_complete gives the normal (6,5) triple in ℚ, ℤ, ℕ order. RunGameZ.normal_6_5_N_second_wins supplies the loss on the order with a least element. See Challenge.lean line 253 and RunGameZ/CertNormal65N.lean line 37."
     },
     {
       "claim_id": "thm_misere64",
@@ -36,7 +39,8 @@
       "lean_statement_sha256": "3dd25c14b3af8ece4cc4ff29bb3dc502cf8f05b266814135cbe6e4fa80a3e03f",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.thm_misere64_complete gives both misère (6,4) wins on ℚ and ℕ and the loss on ℤ. RunGameZ.nat_misere_lift takes the ℕ result from the (5,4) loss. See Challenge.lean line 248 and RunGameZ/CertMisere64Z.lean line 336."
     },
     {
       "claim_id": "prop_normal75",
@@ -46,7 +50,8 @@
       "lean_statement_sha256": "60951623f7ea630e68ebe3744ab301b3a7708b465aaf98381beabc4aeaf20c4d",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.prop_normal75_complete places the normal (7,5) wins on ℚ and ℕ and the loss on ℤ. RunGameZ.nat_normal_lift supplies the ℕ win from the (6,5) loss there. See Challenge.lean line 257 and RunGameZ/CertNormal65N.lean line 45."
     },
     {
       "claim_id": "prop_grid_finite_draft6_core",
@@ -56,7 +61,8 @@
       "lean_statement_sha256": "7fa4faad1a3a74789cb8b75f7181180e4c9362c74c453b9ab0b82b7c886593ba",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.prop_grid_finite_draft6_core conjoins the five grid groups of 24, 24, 15, 9 and 27 outcomes, each reply classification for nonzero integers at a = 4 through 9, the four inclusive finite ranges and all 16 rows for sizes 1 through 20. Explicit list types identify each deck. Neither missing integer cell enters this conjunction. See Challenge.lean line 638 and RunGameZ/PaperDraft6.lean line 102."
     },
     {
       "claim_id": "hasIncRun_mono_len",
@@ -66,7 +72,9 @@
       "lean_statement_sha256": "d0ac47780ebffc7ecc45c3d1d17af75fbe1d9e912f6414bcc4ceacf9407af302",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.hasIncRun_mono_len_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.hasIncRun_mono_len_nonvacuous",
+      "justification": "RunGameZ.hasIncRun_mono_len preserves the list and allows every smaller or equal increasing length, including zero. See Challenge.lean line 70 and RunGameZ/Defs.lean line 97."
     },
     {
       "claim_id": "hasDecRun_mono_len",
@@ -76,7 +84,9 @@
       "lean_statement_sha256": "34b39eaf7ee87777b88991a6387ed79a63906083c15a46661c230dc8a128f44c",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.hasDecRun_mono_len_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.hasDecRun_mono_len_nonvacuous",
+      "justification": "RunGameZ.hasDecRun_mono_len retains the decreasing direction and weak length inequality, including d₁ = 0. See Challenge.lean line 72 and RunGameZ/Defs.lean line 104."
     },
     {
       "claim_id": "hasIncRun_sublist",
@@ -86,7 +96,9 @@
       "lean_statement_sha256": "132a6300021dd0285123120898d00f7f9c56bdbd62c2657431dee9b0f26b3985",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.hasIncRun_sublist_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.hasIncRun_sublist_nonvacuous",
+      "justification": "RunGameZ.hasIncRun_sublist transfers an increasing witness of the same length from the subsequence to the larger list. See Challenge.lean line 74 and RunGameZ/Defs.lean line 111."
     },
     {
       "claim_id": "hasDecRun_sublist",
@@ -96,7 +108,9 @@
       "lean_statement_sha256": "ee95c7c03593083c06ff0fe348602158193e825ce2d6f48eb1d337780410f02a",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.hasDecRun_sublist_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.hasDecRun_sublist_nonvacuous",
+      "justification": "RunGameZ.hasDecRun_sublist transfers a decreasing witness from the first list to the second under exactly the given sublist relation. See Challenge.lean line 76 and RunGameZ/Defs.lean line 116."
     },
     {
       "claim_id": "isTerminal_sublist",
@@ -106,7 +120,9 @@
       "lean_statement_sha256": "5b37ba4529fbca4209d5efa1f1a0511c2bc8cedacb7c3f646df121761027056f",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.isTerminal_sublist_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.isTerminal_sublist_nonvacuous",
+      "justification": "RunGameZ.isTerminal_sublist lifts either terminal alternative along the sublist relation with both thresholds unchanged. See Challenge.lean line 78 and RunGameZ/Defs.lean line 121."
     },
     {
       "claim_id": "le_listMax",
@@ -116,7 +132,9 @@
       "lean_statement_sha256": "a0c7d7babc7fb8f69f770e04fba5ea27b4f79ed8758fddc9d763eff5bd917b09",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.le_listMax_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.le_listMax_nonvacuous",
+      "justification": "RunGameZ.le_listMax uses membership in the natural number list to bound that entry by the maximum. See Challenge.lean line 80 and RunGameZ/Defs.lean line 132."
     },
     {
       "claim_id": "listMax_le",
@@ -126,7 +144,9 @@
       "lean_statement_sha256": "ef1f3b65d93273db1b102dcb96a7a252fcbc6bbf87f50fbd2f3ac38c65a6a326",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.listMax_le_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.listMax_le_nonvacuous",
+      "justification": "RunGameZ.listMax_le turns a common upper bound on members into the same bound on the maximum, including the empty case. See Challenge.lean line 81 and RunGameZ/Defs.lean line 141."
     },
     {
       "claim_id": "exists_mem_listMax",
@@ -136,7 +156,9 @@
       "lean_statement_sha256": "b43bf20c54a18082257c9f95291f1b61624449889f26880e5c05636e9ea2f2c5",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.exists_mem_listMax_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.exists_mem_listMax_nonvacuous",
+      "justification": "RunGameZ.exists_mem_listMax requires a nonempty list and gives membership of the maximum itself, even with repeated entries. See Challenge.lean line 82 and RunGameZ/Defs.lean line 148."
     },
     {
       "claim_id": "le_incEnd_of_witness",
@@ -146,7 +168,9 @@
       "lean_statement_sha256": "ed28aed61d2604bca4dee671170780b538aa35a0122bff40bb2e65598037c5b9",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.le_incEnd_of_witness_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.le_incEnd_of_witness_nonvacuous",
+      "justification": "RunGameZ.le_incEnd_of_witness bounds the length of any increasing subsequence whose every entry is strictly below v. See Challenge.lean line 83 and RunGameZ/Defs.lean line 178."
     },
     {
       "claim_id": "le_decEnd_of_witness",
@@ -156,7 +180,9 @@
       "lean_statement_sha256": "e598f42dd59d484e68040834899bfaa55229df6a148d20715b826865e4ea8486",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.le_decEnd_of_witness_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.le_decEnd_of_witness_nonvacuous",
+      "justification": "RunGameZ.le_decEnd_of_witness bounds the length of any decreasing subsequence whose every entry is strictly above v. See Challenge.lean line 86 and RunGameZ/Defs.lean line 188."
     },
     {
       "claim_id": "exists_incEnd_witness",
@@ -166,7 +192,9 @@
       "lean_statement_sha256": "e07904c32f00316707d0ad1917c4c7107aba336197d51ef5e6936cb0cafebda0",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.exists_incEnd_witness_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.exists_incEnd_witness_nonvacuous",
+      "justification": "RunGameZ.exists_incEnd_witness produces a subsequence attaining the increasing maximum with the strict upper cutoff, allowing the empty witness. See Challenge.lean line 89 and RunGameZ/Defs.lean line 198."
     },
     {
       "claim_id": "exists_decEnd_witness",
@@ -176,7 +204,9 @@
       "lean_statement_sha256": "13eeb2aab05ee5ddd348a9e763f76141cec10ca0376cf98d00f30c150a716fad",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.exists_decEnd_witness_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.exists_decEnd_witness_nonvacuous",
+      "justification": "RunGameZ.exists_decEnd_witness produces a subsequence of exactly the decreasing maximum length with all entries strictly above v. See Challenge.lean line 92 and RunGameZ/Defs.lean line 219."
     },
     {
       "claim_id": "incEnd_mono_card",
@@ -186,7 +216,9 @@
       "lean_statement_sha256": "b30f36c83242f2670a0e566c1cb504fb0a63fc3163386522ddf3485514ed57d4",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.incEnd_mono_card_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.incEnd_mono_card_nonvacuous",
+      "justification": "RunGameZ.incEnd_mono_card gives a weak increase in the increasing length as the strict upper cutoff moves from u to v ≥ u. See Challenge.lean line 95 and RunGameZ/Defs.lean line 240."
     },
     {
       "claim_id": "decEnd_anti_card",
@@ -196,7 +228,9 @@
       "lean_statement_sha256": "5cce203b60b8fd05cf935071bc03bab75fb77b317b7a7bd62a051381cafb9182",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.decEnd_anti_card_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.decEnd_anti_card_nonvacuous",
+      "justification": "RunGameZ.decEnd_anti_card gives a weak decrease in the decreasing length as the strict lower cutoff rises from u to v. See Challenge.lean line 96 and RunGameZ/Defs.lean line 245."
     },
     {
       "claim_id": "sublist_append_singleton_cases",
@@ -206,7 +240,9 @@
       "lean_statement_sha256": "330aa392c89e092877274a813291ad40916481c0083d4f891e0c9da49f9ccd49",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.sublist_append_singleton_cases_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.sublist_append_singleton_cases_nonvacuous",
+      "justification": "RunGameZ.sublist_append_singleton_cases splits according to omission or retention of the appended element. The elaborated type has no order instance. See Challenge.lean line 98 and RunGameZ/Defs.lean line 251."
     },
     {
       "claim_id": "incEnd_append_singleton",
@@ -216,7 +252,9 @@
       "lean_statement_sha256": "760dddfe9270a5768583262672025c4b69330c203a7b0384feee1ae2fe8f7aaa",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.incEnd_append_singleton_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.incEnd_append_singleton_nonvacuous",
+      "justification": "RunGameZ.incEnd_append_singleton takes the maximum with the increasing length below w plus one exactly when w < v. Equality leaves the old value unchanged. See Challenge.lean line 100 and RunGameZ/Defs.lean line 264."
     },
     {
       "claim_id": "decEnd_append_singleton",
@@ -226,7 +264,9 @@
       "lean_statement_sha256": "f1b5c29968aaa628056374f193cb9d518f27d04e807da43fe13839640b601830",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.decEnd_append_singleton_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.decEnd_append_singleton_nonvacuous",
+      "justification": "RunGameZ.decEnd_append_singleton updates the decreasing length by the displayed maximum for v < w and leaves it unchanged for w ≤ v. See Challenge.lean line 102 and RunGameZ/Defs.lean line 306."
     },
     {
       "claim_id": "hasIncRun_append_singleton_iff",
@@ -236,7 +276,9 @@
       "lean_statement_sha256": "f66923fba4cfcba530f36102bca43432fe34f104c5b03ac4a6afa568905e6de0",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.hasIncRun_append_singleton_iff_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.hasIncRun_append_singleton_iff_nonvacuous",
+      "justification": "RunGameZ.hasIncRun_append_singleton_iff retains both possibilities in the equivalence, an existing increasing run or a threshold met by extending below v. See Challenge.lean line 104 and RunGameZ/Defs.lean line 347."
     },
     {
       "claim_id": "hasDecRun_append_singleton_iff",
@@ -246,7 +288,9 @@
       "lean_statement_sha256": "5a17d6e91c529e3ec8ab8a5a6b4bbb6177806ac95355eedf409516d2a541232a",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.hasDecRun_append_singleton_iff_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.hasDecRun_append_singleton_iff_nonvacuous",
+      "justification": "RunGameZ.hasDecRun_append_singleton_iff allows either an existing decreasing run or a run reaching the threshold by extending above v. Both directions hold. See Challenge.lean line 106 and RunGameZ/Defs.lean line 369."
     },
     {
       "claim_id": "isTerminal_append_singleton_iff",
@@ -256,7 +300,9 @@
       "lean_statement_sha256": "9976cc86aebe4eb24320c98b0a94a5fbdfac9e01f035663664e4bb3f0f699a9b",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.isTerminal_append_singleton_iff_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.isTerminal_append_singleton_iff_nonvacuous",
+      "justification": "RunGameZ.isTerminal_append_singleton_iff uses nonterminality of the original list to reduce the append test to the disjunction of the two inclusive bounds for any v. See Challenge.lean line 108 and RunGameZ/Defs.lean line 392."
     },
     {
       "claim_id": "erdos_szekeres_run",
@@ -266,7 +312,9 @@
       "lean_statement_sha256": "07be592bdc748856e814caab8febd10d166a2d21e3a09ced0a594c36de070eb6",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.erdos_szekeres_run_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.erdos_szekeres_run_nonvacuous",
+      "justification": "RunGameZ.erdos_szekeres_run requires positive targets, distinct cards and length strictly above the product. The result permits either direction of run. See Challenge.lean line 110 and RunGameZ/Defs.lean line 404."
     },
     {
       "claim_id": "misere_not_both",
@@ -276,7 +324,9 @@
       "lean_statement_sha256": "4575f18e04622ea81059321e1de392c9a6da097a8e90d9274e68e30929d3d0f9",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.misere_not_both_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.misere_not_both_nonvacuous",
+      "justification": "RunGameZ.misere_not_both excludes simultaneous misère win and loss on arbitrary lists, without any positivity or distinctness premise. See Challenge.lean line 113 and RunGameZ/Defs.lean line 515."
     },
     {
       "claim_id": "not_misereWin_of_misereLoss",
@@ -286,7 +336,9 @@
       "lean_statement_sha256": "2848740c156a76071e9019e5f57b96d05aaf37d92dcd62b657f91a26f00a0a40",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.not_misereWin_of_misereLoss_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.not_misereWin_of_misereLoss_nonvacuous",
+      "justification": "RunGameZ.not_misereWin_of_misereLoss deduces the negation of a misère win directly from loss for any list and targets. See Challenge.lean line 115 and RunGameZ/Defs.lean line 529."
     },
     {
       "claim_id": "misere_determinacy",
@@ -296,7 +348,9 @@
       "lean_statement_sha256": "42d0071feba1195db1bda88789f9fb7726446f305ca1e7577ffcadccb81eefb4",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.misere_determinacy_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.misere_determinacy_nonvacuous",
+      "justification": "RunGameZ.misere_determinacy gives the misère disjunction for distinct entries and positive targets on every linear order, including finite decks. See Challenge.lean line 117 and RunGameZ/Defs.lean line 534."
     },
     {
       "claim_id": "misereLoss_iff_not_misereWin",
@@ -306,7 +360,9 @@
       "lean_statement_sha256": "cf6e2333ca5eb75adfa30761f35ce8f0cb3524769b4dfe4eedb5224583e93fac",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.misereLoss_iff_not_misereWin_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.misereLoss_iff_not_misereWin_nonvacuous",
+      "justification": "RunGameZ.misereLoss_iff_not_misereWin identifies misère loss with absence of a win in both directions for positive targets and duplicate-free rows. See Challenge.lean line 119 and RunGameZ/Defs.lean line 571."
     },
     {
       "claim_id": "normal_not_both",
@@ -316,7 +372,9 @@
       "lean_statement_sha256": "9367aebf79129c5ce12a7f4d70be09bee1843c37ceba33e913b729590b5c940b",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.normal_not_both_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.normal_not_both_nonvacuous",
+      "justification": "RunGameZ.normal_not_both excludes simultaneous normal win and loss without assumptions on the list or the size of the deck. See Challenge.lean line 121 and RunGameZ/Defs.lean line 596."
     },
     {
       "claim_id": "not_normalWin_of_normalLoss",
@@ -326,7 +384,9 @@
       "lean_statement_sha256": "b5fc8159ffe72b44e9f32014d8c11c3add4029923a2c7dc43692ef0ff267d9cb",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.not_normalWin_of_normalLoss_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.not_normalWin_of_normalLoss_nonvacuous",
+      "justification": "RunGameZ.not_normalWin_of_normalLoss takes normal loss as its sole propositional premise and excludes a win on the same list. See Challenge.lean line 123 and RunGameZ/Defs.lean line 614."
     },
     {
       "claim_id": "normal_determinacy",
@@ -336,7 +396,9 @@
       "lean_statement_sha256": "89dba53ed8c87034708362d7c8d4c2f27de591b6d8e961820c84af8996b7c59c",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.normal_determinacy_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.normal_determinacy_nonvacuous",
+      "justification": "RunGameZ.normal_determinacy requires an infinite order, positive targets and distinct cards. Its normal outcome disjunction does not require a safe starting row. See Challenge.lean line 125 and RunGameZ/Defs.lean line 620."
     },
     {
       "claim_id": "normalLoss_iff_not_normalWin",
@@ -346,7 +408,9 @@
       "lean_statement_sha256": "f7c815bb175757ff6e773ca8b4a69efd303fd0de4a2872cd285c1e0543ac07ad",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.normalLoss_iff_not_normalWin_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.normalLoss_iff_not_normalWin_nonvacuous",
+      "justification": "RunGameZ.normalLoss_iff_not_normalWin uses infinitude, positivity and distinctness for both directions of the equivalence between normal loss and absence of a win. See Challenge.lean line 127 and RunGameZ/Defs.lean line 664."
     },
     {
       "claim_id": "exists_gt_all",
@@ -356,7 +420,9 @@
       "lean_statement_sha256": "dd637f16824e8de2859589179187e639a8221202f840c380b3d2b339b17ccee8",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.exists_gt_all_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.exists_gt_all_nonvacuous",
+      "justification": "RunGameZ.exists_gt_all finds one strict upper bound for the whole list using nonemptiness and absence of a greatest element. See Challenge.lean line 129 and RunGameZ/Defs.lean line 670."
     },
     {
       "claim_id": "exists_lt_all",
@@ -366,7 +432,9 @@
       "lean_statement_sha256": "0d2bb95a5c53fdb2bcfcf96fdb670e0ee4ec08af0c06f26db2e28ecec3406ebb",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.exists_lt_all_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.exists_lt_all_nonvacuous",
+      "justification": "RunGameZ.exists_lt_all finds one strict lower bound for the whole list using nonemptiness and absence of a least element. See Challenge.lean line 131 and RunGameZ/Defs.lean line 685."
     },
     {
       "claim_id": "noMinMax_exists_term_of_pred_term",
@@ -376,7 +444,9 @@
       "lean_statement_sha256": "44d2095fa636992f93dc8cf458c986de4c04ce82966f97aec6604b0638842bff",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.noMinMax_exists_term_of_pred_term_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.noMinMax_exists_term_of_pred_term_nonvacuous",
+      "justification": "RunGameZ.noMinMax_exists_term_of_pred_term requires a nonempty order without endpoints and targets at least two. Terminality at the predecessor targets yields a fresh card completing the larger game. See Challenge.lean line 133 and RunGameZ/Defs.lean line 700."
     },
     {
       "claim_id": "not_terminal_of_not_pred_terminal_append",
@@ -386,7 +456,9 @@
       "lean_statement_sha256": "b5c3d4d668e73cd874fa52315168a279fe35a026b93c0fff1d84698a0a32112c",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.not_terminal_of_not_pred_terminal_append_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.not_terminal_of_not_pred_terminal_append_nonvacuous",
+      "justification": "RunGameZ.not_terminal_of_not_pred_terminal_append rules out larger-game terminality after any append from a predecessor-safe row for a,d ≥ 2, with no endpoint or freshness premise. See Challenge.lean line 136 and RunGameZ/Defs.lean line 719."
     },
     {
       "claim_id": "normal_iff_misere_of_noMinMax",
@@ -396,7 +468,9 @@
       "lean_statement_sha256": "0134284c23dd15d48a0b698e9cac5eae3bece20df69f822fe008e6de3352072a",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.normal_iff_misere_of_noMinMax_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.normal_iff_misere_of_noMinMax_nonvacuous",
+      "justification": "RunGameZ.normal_iff_misere_of_noMinMax gives both win and loss equivalences for a,d ≥ 2 on nonempty orders without endpoints. The row must be duplicate-free and safe for the reduced targets. See Challenge.lean line 139 and RunGameZ/Defs.lean line 738."
     },
     {
       "claim_id": "normal_iff_misere_nil",
@@ -406,7 +480,9 @@
       "lean_statement_sha256": "33c68b93fd048c989ca4b29ba1703aa82ba9f9cc8f2960f2f7504b69d97a47cf",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.normal_iff_misere_nil_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.normal_iff_misere_nil_nonvacuous",
+      "justification": "RunGameZ.normal_iff_misere_nil specializes both equivalences to the empty list for a,d ≥ 2 on any nonempty order without endpoints. Density is unnecessary. See Challenge.lean line 144 and RunGameZ/Defs.lean line 819."
     },
     {
       "claim_id": "misere_k_2_even_win",
@@ -416,7 +492,9 @@
       "lean_statement_sha256": "524848c740393ab5c2c4fc70dd7ad76cf02899a8aed50dddb6b98ed6ff2c2388",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.misere_k_2_even_win_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.misere_k_2_even_win_nonvacuous",
+      "justification": "RunGameZ.misere_k_2_even_win covers every even k ≥ 2 at the empty position in misère play with d = 2 on a nonempty order without a maximum. See Challenge.lean line 148 and RunGameZ/MaxLeanKernel.lean line 268."
     },
     {
       "claim_id": "misere_k_2_odd_loss",
@@ -426,7 +504,9 @@
       "lean_statement_sha256": "13990f9ed26d0b33ce5d14c5a4fda67f2c6ebb10683c8706cbad018197588f3c",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.misere_k_2_odd_loss_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.misere_k_2_odd_loss_nonvacuous",
+      "justification": "RunGameZ.misere_k_2_odd_loss gives misère loss for d = 2 on a nonempty order without a maximum, including the first odd case k = 1. See Challenge.lean line 150 and RunGameZ/MaxLeanKernel.lean line 275."
     },
     {
       "claim_id": "normal_a_3_odd_win",
@@ -436,7 +516,9 @@
       "lean_statement_sha256": "c7a9cd716551b49c129bff3db550e34265aa8fdaa37c2ba06956a00174e56934",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.normal_a_3_odd_win_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.normal_a_3_odd_win_nonvacuous",
+      "justification": "RunGameZ.normal_a_3_odd_win gives the normal win for d = 3 and odd a ≥ 3 on every nonempty order without endpoints. See Challenge.lean line 152 and RunGameZ/MaxLeanKernel.lean line 282."
     },
     {
       "claim_id": "normal_a_3_even_loss",
@@ -446,7 +528,9 @@
       "lean_statement_sha256": "01bceedf4920200554254d2ad891282d81f23ad21e7458c3e33be383e1ae565a",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.normal_a_3_even_loss_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.normal_a_3_even_loss_nonvacuous",
+      "justification": "RunGameZ.normal_a_3_even_loss gives the normal loss for d = 3 and even a on nonempty orders without endpoints, explicitly including a = 2. See Challenge.lean line 155 and RunGameZ/MaxLeanKernel.lean line 291."
     },
     {
       "claim_id": "exists_between_list_lt",
@@ -456,7 +540,9 @@
       "lean_statement_sha256": "fcc360d64dfa3d7a7679f1a76be8b68d83b31f216ec96110d22ff15c1298f2e2",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.exists_between_list_lt_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.exists_between_list_lt_nonvacuous",
+      "justification": "RunGameZ.exists_between_list_lt uses density and absence of a minimum to put u strictly below v and above every list entry below v. See Challenge.lean line 165 and RunGameZ/DenseGame.lean line 219."
     },
     {
       "claim_id": "exists_between_list_gt",
@@ -466,7 +552,9 @@
       "lean_statement_sha256": "5b846fbcc0832f8604a7b65f5723eff9aa40c9a1f1403e893ee22572a9edafaa",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.exists_between_list_gt_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.exists_between_list_gt_nonvacuous",
+      "justification": "RunGameZ.exists_between_list_gt uses density and absence of a maximum to put u strictly above v and below every list entry above v. See Challenge.lean line 168 and RunGameZ/DenseGame.lean line 241."
     },
     {
       "claim_id": "cap_dead",
@@ -476,7 +564,9 @@
       "lean_statement_sha256": "7c578803d6bef43bb824c6ef3ef8a8229d55b71841154b6d2eb5d7b91a3a515d",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.cap_dead_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.cap_dead_nonvacuous",
+      "justification": "RunGameZ.cap_dead sets RunGameZ.cap to zero when either strict guard fails, including equality at a boundary. See Challenge.lean line 178 and RunGameZ/BlockGame.lean line 56."
     },
     {
       "claim_id": "cap_pos",
@@ -486,7 +576,9 @@
       "lean_statement_sha256": "33c777aa5a43a586dbf1f0a9106dc232fc8d8f8eaf19f6d7076867dc7571741d",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.cap_pos_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.cap_pos_nonvacuous",
+      "justification": "RunGameZ.cap_pos requires both strict inequalities and gives the inclusive lower bound one for RunGameZ.cap. See Challenge.lean line 179 and RunGameZ/BlockGame.lean line 69."
     },
     {
       "claim_id": "cap_pos_iff",
@@ -496,7 +588,8 @@
       "lean_statement_sha256": "c766613d57a017f6230dbe714ae7f9435abf6db57e7398d39217bee50a87a0c6",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.cap_pos_iff_nonvacuous"
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.cap_pos_iff characterizes positivity of RunGameZ.cap by the conjunction of the two strict inequalities in both directions. See Challenge.lean line 181 and RunGameZ/BlockGame.lean line 75."
     },
     {
       "claim_id": "cap_recurrence",
@@ -506,7 +599,9 @@
       "lean_statement_sha256": "7c148c1ddc7697b3d5d2c18ba0b334212ed3fd9b1aad1bdd754a9752f636ab66",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.cap_recurrence_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.cap_recurrence_nonvacuous",
+      "justification": "RunGameZ.cap_recurrence expresses RunGameZ.cap on a live label as the two separate successor values plus one. See Challenge.lean line 182 and RunGameZ/BlockGame.lean line 86."
     },
     {
       "claim_id": "cap_anti_left",
@@ -516,7 +611,8 @@
       "lean_statement_sha256": "9bf41902c67d5aa6001821f176f4de5f6c15cf429df2e4f8b66733aebf0e1a78",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.cap_anti_left_nonvacuous"
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.cap_anti_left allows equality when f increases by one and imposes no guard on the starting label. See Challenge.lean line 184 and RunGameZ/BlockGame.lean line 124."
     },
     {
       "claim_id": "cap_anti_right",
@@ -526,7 +622,8 @@
       "lean_statement_sha256": "a4c639b63bb2c8df32761346d68ecd608b8374cb1a9f3084089b5239aca4069d",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.cap_anti_right_nonvacuous"
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.cap_anti_right compares the value after incrementing g with the original value by a weak inequality for all inputs. See Challenge.lean line 185 and RunGameZ/BlockGame.lean line 129."
     },
     {
       "claim_id": "cap_anti",
@@ -536,7 +633,9 @@
       "lean_statement_sha256": "a22263c5a1cd700add30bf04935eb504422b6e790be142c7887bf2772d59771e",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.cap_anti_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.cap_anti_nonvacuous",
+      "justification": "RunGameZ.cap_anti reverses the componentwise weak order on the two labels for fixed a and d. See Challenge.lean line 186 and RunGameZ/BlockGame.lean line 134."
     },
     {
       "claim_id": "hasIncRun_zero_cons_shift",
@@ -546,7 +645,8 @@
       "lean_statement_sha256": "b85feedcca0d654ab215953b01ee81a4e5bdfdceaa18477dee15bcfc51efa7a2",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.hasIncRun_zero_cons_shift_nonvacuous"
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.hasIncRun_zero_cons_shift relates increasing length a + 1 after prepending zero and shifting the tail to length a before the change, even at a = 0. See Challenge.lean line 188 and RunGameZ/Defs.lean line 832."
     },
     {
       "claim_id": "hasDecRun_zero_cons_shift",
@@ -556,7 +656,9 @@
       "lean_statement_sha256": "909765ef080ea9616a8a8326d023adbafbeb3e3ab9dec52a620ae77154b6c6da",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.hasDecRun_zero_cons_shift_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.hasDecRun_zero_cons_shift_nonvacuous",
+      "justification": "RunGameZ.hasDecRun_zero_cons_shift preserves decreasing runs in both directions for d ≥ 2 when zero precedes the shifted natural numbers. See Challenge.lean line 190 and RunGameZ/Defs.lean line 883."
     },
     {
       "claim_id": "isTerminal_zero_cons_shift",
@@ -566,7 +668,9 @@
       "lean_statement_sha256": "8f584fc49a53d290e735d9ab2d53ff7335a7e8fbdd73cf4b31502989d6de4a9c",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.isTerminal_zero_cons_shift_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.isTerminal_zero_cons_shift_nonvacuous",
+      "justification": "RunGameZ.isTerminal_zero_cons_shift raises only the increasing target by one and gives both directions of terminality for the shifted row when d ≥ 2. See Challenge.lean line 192 and RunGameZ/Defs.lean line 916."
     },
     {
       "claim_id": "misere_shift_zero_cons",
@@ -576,7 +680,9 @@
       "lean_statement_sha256": "3f1c75ad0e25bfe875d6fd72336488c0d209867c5ce9f6338c01106c6fa2d9d4",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.misere_shift_zero_cons_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.misere_shift_zero_cons_nonvacuous",
+      "justification": "RunGameZ.misere_shift_zero_cons carries misère wins and losses forward separately for all natural number lists when d ≥ 2. Each output starts with zero and raises a by one. See Challenge.lean line 194 and RunGameZ/Defs.lean line 920."
     },
     {
       "claim_id": "nat_misere_lift",
@@ -586,7 +692,9 @@
       "lean_statement_sha256": "4bb33f1ef65b9b9fbab1f323fa8e7b7ee2b16ec692c09f366d6ec237790c7187",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.nat_misere_lift_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.nat_misere_lift_nonvacuous",
+      "justification": "RunGameZ.nat_misere_lift takes an empty misère loss on ℕ to the empty win on ℕ with a raised by one, under a ≥ 1 and d ≥ 2. See Challenge.lean line 197 and RunGameZ/Defs.lean line 976."
     },
     {
       "claim_id": "misere_3_3_Z_0_1_neg1_all_term",
@@ -596,7 +704,9 @@
       "lean_statement_sha256": "bb1846fc84c480989786c3c483e049918926437e1d1ff706cbf9d22b4b4f8eff",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.misere_3_3_Z_0_1_neg1_all_term_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.misere_3_3_Z_0_1_neg1_all_term_nonvacuous",
+      "justification": "RunGameZ.misere_3_3_Z_0_1_neg1_all_term quantifies x over ℤ and excludes exactly the three previous entries. Every permitted fourth entry makes the row terminal. See Challenge.lean line 200 and RunGameZ/Defs.lean line 1024."
     },
     {
       "claim_id": "misere_3_3_Q_0_1_neg1_half_safe",
@@ -606,7 +716,8 @@
       "lean_statement_sha256": "10bebd44bbee455f630a0eab676d77244931de879ca356209fe8ecda3bc4299a",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_3_3_Q_0_1_neg1_half_safe uses a rational fourth entry of one half and denies both ways of reaching a run of length three. See Challenge.lean line 202 and RunGameZ/Defs.lean line 1070."
     },
     {
       "claim_id": "misere_3_3_Z_first_wins",
@@ -616,7 +727,8 @@
       "lean_statement_sha256": "582ff77aeed9be6b1f87a2c3911baaa68a33f6ac915823679ff6ce6fb8775508",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_3_3_Z_first_wins proves an empty-position misère win at (3,3) on ℤ by opening with zero and treating the possible integer replies. See Challenge.lean line 204 and RunGameZ/Defs.lean line 1081."
     },
     {
       "claim_id": "normal_shift_zero_cons",
@@ -626,7 +738,9 @@
       "lean_statement_sha256": "9e6886ab5e3cebe04b4599182ef1f25f8fb82469c39916e424cf4b9932c405be",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.normal_shift_zero_cons_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.normal_shift_zero_cons_nonvacuous",
+      "justification": "RunGameZ.normal_shift_zero_cons transports the two normal outcomes forward separately for every natural number list with d ≥ 2, raising a by one. See Challenge.lean line 205 and RunGameZ/MaxLeanKernel.lean line 71."
     },
     {
       "claim_id": "nat_normal_lift",
@@ -636,7 +750,9 @@
       "lean_statement_sha256": "43ad4e65692507ca4b35362ffa435838eb7ee8003a1c27d7ce6600090656bcb3",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.nat_normal_lift_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.nat_normal_lift_nonvacuous",
+      "justification": "RunGameZ.nat_normal_lift uses an empty normal loss over ℕ and a ≥ 1, d ≥ 2 to give a normal win over the same deck at (a + 1,d). See Challenge.lean line 208 and RunGameZ/MaxLeanKernel.lean line 159."
     },
     {
       "claim_id": "hasIncRun_map_add",
@@ -646,7 +762,8 @@
       "lean_statement_sha256": "d3a923daf3182312f6fcd24861c00050d3affa6a1b54e1b2a82c1772fdde5220",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.hasIncRun_map_add_nonvacuous"
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.hasIncRun_map_add preserves and reflects increasing runs of the same length under addition of any integer to every entry. See Challenge.lean line 211 and RunGameZ/MaxLeanKernel.lean line 304."
     },
     {
       "claim_id": "hasDecRun_map_add",
@@ -656,7 +773,8 @@
       "lean_statement_sha256": "7afae738d43440c807ca3fcd4a896beced5497c2c17ea3b8ea7b8640728ec808",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.hasDecRun_map_add_nonvacuous"
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.hasDecRun_map_add preserves and reflects decreasing runs of the same length under any uniform integer shift. See Challenge.lean line 213 and RunGameZ/MaxLeanKernel.lean line 316."
     },
     {
       "claim_id": "isTerminal_map_add",
@@ -666,7 +784,8 @@
       "lean_statement_sha256": "544409cbf8ab85cc39ffc09a8555d5139df8798a989a28d5c2b551abe2f13712",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.isTerminal_map_add_nonvacuous"
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.isTerminal_map_add gives the equivalence for terminality under translation on ℤ with both targets fixed. See Challenge.lean line 215 and RunGameZ/MaxLeanKernel.lean line 328."
     },
     {
       "claim_id": "misere_translate_int",
@@ -676,7 +795,8 @@
       "lean_statement_sha256": "56780265e0a7e2b024077509463eeb4b8a313db3097844f42c514d32ab9cf215",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.misere_translate_int_nonvacuous"
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_translate_int states two forward implications, for misère wins and losses separately, over all integer lists and shifts. See Challenge.lean line 217 and RunGameZ/MaxLeanKernel.lean line 332."
     },
     {
       "claim_id": "misereWin_nil_iff_misereLoss_singleton_zero",
@@ -686,7 +806,9 @@
       "lean_statement_sha256": "66a61aa4124d5a74128d518575ab36e088c1d7fa44bec874b09ccdafcffbe99f",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.misereWin_nil_iff_misereLoss_singleton_zero_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.misereWin_nil_iff_misereLoss_singleton_zero_nonvacuous",
+      "justification": "RunGameZ.misereWin_nil_iff_misereLoss_singleton_zero compares the empty win and the loss at [0] in both directions on ℤ with targets at least two. See Challenge.lean line 220 and RunGameZ/MaxLeanKernel.lean line 381."
     },
     {
       "claim_id": "misere_no_winning_reply_of_win",
@@ -696,7 +818,9 @@
       "lean_statement_sha256": "52029436851b7cdc1b682dfbc1bf8344135929ea24e4cb254f5b098ef6453e92",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.misere_no_winning_reply_of_win_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.misere_no_winning_reply_of_win_nonvacuous",
+      "justification": "RunGameZ.misere_no_winning_reply_of_win uses a,d ≥ 3 and a misère win on ℤ at the start to give a win for the player to move after [0,x] for every nonzero integer x. See Challenge.lean line 222 and RunGameZ/MaxLeanKernel.lean line 396."
     },
     {
       "claim_id": "misere_5_4_Q_first_wins",
@@ -706,7 +830,8 @@
       "lean_statement_sha256": "0e644fb9b845c99b53cf55963489d1e787457e5be86fa2611094fe9b7f5731a9",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_5_4_Q_first_wins uses RunGameZ.denseCert_sound to establish a first-player win in misère (5,4) at the empty position. The explicit list type fixes the deck as ℚ. See Challenge.lean line 225 and RunGameZ/DenseGame.lean line 631."
     },
     {
       "claim_id": "normal_6_5_Q_first_wins",
@@ -716,7 +841,8 @@
       "lean_statement_sha256": "e36f06829fd4a390e8ea8328cfb07f006888ca3acfb7d9ace9fb084e394715c3",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_6_5_Q_first_wins uses RunGameZ.normal_iff_misere_nil to establish a first-player win in normal (6,5) at the empty position. The explicit list type fixes the deck as ℚ. See Challenge.lean line 226 and RunGameZ/DenseGame.lean line 637."
     },
     {
       "claim_id": "misere_5_4_Z_second_wins",
@@ -726,7 +852,8 @@
       "lean_statement_sha256": "8b2ee608f87019df0ae8615db0997a0d45a51561e5fedaaeb7df6611915f46d4",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_5_4_Z_second_wins uses RunGameZ.blockCert_sound to establish a loss for the first player in misère (5,4) at the empty position. The explicit list type fixes the deck as ℤ. See Challenge.lean line 227 and RunGameZ/CertZ.lean line 270."
     },
     {
       "claim_id": "not_misere_5_4_Z_first_wins",
@@ -736,7 +863,8 @@
       "lean_statement_sha256": "890b076a390ccfa3b847e3d7e6d86913aa28a83fc143f39c0ed865a6994382b9",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.not_misere_5_4_Z_first_wins uses RunGameZ.not_misereWin_of_misereLoss to establish the negation of a first-player win in misère (5,4) at the empty position. The explicit list type fixes the deck as ℤ. See Challenge.lean line 228 and RunGameZ/CertZ.lean line 276."
     },
     {
       "claim_id": "normal_6_5_Z_second_wins",
@@ -746,7 +874,8 @@
       "lean_statement_sha256": "3ce3d24ea03c8ffc540b7dfd8fecbc9d886be62d9217e6cdbdce71a7896cf837",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_6_5_Z_second_wins uses RunGameZ.normal_iff_misere_nil to establish a loss for the first player in normal (6,5) at the empty position. The explicit list type fixes the deck as ℤ. See Challenge.lean line 229 and RunGameZ/CertZ.lean line 280."
     },
     {
       "claim_id": "not_normal_6_5_Z_first_wins",
@@ -756,7 +885,8 @@
       "lean_statement_sha256": "774f8d6e24520b17ccf64124e1da9292fae701d3c4e46026961b1e65be70c435",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.not_normal_6_5_Z_first_wins uses RunGameZ.not_normalWin_of_normalLoss to establish the negation of a first-player win in normal (6,5) at the empty position. The explicit list type fixes the deck as ℤ. See Challenge.lean line 230 and RunGameZ/CertZ.lean line 285."
     },
     {
       "claim_id": "misere_5_4_N_second_wins",
@@ -766,7 +896,8 @@
       "lean_statement_sha256": "8b2ee608f87019df0ae8615db0997a0d45a51561e5fedaaeb7df6611915f46d4",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_5_4_N_second_wins uses RunGameZ.blockCert_sound to establish a loss for the first player in misère (5,4) at the empty position. The explicit list type fixes the deck as ℕ. See Challenge.lean line 231 and RunGameZ/CertN.lean line 469."
     },
     {
       "claim_id": "not_misere_5_4_N_first_wins",
@@ -776,7 +907,8 @@
       "lean_statement_sha256": "890b076a390ccfa3b847e3d7e6d86913aa28a83fc143f39c0ed865a6994382b9",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.not_misere_5_4_N_first_wins uses RunGameZ.not_misereWin_of_misereLoss to establish the negation of a first-player win in misère (5,4) at the empty position. The explicit list type fixes the deck as ℕ. See Challenge.lean line 232 and RunGameZ/CertN.lean line 475."
     },
     {
       "claim_id": "misere_6_4_N_first_wins",
@@ -786,7 +918,8 @@
       "lean_statement_sha256": "58b0698269c1c2a081744407084663742670e81656a1e834c744fc2b8a19e650",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_6_4_N_first_wins uses RunGameZ.nat_misere_lift to establish a first-player win in misère (6,4) at the empty position. The explicit list type fixes the deck as ℕ. See Challenge.lean line 233 and RunGameZ/CertN.lean line 479."
     },
     {
       "claim_id": "albert_et_al_2009_refuted",
@@ -796,7 +929,8 @@
       "lean_statement_sha256": "7228fb18cf99826c3d9f2823ff72b40546a9db876de76d5f210bf80a9ee125a3",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.albert_et_al_2009_refuted pairs wins on ℚ with negated wins on ℤ in each mode. The two occurrences of each printed predicate have different deck types. See Challenge.lean line 234 and RunGameZ/Main.lean line 39."
     },
     {
       "claim_id": "misere_5_4_and_6_4_N_contrast",
@@ -806,7 +940,8 @@
       "lean_statement_sha256": "894dcd6d32479c86297f66d4752858c8e509577c7cc3bdb88a1d0a0895fbff97",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_5_4_and_6_4_N_contrast uses ℕ for both conjuncts, giving a loss at (5,4) and a win at (6,4) in misère play. See Challenge.lean line 240 and RunGameZ/Main.lean line 56."
     },
     {
       "claim_id": "misere_6_4_Q_first_wins",
@@ -816,7 +951,8 @@
       "lean_statement_sha256": "58b0698269c1c2a081744407084663742670e81656a1e834c744fc2b8a19e650",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_6_4_Q_first_wins uses RunGameZ.denseCert_sound to establish a first-player win in misère (6,4) at the empty position. The explicit list type fixes the deck as ℚ. See Challenge.lean line 242 and RunGameZ/CertMisere64Z.lean line 52."
     },
     {
       "claim_id": "normal_7_5_Q_first_wins",
@@ -826,7 +962,8 @@
       "lean_statement_sha256": "2b2802653e6d2622da415d0309c7ae60b080338e3ce9f9a83db8cde2d144c88c",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_7_5_Q_first_wins uses RunGameZ.normal_iff_misere_nil to establish a first-player win in normal (7,5) at the empty position. The explicit list type fixes the deck as ℚ. See Challenge.lean line 243 and RunGameZ/CertMisere64Z.lean line 57."
     },
     {
       "claim_id": "misere_6_4_Z_second_wins",
@@ -836,7 +973,8 @@
       "lean_statement_sha256": "883c9e4405a7510ea9472b1758546ebe29dfae4b7c5ad502a107abeece70d6c3",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_6_4_Z_second_wins uses RunGameZ.pOnlyMisere_loss to establish a loss for the first player in misère (6,4) at the empty position. The explicit list type fixes the deck as ℤ. See Challenge.lean line 244 and RunGameZ/CertMisere64Z.lean line 321."
     },
     {
       "claim_id": "not_misere_6_4_Z_first_wins",
@@ -846,7 +984,8 @@
       "lean_statement_sha256": "d1d1cd5c3d38c4e524ea80f1a59c43404c241aa13eacc06c9ad02c89c01ad6d0",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.not_misere_6_4_Z_first_wins uses RunGameZ.not_misereWin_of_misereLoss to establish the negation of a first-player win in misère (6,4) at the empty position. The explicit list type fixes the deck as ℤ. See Challenge.lean line 245 and RunGameZ/CertMisere64Z.lean line 326."
     },
     {
       "claim_id": "normal_7_5_Z_second_wins",
@@ -856,7 +995,8 @@
       "lean_statement_sha256": "78cc22661b6b64bd08f849ff34cefabc2d4bced28a78b879e685ed1d9b375f90",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_7_5_Z_second_wins uses RunGameZ.normal_iff_misere_nil to establish a loss for the first player in normal (7,5) at the empty position. The explicit list type fixes the deck as ℤ. See Challenge.lean line 246 and RunGameZ/CertMisere64Z.lean line 329."
     },
     {
       "claim_id": "not_normal_7_5_Z_first_wins",
@@ -866,7 +1006,8 @@
       "lean_statement_sha256": "32a6e4091647f81bea94dc272011e0ff19efa90b73e184dd42a3d61f73413b8a",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.not_normal_7_5_Z_first_wins uses RunGameZ.not_normalWin_of_normalLoss to establish the negation of a first-player win in normal (7,5) at the empty position. The explicit list type fixes the deck as ℤ. See Challenge.lean line 247 and RunGameZ/CertMisere64Z.lean line 333."
     },
     {
       "claim_id": "normal_6_5_N_second_wins",
@@ -876,7 +1017,8 @@
       "lean_statement_sha256": "3ce3d24ea03c8ffc540b7dfd8fecbc9d886be62d9217e6cdbdce71a7896cf837",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_6_5_N_second_wins uses RunGameZ.pOnlyHalfN_loss to establish a loss for the first player in normal (6,5) at the empty position. The explicit list type fixes the deck as ℕ. See Challenge.lean line 251 and RunGameZ/CertNormal65N.lean line 30."
     },
     {
       "claim_id": "not_normal_6_5_N_first_wins",
@@ -886,7 +1028,8 @@
       "lean_statement_sha256": "774f8d6e24520b17ccf64124e1da9292fae701d3c4e46026961b1e65be70c435",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.not_normal_6_5_N_first_wins uses RunGameZ.not_normalWin_of_normalLoss to establish the negation of a first-player win in normal (6,5) at the empty position. The explicit list type fixes the deck as ℕ. See Challenge.lean line 252 and RunGameZ/CertNormal65N.lean line 34."
     },
     {
       "claim_id": "normal_7_5_N_first_wins",
@@ -896,7 +1039,8 @@
       "lean_statement_sha256": "2b2802653e6d2622da415d0309c7ae60b080338e3ce9f9a83db8cde2d144c88c",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_7_5_N_first_wins uses RunGameZ.nat_normal_lift to establish a first-player win in normal (7,5) at the empty position. The explicit list type fixes the deck as ℕ. See Challenge.lean line 256 and RunGameZ/CertNormal65N.lean line 42."
     },
     {
       "claim_id": "misere_3_3_Q_first_wins",
@@ -906,7 +1050,8 @@
       "lean_statement_sha256": "582ff77aeed9be6b1f87a2c3911baaa68a33f6ac915823679ff6ce6fb8775508",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_3_3_Q_first_wins uses RunGameZ.denseCert_sound to establish a first-player win in misère (3,3) at the empty position. The explicit list type fixes the deck as ℚ. See Challenge.lean line 260 and RunGameZ/CertQGrid.lean line 27."
     },
     {
       "claim_id": "misere_4_3_Q_first_wins",
@@ -916,7 +1061,8 @@
       "lean_statement_sha256": "9c8a0e01fe14fb7e28e6729264830f010d29334ffbfdad5fb76c983a153c5c23",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_4_3_Q_first_wins uses RunGameZ.denseCert_sound to establish a first-player win in misère (4,3) at the empty position. The explicit list type fixes the deck as ℚ. See Challenge.lean line 261 and RunGameZ/CertQGrid.lean line 47."
     },
     {
       "claim_id": "misere_5_3_Q_first_wins",
@@ -926,7 +1072,8 @@
       "lean_statement_sha256": "61aef9f142c888b2cc73437650eab3f0355e2a70552c203730b066fcc7c6a206",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_5_3_Q_first_wins uses RunGameZ.denseCert_sound to establish a first-player win in misère (5,3) at the empty position. The explicit list type fixes the deck as ℚ. See Challenge.lean line 262 and RunGameZ/CertQGrid.lean line 70."
     },
     {
       "claim_id": "misere_6_3_Q_first_wins",
@@ -936,7 +1083,8 @@
       "lean_statement_sha256": "6a76b4fa54eed637faa028b49419e03c2c8d8a76a43d9683eb228e6eab6702bb",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_6_3_Q_first_wins uses RunGameZ.denseCert_sound to establish a first-player win in misère (6,3) at the empty position. The explicit list type fixes the deck as ℚ. See Challenge.lean line 263 and RunGameZ/CertQGrid.lean line 96."
     },
     {
       "claim_id": "misere_7_3_Q_first_wins",
@@ -946,7 +1094,8 @@
       "lean_statement_sha256": "92243c844606185b352a6fdd0bf9028ce9ee1fe3b16bb6a4932b06da7c435d64",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_7_3_Q_first_wins uses RunGameZ.denseCert_sound to establish a first-player win in misère (7,3) at the empty position. The explicit list type fixes the deck as ℚ. See Challenge.lean line 264 and RunGameZ/CertQGrid.lean line 125."
     },
     {
       "claim_id": "misere_8_3_Q_first_wins",
@@ -956,7 +1105,8 @@
       "lean_statement_sha256": "47a9072d637ee1069ac6b69b4d2a80e34b80fa04b502813cba0decf17c74031e",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_8_3_Q_first_wins uses RunGameZ.denseCert_sound to establish a first-player win in misère (8,3) at the empty position. The explicit list type fixes the deck as ℚ. See Challenge.lean line 265 and RunGameZ/CertQGrid.lean line 157."
     },
     {
       "claim_id": "misere_9_3_Q_first_wins",
@@ -966,7 +1116,8 @@
       "lean_statement_sha256": "ff70bfb0b940c123396e36a15a8af491e54a01cda071af8a4659e912b9b5cfd0",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_9_3_Q_first_wins uses RunGameZ.denseCert_sound to establish a first-player win in misère (9,3) at the empty position. The explicit list type fixes the deck as ℚ. See Challenge.lean line 266 and RunGameZ/CertQGrid.lean line 192."
     },
     {
       "claim_id": "misere_10_3_Q_first_wins",
@@ -976,7 +1127,8 @@
       "lean_statement_sha256": "ea798c19e47c91af33ae859cc29c7aa256d459f6375627b65e91606dd6224218",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_10_3_Q_first_wins uses RunGameZ.denseCert_sound to establish a first-player win in misère (10,3) at the empty position. The explicit list type fixes the deck as ℚ. See Challenge.lean line 267 and RunGameZ/CertQGrid.lean line 230."
     },
     {
       "claim_id": "misere_4_4_Q_first_wins",
@@ -986,7 +1138,8 @@
       "lean_statement_sha256": "584bbfb6309d0ccc7d380b2930fe33157b9a7e8b487295948458f4422b377c1a",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_4_4_Q_first_wins uses RunGameZ.denseCert_sound to establish a first-player win in misère (4,4) at the empty position. The explicit list type fixes the deck as ℚ. See Challenge.lean line 268 and RunGameZ/CertQGrid.lean line 255."
     },
     {
       "claim_id": "misere_7_4_Q_first_wins",
@@ -996,7 +1149,8 @@
       "lean_statement_sha256": "8665f13ab2bcbb013eda78ce6d031be3a44fd39775f2c5d0ab1e2aff30e3f619",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_7_4_Q_first_wins uses RunGameZ.denseCert_sound to establish a first-player win in misère (7,4) at the empty position. The explicit list type fixes the deck as ℚ. See Challenge.lean line 269 and RunGameZ/CertQGrid.lean line 301."
     },
     {
       "claim_id": "misere_8_4_Q_first_wins",
@@ -1006,7 +1160,8 @@
       "lean_statement_sha256": "b94630d245e1cf9c540b5d85469e75f600d2b2da8cdedeeb5e730428ed7ccdcf",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_8_4_Q_first_wins uses RunGameZ.denseCert_sound to establish a first-player win in misère (8,4) at the empty position. The explicit list type fixes the deck as ℚ. See Challenge.lean line 270 and RunGameZ/CertQGrid.lean line 354."
     },
     {
       "claim_id": "misere_9_4_Q_first_wins",
@@ -1016,7 +1171,8 @@
       "lean_statement_sha256": "ebecddce1c715de844ae05cd39f28262ac003e4bef6608b1fd5d122f39f5ccaf",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_9_4_Q_first_wins uses RunGameZ.denseCert_sound to establish a first-player win in misère (9,4) at the empty position. The explicit list type fixes the deck as ℚ. See Challenge.lean line 271 and RunGameZ/CertQGrid.lean line 414."
     },
     {
       "claim_id": "misere_10_4_Q_first_wins",
@@ -1026,7 +1182,8 @@
       "lean_statement_sha256": "e93ac5cd14ae71ef7414cb6e311b2d3a4a707937003182b45a50ca0da9c4af22",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_10_4_Q_first_wins uses RunGameZ.denseCert_sound to establish a first-player win in misère (10,4) at the empty position. The explicit list type fixes the deck as ℚ. See Challenge.lean line 272 and RunGameZ/CertQGrid.lean line 481."
     },
     {
       "claim_id": "misere_11_4_Q_first_wins",
@@ -1036,7 +1193,8 @@
       "lean_statement_sha256": "4584224614bdd915876643887004394be8ece1ae63db5c84d335997503b4af35",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_11_4_Q_first_wins uses RunGameZ.denseCert_sound to establish a first-player win in misère (11,4) at the empty position. The explicit list type fixes the deck as ℚ. See Challenge.lean line 273 and RunGameZ/CertQGrid.lean line 555."
     },
     {
       "claim_id": "misere_5_5_Q_first_wins",
@@ -1046,7 +1204,8 @@
       "lean_statement_sha256": "270683e9b119b85f8a1094fd81675097d0b2117759d1789190da6854c7287711",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_5_5_Q_first_wins uses RunGameZ.denseCert_sound to establish a first-player win in misère (5,5) at the empty position. The explicit list type fixes the deck as ℚ. See Challenge.lean line 274 and RunGameZ/CertQGrid.lean line 612."
     },
     {
       "claim_id": "misere_6_5_Q_first_wins",
@@ -1056,7 +1215,8 @@
       "lean_statement_sha256": "261f18e07a8b800a0585aac40a328b29c78a6c33ee0d76f5519d9e1fff898cc4",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_6_5_Q_first_wins uses RunGameZ.denseCert_sound to establish a first-player win in misère (6,5) at the empty position. The explicit list type fixes the deck as ℚ. See Challenge.lean line 275 and RunGameZ/CertQGrid.lean line 703."
     },
     {
       "claim_id": "normal_4_4_Q_first_wins",
@@ -1066,7 +1226,8 @@
       "lean_statement_sha256": "cdba28a55d6951885a0e7fd1aeee2609bccddfca666efb248c433774a3536306",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_4_4_Q_first_wins uses RunGameZ.normal_iff_misere_nil to establish a first-player win in normal (4,4) at the empty position. The explicit list type fixes the deck as ℚ. See Challenge.lean line 276 and RunGameZ/CertQGrid.lean line 708."
     },
     {
       "claim_id": "normal_5_4_Q_first_wins",
@@ -1076,7 +1237,8 @@
       "lean_statement_sha256": "f5d6278ce32b376ce565c7052ca6cab14d20397ff9abe482b9bd10342f58b497",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_5_4_Q_first_wins uses RunGameZ.normal_iff_misere_nil to establish a first-player win in normal (5,4) at the empty position. The explicit list type fixes the deck as ℚ. See Challenge.lean line 277 and RunGameZ/CertQGrid.lean line 712."
     },
     {
       "claim_id": "normal_6_4_Q_first_wins",
@@ -1086,7 +1248,8 @@
       "lean_statement_sha256": "1f323fa18e38ccc5f36f943201d5394caa569a53fbf64af50ef0dbed5e7ee0df",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_6_4_Q_first_wins uses RunGameZ.normal_iff_misere_nil to establish a first-player win in normal (6,4) at the empty position. The explicit list type fixes the deck as ℚ. See Challenge.lean line 278 and RunGameZ/CertQGrid.lean line 716."
     },
     {
       "claim_id": "normal_7_4_Q_first_wins",
@@ -1096,7 +1259,8 @@
       "lean_statement_sha256": "5212330f1ecc6ec9a6abf83f1aa92e1e0a440942e8c6c72a10ff09451a43351c",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_7_4_Q_first_wins uses RunGameZ.normal_iff_misere_nil to establish a first-player win in normal (7,4) at the empty position. The explicit list type fixes the deck as ℚ. See Challenge.lean line 279 and RunGameZ/CertQGrid.lean line 720."
     },
     {
       "claim_id": "normal_8_4_Q_first_wins",
@@ -1106,7 +1270,8 @@
       "lean_statement_sha256": "5e7a03e81e2be9105ad888fc3f15f7d49e3d82a9a7fd3f79fd2d8b05a717f22c",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_8_4_Q_first_wins uses RunGameZ.normal_iff_misere_nil to establish a first-player win in normal (8,4) at the empty position. The explicit list type fixes the deck as ℚ. See Challenge.lean line 280 and RunGameZ/CertQGrid.lean line 724."
     },
     {
       "claim_id": "normal_5_5_Q_first_wins",
@@ -1116,7 +1281,8 @@
       "lean_statement_sha256": "2a1ddc4c0054501e9a92ff910e81ac3ec36e43e7cd11d1fe1b72f9cd9bef369e",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_5_5_Q_first_wins uses RunGameZ.normal_iff_misere_nil to establish a first-player win in normal (5,5) at the empty position. The explicit list type fixes the deck as ℚ. See Challenge.lean line 281 and RunGameZ/CertQGrid.lean line 728."
     },
     {
       "claim_id": "normal_3_3_Q_first_wins",
@@ -1126,7 +1292,8 @@
       "lean_statement_sha256": "0115271d687c1b6a579ab1790104b26f2c974c74cf739593573c08776d908bf8",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_3_3_Q_first_wins uses RunGameZ.normal_a_3_odd_win to establish a first-player win in normal (3,3) at the empty position. The explicit list type fixes the deck as ℚ. See Challenge.lean line 282 and RunGameZ/CertQGrid.lean line 732."
     },
     {
       "claim_id": "normal_3_3_Z_first_wins",
@@ -1136,7 +1303,8 @@
       "lean_statement_sha256": "0115271d687c1b6a579ab1790104b26f2c974c74cf739593573c08776d908bf8",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_3_3_Z_first_wins uses RunGameZ.normal_a_3_odd_win to establish a first-player win in normal (3,3) at the empty position. The explicit list type fixes the deck as ℤ. See Challenge.lean line 283 and RunGameZ/CertQGrid.lean line 734."
     },
     {
       "claim_id": "normal_4_3_Q_second_wins",
@@ -1146,7 +1314,8 @@
       "lean_statement_sha256": "21eac13415da6e74986852b3ba49455080631711e1faab18e4caac4efcbd12f5",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_4_3_Q_second_wins uses RunGameZ.normal_a_3_even_loss to establish a loss for the first player in normal (4,3) at the empty position. The explicit list type fixes the deck as ℚ. See Challenge.lean line 284 and RunGameZ/CertQGrid.lean line 737."
     },
     {
       "claim_id": "normal_4_3_Z_second_wins",
@@ -1156,7 +1325,8 @@
       "lean_statement_sha256": "21eac13415da6e74986852b3ba49455080631711e1faab18e4caac4efcbd12f5",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_4_3_Z_second_wins uses RunGameZ.normal_a_3_even_loss to establish a loss for the first player in normal (4,3) at the empty position. The explicit list type fixes the deck as ℤ. See Challenge.lean line 285 and RunGameZ/CertQGrid.lean line 739."
     },
     {
       "claim_id": "normal_5_3_Q_first_wins",
@@ -1166,7 +1336,8 @@
       "lean_statement_sha256": "d14a89ea81c6f829cc40da83dbf35cb999b7b4e73d7069942561be3f74f79d2c",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_5_3_Q_first_wins uses RunGameZ.normal_a_3_odd_win to establish a first-player win in normal (5,3) at the empty position. The explicit list type fixes the deck as ℚ. See Challenge.lean line 286 and RunGameZ/CertQGrid.lean line 742."
     },
     {
       "claim_id": "normal_5_3_Z_first_wins",
@@ -1176,7 +1347,8 @@
       "lean_statement_sha256": "d14a89ea81c6f829cc40da83dbf35cb999b7b4e73d7069942561be3f74f79d2c",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_5_3_Z_first_wins uses RunGameZ.normal_a_3_odd_win to establish a first-player win in normal (5,3) at the empty position. The explicit list type fixes the deck as ℤ. See Challenge.lean line 287 and RunGameZ/CertQGrid.lean line 744."
     },
     {
       "claim_id": "normal_6_3_Q_second_wins",
@@ -1186,7 +1358,8 @@
       "lean_statement_sha256": "9a5fc6841844f82a8449d2bf197b9c18a95acf717b2cb443b378545a925463ec",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_6_3_Q_second_wins uses RunGameZ.normal_a_3_even_loss to establish a loss for the first player in normal (6,3) at the empty position. The explicit list type fixes the deck as ℚ. See Challenge.lean line 288 and RunGameZ/CertQGrid.lean line 747."
     },
     {
       "claim_id": "normal_6_3_Z_second_wins",
@@ -1196,7 +1369,8 @@
       "lean_statement_sha256": "9a5fc6841844f82a8449d2bf197b9c18a95acf717b2cb443b378545a925463ec",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_6_3_Z_second_wins uses RunGameZ.normal_a_3_even_loss to establish a loss for the first player in normal (6,3) at the empty position. The explicit list type fixes the deck as ℤ. See Challenge.lean line 289 and RunGameZ/CertQGrid.lean line 749."
     },
     {
       "claim_id": "normal_7_3_Q_first_wins",
@@ -1206,7 +1380,8 @@
       "lean_statement_sha256": "393fa55d51a39dd98e9c3aabb2d405493be73fe045d15333319906714d88b5e5",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_7_3_Q_first_wins uses RunGameZ.normal_a_3_odd_win to establish a first-player win in normal (7,3) at the empty position. The explicit list type fixes the deck as ℚ. See Challenge.lean line 290 and RunGameZ/CertQGrid.lean line 752."
     },
     {
       "claim_id": "normal_7_3_Z_first_wins",
@@ -1216,7 +1391,8 @@
       "lean_statement_sha256": "393fa55d51a39dd98e9c3aabb2d405493be73fe045d15333319906714d88b5e5",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_7_3_Z_first_wins uses RunGameZ.normal_a_3_odd_win to establish a first-player win in normal (7,3) at the empty position. The explicit list type fixes the deck as ℤ. See Challenge.lean line 291 and RunGameZ/CertQGrid.lean line 754."
     },
     {
       "claim_id": "normal_8_3_Q_second_wins",
@@ -1226,7 +1402,8 @@
       "lean_statement_sha256": "7afce1115582cb08ea6ba6d3b192fd01a804bcf4b3cd652f9620774c84556961",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_8_3_Q_second_wins uses RunGameZ.normal_a_3_even_loss to establish a loss for the first player in normal (8,3) at the empty position. The explicit list type fixes the deck as ℚ. See Challenge.lean line 292 and RunGameZ/CertQGrid.lean line 757."
     },
     {
       "claim_id": "normal_8_3_Z_second_wins",
@@ -1236,7 +1413,8 @@
       "lean_statement_sha256": "7afce1115582cb08ea6ba6d3b192fd01a804bcf4b3cd652f9620774c84556961",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_8_3_Z_second_wins uses RunGameZ.normal_a_3_even_loss to establish a loss for the first player in normal (8,3) at the empty position. The explicit list type fixes the deck as ℤ. See Challenge.lean line 293 and RunGameZ/CertQGrid.lean line 759."
     },
     {
       "claim_id": "normal_9_3_Q_first_wins",
@@ -1246,7 +1424,8 @@
       "lean_statement_sha256": "93b2a435427301aa38c41bd54a2307c6fd4d51e0c3b045f3951bb09be48a7dd3",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_9_3_Q_first_wins uses RunGameZ.normal_a_3_odd_win to establish a first-player win in normal (9,3) at the empty position. The explicit list type fixes the deck as ℚ. See Challenge.lean line 294 and RunGameZ/CertQGrid.lean line 762."
     },
     {
       "claim_id": "normal_9_3_Z_first_wins",
@@ -1256,7 +1435,8 @@
       "lean_statement_sha256": "93b2a435427301aa38c41bd54a2307c6fd4d51e0c3b045f3951bb09be48a7dd3",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_9_3_Z_first_wins uses RunGameZ.normal_a_3_odd_win to establish a first-player win in normal (9,3) at the empty position. The explicit list type fixes the deck as ℤ. See Challenge.lean line 295 and RunGameZ/CertQGrid.lean line 764."
     },
     {
       "claim_id": "normal_10_3_Q_second_wins",
@@ -1266,7 +1446,8 @@
       "lean_statement_sha256": "67ed295131005a88b4e982daf3ebacd3b77cd7fe8b19da29f121c0ba7a9dd4bf",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_10_3_Q_second_wins uses RunGameZ.normal_a_3_even_loss to establish a loss for the first player in normal (10,3) at the empty position. The explicit list type fixes the deck as ℚ. See Challenge.lean line 296 and RunGameZ/CertQGrid.lean line 767."
     },
     {
       "claim_id": "normal_10_3_Z_second_wins",
@@ -1276,7 +1457,8 @@
       "lean_statement_sha256": "67ed295131005a88b4e982daf3ebacd3b77cd7fe8b19da29f121c0ba7a9dd4bf",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_10_3_Z_second_wins uses RunGameZ.normal_a_3_even_loss to establish a loss for the first player in normal (10,3) at the empty position. The explicit list type fixes the deck as ℤ. See Challenge.lean line 297 and RunGameZ/CertQGrid.lean line 769."
     },
     {
       "claim_id": "misere_3_3_N_first_wins",
@@ -1286,7 +1468,8 @@
       "lean_statement_sha256": "582ff77aeed9be6b1f87a2c3911baaa68a33f6ac915823679ff6ce6fb8775508",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_3_3_N_first_wins uses RunGameZ.pOnlyMisere_win to establish a first-player win in misère (3,3) at the empty position. The explicit list type fixes the deck as ℕ. See Challenge.lean line 298 and RunGameZ/CertGridD3.lean line 28."
     },
     {
       "claim_id": "misere_4_3_Z_first_wins",
@@ -1296,7 +1479,8 @@
       "lean_statement_sha256": "9c8a0e01fe14fb7e28e6729264830f010d29334ffbfdad5fb76c983a153c5c23",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_4_3_Z_first_wins uses RunGameZ.pOnlyMisere_win to establish a first-player win in misère (4,3) at the empty position. The explicit list type fixes the deck as ℤ. See Challenge.lean line 299 and RunGameZ/CertGridD3.lean line 48."
     },
     {
       "claim_id": "misere_4_3_N_first_wins",
@@ -1306,7 +1490,8 @@
       "lean_statement_sha256": "9c8a0e01fe14fb7e28e6729264830f010d29334ffbfdad5fb76c983a153c5c23",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_4_3_N_first_wins uses RunGameZ.pOnlyMisere_win to establish a first-player win in misère (4,3) at the empty position. The explicit list type fixes the deck as ℕ. See Challenge.lean line 300 and RunGameZ/CertGridD3.lean line 68."
     },
     {
       "claim_id": "misere_5_3_Z_first_wins",
@@ -1316,7 +1501,8 @@
       "lean_statement_sha256": "61aef9f142c888b2cc73437650eab3f0355e2a70552c203730b066fcc7c6a206",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_5_3_Z_first_wins uses RunGameZ.pOnlyMisere_win to establish a first-player win in misère (5,3) at the empty position. The explicit list type fixes the deck as ℤ. See Challenge.lean line 301 and RunGameZ/CertGridD3.lean line 92."
     },
     {
       "claim_id": "misere_5_3_N_first_wins",
@@ -1326,7 +1512,8 @@
       "lean_statement_sha256": "61aef9f142c888b2cc73437650eab3f0355e2a70552c203730b066fcc7c6a206",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_5_3_N_first_wins uses RunGameZ.pOnlyMisere_win to establish a first-player win in misère (5,3) at the empty position. The explicit list type fixes the deck as ℕ. See Challenge.lean line 302 and RunGameZ/CertGridD3.lean line 116."
     },
     {
       "claim_id": "misere_6_3_Z_first_wins",
@@ -1336,7 +1523,8 @@
       "lean_statement_sha256": "6a76b4fa54eed637faa028b49419e03c2c8d8a76a43d9683eb228e6eab6702bb",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_6_3_Z_first_wins uses RunGameZ.pOnlyMisere_win to establish a first-player win in misère (6,3) at the empty position. The explicit list type fixes the deck as ℤ. See Challenge.lean line 303 and RunGameZ/CertGridD3.lean line 144."
     },
     {
       "claim_id": "misere_6_3_N_first_wins",
@@ -1346,7 +1534,8 @@
       "lean_statement_sha256": "6a76b4fa54eed637faa028b49419e03c2c8d8a76a43d9683eb228e6eab6702bb",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_6_3_N_first_wins uses RunGameZ.pOnlyMisere_win to establish a first-player win in misère (6,3) at the empty position. The explicit list type fixes the deck as ℕ. See Challenge.lean line 304 and RunGameZ/CertGridD3.lean line 172."
     },
     {
       "claim_id": "misere_7_3_Z_first_wins",
@@ -1356,7 +1545,8 @@
       "lean_statement_sha256": "92243c844606185b352a6fdd0bf9028ce9ee1fe3b16bb6a4932b06da7c435d64",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_7_3_Z_first_wins uses RunGameZ.pOnlyMisere_win to establish a first-player win in misère (7,3) at the empty position. The explicit list type fixes the deck as ℤ. See Challenge.lean line 305 and RunGameZ/CertGridD3.lean line 208."
     },
     {
       "claim_id": "misere_7_3_N_first_wins",
@@ -1366,7 +1556,8 @@
       "lean_statement_sha256": "92243c844606185b352a6fdd0bf9028ce9ee1fe3b16bb6a4932b06da7c435d64",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_7_3_N_first_wins uses RunGameZ.pOnlyMisere_win to establish a first-player win in misère (7,3) at the empty position. The explicit list type fixes the deck as ℕ. See Challenge.lean line 306 and RunGameZ/CertGridD3.lean line 244."
     },
     {
       "claim_id": "misere_8_3_Z_first_wins",
@@ -1376,7 +1567,8 @@
       "lean_statement_sha256": "47a9072d637ee1069ac6b69b4d2a80e34b80fa04b502813cba0decf17c74031e",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_8_3_Z_first_wins uses RunGameZ.pOnlyMisere_win to establish a first-player win in misère (8,3) at the empty position. The explicit list type fixes the deck as ℤ. See Challenge.lean line 307 and RunGameZ/CertGridD3.lean line 284."
     },
     {
       "claim_id": "misere_8_3_N_first_wins",
@@ -1386,7 +1578,8 @@
       "lean_statement_sha256": "47a9072d637ee1069ac6b69b4d2a80e34b80fa04b502813cba0decf17c74031e",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_8_3_N_first_wins uses RunGameZ.pOnlyMisere_win to establish a first-player win in misère (8,3) at the empty position. The explicit list type fixes the deck as ℕ. See Challenge.lean line 308 and RunGameZ/CertGridD3.lean line 324."
     },
     {
       "claim_id": "misere_9_3_Z_first_wins",
@@ -1396,7 +1589,8 @@
       "lean_statement_sha256": "ff70bfb0b940c123396e36a15a8af491e54a01cda071af8a4659e912b9b5cfd0",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_9_3_Z_first_wins uses RunGameZ.pOnlyMisere_win to establish a first-player win in misère (9,3) at the empty position. The explicit list type fixes the deck as ℤ. See Challenge.lean line 309 and RunGameZ/CertGridD3.lean line 364."
     },
     {
       "claim_id": "misere_9_3_N_first_wins",
@@ -1406,7 +1600,8 @@
       "lean_statement_sha256": "ff70bfb0b940c123396e36a15a8af491e54a01cda071af8a4659e912b9b5cfd0",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_9_3_N_first_wins uses RunGameZ.pOnlyMisere_win to establish a first-player win in misère (9,3) at the empty position. The explicit list type fixes the deck as ℕ. See Challenge.lean line 310 and RunGameZ/CertGridD3.lean line 404."
     },
     {
       "claim_id": "misere_10_3_Z_first_wins",
@@ -1416,7 +1611,8 @@
       "lean_statement_sha256": "ea798c19e47c91af33ae859cc29c7aa256d459f6375627b65e91606dd6224218",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_10_3_Z_first_wins uses RunGameZ.pOnlyMisere_win to establish a first-player win in misère (10,3) at the empty position. The explicit list type fixes the deck as ℤ. See Challenge.lean line 311 and RunGameZ/CertGridD3.lean line 448."
     },
     {
       "claim_id": "misere_10_3_N_first_wins",
@@ -1426,7 +1622,8 @@
       "lean_statement_sha256": "ea798c19e47c91af33ae859cc29c7aa256d459f6375627b65e91606dd6224218",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_10_3_N_first_wins uses RunGameZ.pOnlyMisere_win to establish a first-player win in misère (10,3) at the empty position. The explicit list type fixes the deck as ℕ. See Challenge.lean line 312 and RunGameZ/CertGridD3.lean line 492."
     },
     {
       "claim_id": "normal_4_4_Z_first_wins",
@@ -1436,7 +1633,8 @@
       "lean_statement_sha256": "cdba28a55d6951885a0e7fd1aeee2609bccddfca666efb248c433774a3536306",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_4_4_Z_first_wins uses RunGameZ.normal_iff_misere_nil to establish a first-player win in normal (4,4) at the empty position. The explicit list type fixes the deck as ℤ. See Challenge.lean line 313 and RunGameZ/CertGridD3.lean line 496."
     },
     {
       "claim_id": "normal_5_4_Z_first_wins",
@@ -1446,7 +1644,8 @@
       "lean_statement_sha256": "f5d6278ce32b376ce565c7052ca6cab14d20397ff9abe482b9bd10342f58b497",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_5_4_Z_first_wins uses RunGameZ.normal_iff_misere_nil to establish a first-player win in normal (5,4) at the empty position. The explicit list type fixes the deck as ℤ. See Challenge.lean line 314 and RunGameZ/CertGridD3.lean line 500."
     },
     {
       "claim_id": "normal_6_4_Z_first_wins",
@@ -1456,7 +1655,8 @@
       "lean_statement_sha256": "1f323fa18e38ccc5f36f943201d5394caa569a53fbf64af50ef0dbed5e7ee0df",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_6_4_Z_first_wins uses RunGameZ.normal_iff_misere_nil to establish a first-player win in normal (6,4) at the empty position. The explicit list type fixes the deck as ℤ. See Challenge.lean line 315 and RunGameZ/CertGridD3.lean line 504."
     },
     {
       "claim_id": "normal_7_4_Z_first_wins",
@@ -1466,7 +1666,8 @@
       "lean_statement_sha256": "5212330f1ecc6ec9a6abf83f1aa92e1e0a440942e8c6c72a10ff09451a43351c",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_7_4_Z_first_wins uses RunGameZ.normal_iff_misere_nil to establish a first-player win in normal (7,4) at the empty position. The explicit list type fixes the deck as ℤ. See Challenge.lean line 316 and RunGameZ/CertGridD3.lean line 508."
     },
     {
       "claim_id": "normal_8_4_Z_first_wins",
@@ -1476,7 +1677,8 @@
       "lean_statement_sha256": "5e7a03e81e2be9105ad888fc3f15f7d49e3d82a9a7fd3f79fd2d8b05a717f22c",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_8_4_Z_first_wins uses RunGameZ.normal_iff_misere_nil to establish a first-player win in normal (8,4) at the empty position. The explicit list type fixes the deck as ℤ. See Challenge.lean line 317 and RunGameZ/CertGridD3.lean line 512."
     },
     {
       "claim_id": "normal_3_3_N_first_wins",
@@ -1486,7 +1688,8 @@
       "lean_statement_sha256": "0115271d687c1b6a579ab1790104b26f2c974c74cf739593573c08776d908bf8",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_3_3_N_first_wins uses RunGameZ.pOnlyHalfN_win to establish a first-player win in normal (3,3) at the empty position. The explicit list type fixes the deck as ℕ. See Challenge.lean line 318 and RunGameZ/CertGridNormD3N.lean line 24."
     },
     {
       "claim_id": "normal_4_3_N_second_wins",
@@ -1496,7 +1699,8 @@
       "lean_statement_sha256": "21eac13415da6e74986852b3ba49455080631711e1faab18e4caac4efcbd12f5",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_4_3_N_second_wins uses RunGameZ.pOnlyHalfN_loss to establish a loss for the first player in normal (4,3) at the empty position. The explicit list type fixes the deck as ℕ. See Challenge.lean line 319 and RunGameZ/CertGridNormD3N.lean line 43."
     },
     {
       "claim_id": "normal_6_3_N_second_wins",
@@ -1506,7 +1710,8 @@
       "lean_statement_sha256": "9a5fc6841844f82a8449d2bf197b9c18a95acf717b2cb443b378545a925463ec",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_6_3_N_second_wins uses RunGameZ.pOnlyHalfN_loss to establish a loss for the first player in normal (6,3) at the empty position. The explicit list type fixes the deck as ℕ. See Challenge.lean line 320 and RunGameZ/CertGridNormD3N.lean line 110."
     },
     {
       "claim_id": "normal_8_3_N_second_wins",
@@ -1516,7 +1721,8 @@
       "lean_statement_sha256": "7afce1115582cb08ea6ba6d3b192fd01a804bcf4b3cd652f9620774c84556961",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_8_3_N_second_wins uses RunGameZ.pOnlyHalfN_loss to establish a loss for the first player in normal (8,3) at the empty position. The explicit list type fixes the deck as ℕ. See Challenge.lean line 321 and RunGameZ/CertGridNormD3N.lean line 465."
     },
     {
       "claim_id": "normal_5_3_N_first_wins",
@@ -1526,7 +1732,8 @@
       "lean_statement_sha256": "d14a89ea81c6f829cc40da83dbf35cb999b7b4e73d7069942561be3f74f79d2c",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_5_3_N_first_wins uses RunGameZ.nat_normal_lift to establish a first-player win in normal (5,3) at the empty position. The explicit list type fixes the deck as ℕ. See Challenge.lean line 322 and RunGameZ/CertGridNormD3N.lean line 469."
     },
     {
       "claim_id": "normal_7_3_N_first_wins",
@@ -1536,7 +1743,8 @@
       "lean_statement_sha256": "393fa55d51a39dd98e9c3aabb2d405493be73fe045d15333319906714d88b5e5",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_7_3_N_first_wins uses RunGameZ.nat_normal_lift to establish a first-player win in normal (7,3) at the empty position. The explicit list type fixes the deck as ℕ. See Challenge.lean line 323 and RunGameZ/CertGridNormD3N.lean line 472."
     },
     {
       "claim_id": "normal_9_3_N_first_wins",
@@ -1546,7 +1754,8 @@
       "lean_statement_sha256": "93b2a435427301aa38c41bd54a2307c6fd4d51e0c3b045f3951bb09be48a7dd3",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_9_3_N_first_wins uses RunGameZ.nat_normal_lift to establish a first-player win in normal (9,3) at the empty position. The explicit list type fixes the deck as ℕ. See Challenge.lean line 324 and RunGameZ/CertGridNormD3N.lean line 475."
     },
     {
       "claim_id": "misere_4_4_Z_first_wins",
@@ -1556,7 +1765,8 @@
       "lean_statement_sha256": "584bbfb6309d0ccc7d380b2930fe33157b9a7e8b487295948458f4422b377c1a",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_4_4_Z_first_wins uses RunGameZ.pOnlyMisere_win to establish a first-player win in misère (4,4) at the empty position. The explicit list type fixes the deck as ℤ. See Challenge.lean line 325 and RunGameZ/CertGridSmallD4D5.lean line 40."
     },
     {
       "claim_id": "misere_4_4_N_first_wins",
@@ -1566,7 +1776,8 @@
       "lean_statement_sha256": "584bbfb6309d0ccc7d380b2930fe33157b9a7e8b487295948458f4422b377c1a",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_4_4_N_first_wins uses RunGameZ.pOnlyMisere_win to establish a first-player win in misère (4,4) at the empty position. The explicit list type fixes the deck as ℕ. See Challenge.lean line 326 and RunGameZ/CertGridSmallD4D5.lean line 80."
     },
     {
       "claim_id": "normal_5_5_Z_first_wins",
@@ -1576,7 +1787,8 @@
       "lean_statement_sha256": "2a1ddc4c0054501e9a92ff910e81ac3ec36e43e7cd11d1fe1b72f9cd9bef369e",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_5_5_Z_first_wins uses RunGameZ.normal_iff_misere_nil to establish a first-player win in normal (5,5) at the empty position. The explicit list type fixes the deck as ℤ. See Challenge.lean line 327 and RunGameZ/CertGridSmallD4D5.lean line 84."
     },
     {
       "claim_id": "normal_4_4_N_first_wins",
@@ -1586,7 +1798,8 @@
       "lean_statement_sha256": "cdba28a55d6951885a0e7fd1aeee2609bccddfca666efb248c433774a3536306",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_4_4_N_first_wins uses RunGameZ.pOnlyHalfN_win to establish a first-player win in normal (4,4) at the empty position. The explicit list type fixes the deck as ℕ. See Challenge.lean line 328 and RunGameZ/CertGridSmallD4D5.lean line 104."
     },
     {
       "claim_id": "normal_5_4_N_first_wins",
@@ -1596,7 +1809,8 @@
       "lean_statement_sha256": "f5d6278ce32b376ce565c7052ca6cab14d20397ff9abe482b9bd10342f58b497",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_5_4_N_first_wins uses RunGameZ.pOnlyHalfN_win to establish a first-player win in normal (5,4) at the empty position. The explicit list type fixes the deck as ℕ. See Challenge.lean line 329 and RunGameZ/CertGridSmallD4D5.lean line 144."
     },
     {
       "claim_id": "normal_6_4_N_first_wins",
@@ -1606,7 +1820,8 @@
       "lean_statement_sha256": "1f323fa18e38ccc5f36f943201d5394caa569a53fbf64af50ef0dbed5e7ee0df",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_6_4_N_first_wins uses RunGameZ.pOnlyHalfN_win to establish a first-player win in normal (6,4) at the empty position. The explicit list type fixes the deck as ℕ. See Challenge.lean line 330 and RunGameZ/CertGridSmallD4D5.lean line 408."
     },
     {
       "claim_id": "normal_5_5_N_first_wins",
@@ -1616,7 +1831,8 @@
       "lean_statement_sha256": "2a1ddc4c0054501e9a92ff910e81ac3ec36e43e7cd11d1fe1b72f9cd9bef369e",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_5_5_N_first_wins uses RunGameZ.pOnlyHalfN_win to establish a first-player win in normal (5,5) at the empty position. The explicit list type fixes the deck as ℕ. See Challenge.lean line 331 and RunGameZ/CertGridSmallD4D5.lean line 484."
     },
     {
       "claim_id": "normal_7_4_N_first_wins",
@@ -1626,7 +1842,8 @@
       "lean_statement_sha256": "5212330f1ecc6ec9a6abf83f1aa92e1e0a440942e8c6c72a10ff09451a43351c",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_7_4_N_first_wins uses RunGameZ.pOnlyHalfN_win to establish a first-player win in normal (7,4) at the empty position. The explicit list type fixes the deck as ℕ. See Challenge.lean line 332 and RunGameZ/CertNormal74N.lean line 25."
     },
     {
       "claim_id": "normal_8_4_N_first_wins",
@@ -1636,7 +1853,8 @@
       "lean_statement_sha256": "5e7a03e81e2be9105ad888fc3f15f7d49e3d82a9a7fd3f79fd2d8b05a717f22c",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_8_4_N_first_wins uses RunGameZ.pOnlyHalfN_win to establish a first-player win in normal (8,4) at the empty position. The explicit list type fixes the deck as ℕ. See Challenge.lean line 333 and RunGameZ/CertNormal84N.lean line 29."
     },
     {
       "claim_id": "normal_10_3_N_second_wins",
@@ -1646,7 +1864,8 @@
       "lean_statement_sha256": "67ed295131005a88b4e982daf3ebacd3b77cd7fe8b19da29f121c0ba7a9dd4bf",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.normal_10_3_N_second_wins uses RunGameZ.pOnlyHalfN_loss to establish a loss for the first player in normal (10,3) at the empty position. The explicit list type fixes the deck as ℕ. See Challenge.lean line 334 and RunGameZ/CertNormal103N.lean line 28."
     },
     {
       "claim_id": "misere_5_5_Z_first_wins",
@@ -1656,7 +1875,8 @@
       "lean_statement_sha256": "270683e9b119b85f8a1094fd81675097d0b2117759d1789190da6854c7287711",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_5_5_Z_first_wins uses RunGameZ.pOnlyMisere_win to establish a first-player win in misère (5,5) at the empty position. The explicit list type fixes the deck as ℤ. See Challenge.lean line 335 and RunGameZ/CertMisere55Z.lean line 25."
     },
     {
       "claim_id": "misere_5_5_N_first_wins",
@@ -1666,7 +1886,8 @@
       "lean_statement_sha256": "270683e9b119b85f8a1094fd81675097d0b2117759d1789190da6854c7287711",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_5_5_N_first_wins uses RunGameZ.pOnlyMisere_win to establish a first-player win in misère (5,5) at the empty position. The explicit list type fixes the deck as ℕ. See Challenge.lean line 336 and RunGameZ/CertMisere55N.lean line 25."
     },
     {
       "claim_id": "misere_7_4_Z_first_wins",
@@ -1676,7 +1897,8 @@
       "lean_statement_sha256": "8665f13ab2bcbb013eda78ce6d031be3a44fd39775f2c5d0ab1e2aff30e3f619",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_7_4_Z_first_wins uses RunGameZ.pOnlyMisere_win to establish a first-player win in misère (7,4) at the empty position. The explicit list type fixes the deck as ℤ. See Challenge.lean line 337 and RunGameZ/CertMisere74Z.lean line 35."
     },
     {
       "claim_id": "misere_8_4_Z_first_wins",
@@ -1686,7 +1908,8 @@
       "lean_statement_sha256": "b94630d245e1cf9c540b5d85469e75f600d2b2da8cdedeeb5e730428ed7ccdcf",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_8_4_Z_first_wins uses RunGameZ.pOnlyMisere_win to establish a first-player win in misère (8,4) at the empty position. The explicit list type fixes the deck as ℤ. See Challenge.lean line 338 and RunGameZ/CertMisere84Z.lean line 51."
     },
     {
       "claim_id": "misere_8_4_Z_no_winning_reply",
@@ -1696,7 +1919,9 @@
       "lean_statement_sha256": "460a0b47e94e4402271bc2e3d5145b7f5100603fa4f00ffed5e0485ec81df080",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.misere_8_4_Z_no_winning_reply_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.misere_8_4_Z_no_winning_reply_nonvacuous",
+      "justification": "RunGameZ.misere_8_4_Z_no_winning_reply covers every nonzero integer x at (8,4). A win after [0,x] belongs to the first player, so no reply wins for the second. See Challenge.lean line 339 and RunGameZ/CertMisere84Z.lean line 55."
     },
     {
       "claim_id": "misere_7_4_N_first_wins",
@@ -1706,7 +1931,8 @@
       "lean_statement_sha256": "8665f13ab2bcbb013eda78ce6d031be3a44fd39775f2c5d0ab1e2aff30e3f619",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_7_4_N_first_wins uses RunGameZ.pOnlyMisere_win to establish a first-player win in misère (7,4) at the empty position. The explicit list type fixes the deck as ℕ. See Challenge.lean line 341 and RunGameZ/CertMisere74N.lean line 51."
     },
     {
       "claim_id": "misere_4_4_Z_no_winning_reply",
@@ -1716,7 +1942,9 @@
       "lean_statement_sha256": "bf28b9d9070de09798806065bf0ab527074145933606b62360e18968ece8aaca",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.misere_4_4_Z_no_winning_reply_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.misere_4_4_Z_no_winning_reply_nonvacuous",
+      "justification": "RunGameZ.misere_4_4_Z_no_winning_reply gives a win for the player to move after [0,x] at (4,4) for every integer x other than zero. See Challenge.lean line 342 and RunGameZ/CertSecondMoves54.lean line 17."
     },
     {
       "claim_id": "misere_5_4_Z_winning_replies",
@@ -1726,7 +1954,9 @@
       "lean_statement_sha256": "0316b7d0a0651614b7e6b955b5069d0d9f320df1dc54c6fc68a3a2b867db6629",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.misere_5_4_Z_winning_replies_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.misere_5_4_Z_winning_replies_nonvacuous",
+      "justification": "RunGameZ.misere_5_4_Z_winning_replies gives loss after [0,x] at (5,4) for −4 through −1 and 1 through 3, and win for every other nonzero integer. See Challenge.lean line 344 and RunGameZ/CertSecondMoves54.lean line 298."
     },
     {
       "claim_id": "misere_7_4_Z_no_winning_reply",
@@ -1736,7 +1966,9 @@
       "lean_statement_sha256": "5cd39cd3bb8c0758e1f3b37e487dd324b16948b1b3b2263ee128f4a486aa47d7",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.misere_7_4_Z_no_winning_reply_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.misere_7_4_Z_no_winning_reply_nonvacuous",
+      "justification": "RunGameZ.misere_7_4_Z_no_winning_reply leaves the first player winning at (7,4) after every legal reply to zero, with no bound on the integer reply. See Challenge.lean line 347 and RunGameZ/CertSecondMoves64.lean line 29."
     },
     {
       "claim_id": "misere_6_4_Z_winning_replies",
@@ -1746,7 +1978,9 @@
       "lean_statement_sha256": "cc36f3f38b8b196b979d436d3113d12e8b192374ef0614319f9f32608a4040c2",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.misere_6_4_Z_winning_replies_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.misere_6_4_Z_winning_replies_nonvacuous",
+      "justification": "RunGameZ.misere_6_4_Z_winning_replies includes both endpoints −6 and 6 in the losing tails at (6,4) and gives wins in the remaining nonzero interval. See Challenge.lean line 349 and RunGameZ/CertSecondMoves64.lean line 47."
     },
     {
       "claim_id": "misere_5_4_fin_ge_34",
@@ -1756,7 +1990,9 @@
       "lean_statement_sha256": "c6d63236c65c2583d894ec24606f464ed557af0e4643a27ea4fd8c2f84266d69",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.misere_5_4_fin_ge_34_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.misere_5_4_fin_ge_34_nonvacuous",
+      "justification": "RunGameZ.misere_5_4_fin_ge_34 binds n to the size of the finite deck. RunGameZ.matches_nil_fin_ge gives the same initial capped state for every n ≥ 34 at (5,4). See Challenge.lean line 352 and RunGameZ/CertFiniteDecks.lean line 172."
     },
     {
       "claim_id": "misere_6_4_fin_ge_55",
@@ -1766,7 +2002,9 @@
       "lean_statement_sha256": "284d569820e16b957196ac375f6bec9c828ff775a79845f9ba90c5dbf0d52267",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.misere_6_4_fin_ge_55_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.misere_6_4_fin_ge_55_nonvacuous",
+      "justification": "RunGameZ.misere_6_4_fin_ge_55 proves the empty misère (6,4) win on Fin n from n = 55 inclusive using the saturated initial state from RunGameZ.matches_nil_fin_ge. See Challenge.lean line 354 and RunGameZ/CertFiniteDecks.lean line 441."
     },
     {
       "claim_id": "all_4_headline_theorems_complete",
@@ -1776,7 +2014,8 @@
       "lean_statement_sha256": "14f245aa6df3db0778dff983606e642da538bb5809a726f63999c3dbb366bde0",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.all_4_headline_theorems_complete conjoins the four headline statements with their repetitions. In particular the normal (6,5) pair over ℚ and ℤ is followed by the triple that includes ℕ. See Challenge.lean line 356 and RunGameZ/MaxLean.lean line 56."
     },
     {
       "claim_id": "prop_grid_misere_d3_complete",
@@ -1786,7 +2025,8 @@
       "lean_statement_sha256": "0aa8ab9886a278ecf0bca9f6974c9ce4070782e8a51576b9b5be3feef78e001c",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.prop_grid_misere_d3_complete exhibits a misère win for each a from 3 to 10 at d = 3 on each of ℚ, ℕ and ℤ. See Challenge.lean line 362 and RunGameZ/MaxLean.lean line 67."
     },
     {
       "claim_id": "prop_grid_normal_d3_complete",
@@ -1796,7 +2036,8 @@
       "lean_statement_sha256": "12ae1b59ce163953e97274c460d284f79576f70362e53cf2b603cbb712771676",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.prop_grid_normal_d3_complete lists the three decks for each a from 3 through 10 at d = 3, with normal wins at odd a and losses at even a. See Challenge.lean line 371 and RunGameZ/MaxLean.lean line 87."
     },
     {
       "claim_id": "prop_grid_normal_d4_complete",
@@ -1806,7 +2047,8 @@
       "lean_statement_sha256": "a3a9975c2f1cf4cb832b3a65a5dbaa7b8a32357d12e3a968ab29d994f190181c",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.prop_grid_normal_d4_complete supplies normal wins on ℚ, ℕ and ℤ for each of the five values of a from 4 through 8 with d = 4. See Challenge.lean line 380 and RunGameZ/MaxLean.lean line 107."
     },
     {
       "claim_id": "prop_grid_normal_d5_complete",
@@ -1816,7 +2058,8 @@
       "lean_statement_sha256": "c6f3a073e711c084fbb85dcf595f28c460962971c73d4858c8d50c8e3dd27827",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.prop_grid_normal_d5_complete gives the normal outcomes NNN, NPP and NNP for a = 5, 6 and 7 at d = 5, in ℚ, ℕ, ℤ order. See Challenge.lean line 386 and RunGameZ/MaxLean.lean line 121."
     },
     {
       "claim_id": "prop_grid_misere_d4_d5_proved",
@@ -1826,7 +2069,8 @@
       "lean_statement_sha256": "472c1ffe8ebaf787cfca5338b32b8a0413cbb1a08eebc0b47ae3f48fdeba939b",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.prop_grid_misere_d4_d5_proved lists the d = 4 misère rows as eight wins on ℚ, NPPNN on ℤ and NPNN on ℕ starting at a = 4. At d = 5 it includes three wins for a = 5 and the rational win for a = 6. See Challenge.lean line 390 and RunGameZ/MaxLean.lean line 133."
     },
     {
       "claim_id": "prop_second_moves_Z_4_to_8",
@@ -1836,7 +2080,9 @@
       "lean_statement_sha256": "c764f7c2a18e650f5058f789256331e1645d4582681a9ed92473add2d5ca0278",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.prop_second_moves_Z_4_to_8_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.prop_second_moves_Z_4_to_8_nonvacuous",
+      "justification": "RunGameZ.prop_second_moves_Z_4_to_8 covers x ≠ 0 on ℤ. At a = 4, 7, 8 all positions are wins. At 5 and 6 the two complementary tests give losses on the stated near set and inclusive tails respectively. See Challenge.lean line 401 and RunGameZ/MaxLean.lean line 158."
     },
     {
       "claim_id": "prop_finite_decks_misere_54_64",
@@ -1846,7 +2092,8 @@
       "lean_statement_sha256": "c0b06a3d2ab4c687707e74fbb4bc34b0d94cbd4f03a5f36e520f9c592a87bfbd",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.prop_finite_decks_misere_54_64 uses distinct universal quantifiers for Fin n in the two misère wins. The lower bounds 34 and 55 both include equality. See Challenge.lean line 409 and RunGameZ/MaxLean.lean line 176."
     },
     {
       "claim_id": "prop_grid_finite_lean_core",
@@ -1856,7 +2103,8 @@
       "lean_statement_sha256": "912a90c6248a3f8fc3227df8780b801c46508fae6e70bb9429685b13e25999ee",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.prop_grid_finite_lean_core combines the 93 listed outcomes with replies for a = 4 through 8 and the two finite misère bounds. The last grid group has precisely the 21 outcomes in RunGameZ.prop_grid_misere_d4_d5_proved. See Challenge.lean line 412 and RunGameZ/PaperDraft2.lean line 47."
     },
     {
       "claim_id": "cap1_dead",
@@ -1866,7 +2114,9 @@
       "lean_statement_sha256": "82bef93d6a173fffd22d2d17c6303089f3c93c27ffa06ec138de48004318fab4",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.cap1_dead_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.cap1_dead_nonvacuous",
+      "justification": "RunGameZ.cap1_dead identifies the fallback value of RunGameZ.cap1 as one whenever either strict inequality fails. See Challenge.lean line 463 and RunGameZ/NormalBase1.lean line 57."
     },
     {
       "claim_id": "cap1_eq_two_mul_cap_add_one",
@@ -1876,7 +2126,8 @@
       "lean_statement_sha256": "ea993790690ddb90e710c4ffb0e85ac0c3fa4ec72bb447d0d333d26358cc849d",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.cap1_eq_two_mul_cap_add_one_nonvacuous"
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.cap1_eq_two_mul_cap_add_one equates RunGameZ.cap1 with twice RunGameZ.cap plus one for all inputs, including failed guards. See Challenge.lean line 464 and RunGameZ/NormalBase1.lean line 60."
     },
     {
       "claim_id": "cap1_pos",
@@ -1886,7 +2137,8 @@
       "lean_statement_sha256": "52557d30055de5375096bca2a5573e11719a5132f133acd3958329606bbb159c",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.cap1_pos_nonvacuous"
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.cap1_pos bounds RunGameZ.cap1 below by one on every quadruple of natural numbers. See Challenge.lean line 466 and RunGameZ/NormalBase1.lean line 68."
     },
     {
       "claim_id": "cap1_recurrence",
@@ -1896,7 +2148,9 @@
       "lean_statement_sha256": "693eb265fba40e2bb4bb5f88358f53b7dbbb28acd3e3372e1e023dca684c367c",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.cap1_recurrence_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.cap1_recurrence_nonvacuous",
+      "justification": "RunGameZ.cap1_recurrence adds exactly one to the two successor values of RunGameZ.cap1 when both strict inequalities hold. See Challenge.lean line 467 and RunGameZ/NormalBase1.lean line 74."
     },
     {
       "claim_id": "cap1_anti_left",
@@ -1906,7 +2160,8 @@
       "lean_statement_sha256": "b83bf9811926a8a681a82afe3c70d88f9e03ceb7c884ae2c44827f7bbfbe8b3b",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.cap1_anti_left_nonvacuous"
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.cap1_anti_left gives a weak decrease of RunGameZ.cap1 after increasing f by one, without a positivity premise. See Challenge.lean line 469 and RunGameZ/NormalBase1.lean line 80."
     },
     {
       "claim_id": "cap1_anti_right",
@@ -1916,7 +2171,8 @@
       "lean_statement_sha256": "63e18888f01d7ad78795a813399364a840fce0002f2fdfff64468e83f5ec7414",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.cap1_anti_right_nonvacuous"
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.cap1_anti_right gives a weak decrease of RunGameZ.cap1 after increasing g by one, including the boundary. See Challenge.lean line 470 and RunGameZ/NormalBase1.lean line 85."
     },
     {
       "claim_id": "cap1_anti",
@@ -1926,7 +2182,9 @@
       "lean_statement_sha256": "7ed6c3cf782f062c64e9711f5638def679546cc2f860cc5bdce0eaef13ff99c4",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.cap1_anti_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.cap1_anti_nonvacuous",
+      "justification": "RunGameZ.cap1_anti uses both componentwise inequalities to compare RunGameZ.cap1 in the reverse order for the same two targets. See Challenge.lean line 471 and RunGameZ/NormalBase1.lean line 90."
     },
     {
       "claim_id": "cap1_ge_erdos_szekeres",
@@ -1936,7 +2194,9 @@
       "lean_statement_sha256": "8dc46f371518747fdaac34eba3b2ad3796980ad1060df4155ccb2c201b5dceac",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.cap1_ge_erdos_szekeres_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.cap1_ge_erdos_szekeres_nonvacuous",
+      "justification": "RunGameZ.cap1_ge_erdos_szekeres uses the weak bound on the product plus one for positive targets. Equality holds when either target is one. See Challenge.lean line 473 and RunGameZ/NormalBase1.lean line 127."
     },
     {
       "claim_id": "cap1_6_5_zero_zero",
@@ -1946,7 +2206,8 @@
       "lean_statement_sha256": "8c43615721ae1ef718aece37b23bad5d98a9c6f097bb7d4f725b4edeca396574",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.cap1_6_5_zero_zero evaluates RunGameZ.cap1 at (6,5,0,0) as twice 126 minus one, giving 251. See Challenge.lean line 475 and RunGameZ/NormalBase1.lean line 139."
     },
     {
       "claim_id": "normal_fintype_determinacy",
@@ -1956,7 +2217,9 @@
       "lean_statement_sha256": "88c44a87abd3005f1e473ab6f33e205a89347f42127cc2b268f9abfd97f75fd3",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.normal_fintype_determinacy_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.normal_fintype_determinacy_nonvacuous",
+      "justification": "RunGameZ.normal_fintype_determinacy covers an arbitrary finite linear order at or above the stated size. Both positive targets, distinctness and nonterminality occur in the normal determinacy statement. See Challenge.lean line 477 and RunGameZ/NormalBase1.lean line 156."
     },
     {
       "claim_id": "normal_fin_determinacy",
@@ -1966,7 +2229,9 @@
       "lean_statement_sha256": "1d6bef4de4c5671e3df0cdd31683f15b09afa5ce31fc9c101329cb2c6d2168ff",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.normal_fin_determinacy_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.normal_fin_determinacy_nonvacuous",
+      "justification": "RunGameZ.normal_fin_determinacy sets the deck to Fin n and keeps positivity, the inclusive cardinality threshold and both row hypotheses for the normal disjunction. See Challenge.lean line 482 and RunGameZ/NormalBase1.lean line 201."
     },
     {
       "claim_id": "normal_fin_nil_determinacy",
@@ -1976,7 +2241,9 @@
       "lean_statement_sha256": "72f028c346c158414f4b06e0879dafd704cb1c55d31bbb2fa723dc772d43c5e9",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.normal_fin_nil_determinacy_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.normal_fin_nil_determinacy_nonvacuous",
+      "justification": "RunGameZ.normal_fin_nil_determinacy gives either normal outcome from the empty list on Fin n for positive targets and the inclusive product-plus-one size bound. See Challenge.lean line 486 and RunGameZ/NormalBase1.lean line 208."
     },
     {
       "claim_id": "normalLoss_fin_iff_not_normalWin",
@@ -1986,7 +2253,9 @@
       "lean_statement_sha256": "e1474c3c14e7f47b8455412931ba6b26de90ed2003dc9dc86eec88df9dcbd728",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.normalLoss_fin_iff_not_normalWin_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.normalLoss_fin_iff_not_normalWin_nonvacuous",
+      "justification": "RunGameZ.normalLoss_fin_iff_not_normalWin makes loss equivalent to failure of a normal win on Fin n with the stated size, positivity, distinctness and nonterminality assumptions. See Challenge.lean line 489 and RunGameZ/NormalBase1.lean line 213."
     },
     {
       "claim_id": "normal_fin_ge_cap1_equiv",
@@ -1996,7 +2265,9 @@
       "lean_statement_sha256": "33ae4a6d1e6ef45d01c1c2e23ec48bcfe53a4b1ea3e074bcbbd8f0195eadf410",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.normal_fin_ge_cap1_equiv_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.normal_fin_ge_cap1_equiv_nonvacuous",
+      "justification": "RunGameZ.normal_fin_ge_cap1_equiv compares Fin n with Fin m for both wins and losses at the empty list. Both sizes independently meet the root bound of RunGameZ.cap1 for a,d ≥ 1. See Challenge.lean line 494 and RunGameZ/NormalBase1.lean line 721."
     },
     {
       "claim_id": "normal_fin_ge_cap1_iff",
@@ -2006,7 +2277,9 @@
       "lean_statement_sha256": "9e8f75fb4677cc337f1e3928c88713de6de083af9f4826fee47c9cf933067252",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.normal_fin_ge_cap1_iff_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.normal_fin_ge_cap1_iff_nonvacuous",
+      "justification": "RunGameZ.normal_fin_ge_cap1_iff uses Fin n on the left and the finite deck of size RunGameZ.cap1 a d 0 0 on the right for both equivalences, allowing n equal to the bound. See Challenge.lean line 498 and RunGameZ/NormalBase1.lean line 730."
     },
     {
       "claim_id": "normal_6_5_fin_ge_251_iff",
@@ -2016,7 +2289,9 @@
       "lean_statement_sha256": "0f2f4e1079284798862c4a99958eb8dbb8c9d500cfbafb5f4a8ad581d33aa232",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.normal_6_5_fin_ge_251_iff_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.normal_6_5_fin_ge_251_iff_nonvacuous",
+      "justification": "RunGameZ.normal_6_5_fin_ge_251_iff compares Fin n with Fin 251 for both normal predicates at (6,5) from the empty position, for every n ≥ 251. See Challenge.lean line 501 and RunGameZ/NormalBase1.lean line 737."
     },
     {
       "claim_id": "capSF_dead",
@@ -2026,7 +2301,9 @@
       "lean_statement_sha256": "507e9da47a9e41fae49887b4669be53a624e1def1b5633c097024f63b33c60f0",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.capSF_dead_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.capSF_dead_nonvacuous",
+      "justification": "RunGameZ.capSF_dead returns zero for RunGameZ.capSF whenever the conjunction of the two live inequalities fails. See Challenge.lean line 511 and RunGameZ/SharpFinKernel.lean line 58."
     },
     {
       "claim_id": "capSF_corner",
@@ -2036,7 +2313,9 @@
       "lean_statement_sha256": "334bde69d00be41ae74d60adb7b805d5d2f0ece1efb0f52fddc4199ff7ab762f",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.capSF_corner_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.capSF_corner_nonvacuous",
+      "justification": "RunGameZ.capSF_corner sets RunGameZ.capSF to zero at the joint corner defined by f + 2 = a and g + 2 = d. See Challenge.lean line 512 and RunGameZ/SharpFinKernel.lean line 61."
     },
     {
       "claim_id": "capSF_pos_iff",
@@ -2046,7 +2325,8 @@
       "lean_statement_sha256": "15aadaa90a4950538553c82bf4f7d72b2fc43aec87b4678032392f2000c9d5ae",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.capSF_pos_iff_nonvacuous"
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.capSF_pos_iff characterizes positivity of RunGameZ.capSF by both live inequalities together with exclusion of the joint corner. See Challenge.lean line 513 and RunGameZ/SharpFinKernel.lean line 155."
     },
     {
       "claim_id": "capSF_recurrence",
@@ -2056,7 +2336,9 @@
       "lean_statement_sha256": "b5d283b1f76a4dccaf19b8d0eff38fdf1d5fe623373b597acfa67b0d39b27640",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.capSF_recurrence_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.capSF_recurrence_nonvacuous",
+      "justification": "RunGameZ.capSF_recurrence requires positivity of RunGameZ.capSF before equating its value with the two successor values plus one. The zero corner is excluded. See Challenge.lean line 515 and RunGameZ/SharpFinKernel.lean line 173."
     },
     {
       "claim_id": "capSF_anti",
@@ -2066,7 +2348,9 @@
       "lean_statement_sha256": "f73c35b73e780304e97ac9bb5009d69f7254c527be55fef54ea9db1bd0e77a58",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.capSF_anti_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.capSF_anti_nonvacuous",
+      "justification": "RunGameZ.capSF_anti orders RunGameZ.capSF in reverse under weak growth of both coordinates, with no restriction to positive values. See Challenge.lean line 517 and RunGameZ/SharpFinKernel.lean line 206."
     },
     {
       "claim_id": "capSF_6_5_zero_zero",
@@ -2076,7 +2360,8 @@
       "lean_statement_sha256": "fe4c233be148624a39c327cc0d8fe7c5443292f1aea3b85b89b9861e4f31a731",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.capSF_6_5_zero_zero evaluates RunGameZ.capSF at (6,5,0,0) as 126 minus 35 minus one, giving 90. See Challenge.lean line 519 and RunGameZ/SharpFinKernel.lean line 226."
     },
     {
       "claim_id": "normal_6_5_fin_ge_90",
@@ -2086,7 +2371,9 @@
       "lean_statement_sha256": "0bd3646e59a7cabe95272c54a31b1db8263f56f43fcef31f5ed32e745f745545",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.normal_6_5_fin_ge_90_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.normal_6_5_fin_ge_90_nonvacuous",
+      "justification": "RunGameZ.normal_6_5_fin_ge_90 gives the empty normal (6,5) win on Fin n starting at 90. The proof uses RunGameZ.pOnlySF_win with the sharp initial bound. See Challenge.lean line 521 and RunGameZ/CertNormal65Fin.lean line 43."
     },
     {
       "claim_id": "normal_6_5_fin_ge_251",
@@ -2096,7 +2383,9 @@
       "lean_statement_sha256": "78b833f6c60f39812a832a9fa29829ff8bb0c88a036cb04613870b1ff87c976e",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.normal_6_5_fin_ge_251_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.normal_6_5_fin_ge_251_nonvacuous",
+      "justification": "RunGameZ.normal_6_5_fin_ge_251 specializes RunGameZ.normal_6_5_fin_ge_90 to every n ≥ 251, retaining the normal win on Fin n. See Challenge.lean line 523 and RunGameZ/CertNormal65Fin.lean line 53."
     },
     {
       "claim_id": "prop_finite_decks_complete",
@@ -2106,7 +2395,8 @@
       "lean_statement_sha256": "f0202c9d5e4ac505fbbf06f1e917f739c0fa0d5db78de378815899f91435cc0d",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.prop_finite_decks_complete conjoins independent universal results on Fin n for the two misère pairs at 34 and 55 and normal (6,5) at 90 and 251. Each lower bound is inclusive. See Challenge.lean line 525 and RunGameZ/CertNormal65Fin.lean line 59."
     },
     {
       "claim_id": "misere3_iff_misere_of_card_ge",
@@ -2116,7 +2406,9 @@
       "lean_statement_sha256": "f5645728086cb0efe4919f09806de245dc2091a3669685e7af5f60d3f6f1d92c",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.misere3_iff_misere_of_card_ge_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.misere3_iff_misere_of_card_ge_nonvacuous",
+      "justification": "RunGameZ.misere3_iff_misere_of_card_ge gives both misère equivalences for positive targets on finite orders meeting the inclusive size bound. The quoted claim explicitly requires a duplicate-free nonterminal row. See Challenge.lean line 548 and RunGameZ/FiniteTable3Val.lean line 72."
     },
     {
       "claim_id": "misere_8_4_N_first_wins",
@@ -2126,7 +2418,8 @@
       "lean_statement_sha256": "b94630d245e1cf9c540b5d85469e75f600d2b2da8cdedeeb5e730428ed7ccdcf",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_8_4_N_first_wins uses RunGameZ.pOnlyMisereF_win to establish a first-player win in misère (8,4) at the empty position. The explicit list type fixes the deck as ℕ. See Challenge.lean line 553 and RunGameZ/CertMisere84N.lean line 52."
     },
     {
       "claim_id": "misere_6_5_Z_first_wins",
@@ -2136,7 +2429,8 @@
       "lean_statement_sha256": "261f18e07a8b800a0585aac40a328b29c78a6c33ee0d76f5519d9e1fff898cc4",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_6_5_Z_first_wins uses RunGameZ.pOnlyMisereF_win to establish a first-player win in misère (6,5) at the empty position. The explicit list type fixes the deck as ℤ. See Challenge.lean line 554 and RunGameZ/CertMisere65Z.lean line 76."
     },
     {
       "claim_id": "misere_6_5_Z_no_winning_reply",
@@ -2146,7 +2440,9 @@
       "lean_statement_sha256": "69c9a5f2c4b875e801bebadc845d1a83fb3607f3657955666bfb953b687a9874",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.misere_6_5_Z_no_winning_reply_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.misere_6_5_Z_no_winning_reply_nonvacuous",
+      "justification": "RunGameZ.misere_6_5_Z_no_winning_reply covers every nonzero integer reply to zero for misère (6,5). The win is for the player moving after the reply. See Challenge.lean line 555 and RunGameZ/CertMisere65Z.lean line 80."
     },
     {
       "claim_id": "misere_6_5_N_first_wins",
@@ -2156,7 +2452,8 @@
       "lean_statement_sha256": "261f18e07a8b800a0585aac40a328b29c78a6c33ee0d76f5519d9e1fff898cc4",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_6_5_N_first_wins uses RunGameZ.pOnlyMisereF_win to establish a first-player win in misère (6,5) at the empty position. The explicit list type fixes the deck as ℕ. See Challenge.lean line 557 and RunGameZ/CertMisere65N.lean line 76."
     },
     {
       "claim_id": "misere_9_4_Z_second_wins",
@@ -2166,7 +2463,8 @@
       "lean_statement_sha256": "bcfe4986944ab1b252ef3d87de525bb13f7c8558ec6d0d6338ba67f8ccdb0dd3",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_9_4_Z_second_wins uses RunGameZ.pOnlyMisereF_loss to establish a loss for the first player in misère (9,4) at the empty position. The explicit list type fixes the deck as ℤ. See Challenge.lean line 558 and RunGameZ/CertMisere94Z.lean line 121."
     },
     {
       "claim_id": "not_misere_9_4_Z_first_wins",
@@ -2176,7 +2474,8 @@
       "lean_statement_sha256": "fec6480a3eb33eeb769e3d5f72b904a7d7e2c554ba1e7c6b8812ce270fe30158",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.not_misere_9_4_Z_first_wins uses RunGameZ.not_misereWin_of_misereLoss to establish the negation of a first-player win in misère (9,4) at the empty position. The explicit list type fixes the deck as ℤ. See Challenge.lean line 559 and RunGameZ/CertMisere94Z.lean line 125."
     },
     {
       "claim_id": "misere_9_4_N_second_wins",
@@ -2186,7 +2485,8 @@
       "lean_statement_sha256": "bcfe4986944ab1b252ef3d87de525bb13f7c8558ec6d0d6338ba67f8ccdb0dd3",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_9_4_N_second_wins uses RunGameZ.pOnlyMisereF_loss to establish a loss for the first player in misère (9,4) at the empty position. The explicit list type fixes the deck as ℕ. See Challenge.lean line 560 and RunGameZ/CertMisere94N.lean line 217."
     },
     {
       "claim_id": "not_misere_9_4_N_first_wins",
@@ -2196,7 +2496,8 @@
       "lean_statement_sha256": "fec6480a3eb33eeb769e3d5f72b904a7d7e2c554ba1e7c6b8812ce270fe30158",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.not_misere_9_4_N_first_wins uses RunGameZ.not_misereWin_of_misereLoss to establish the negation of a first-player win in misère (9,4) at the empty position. The explicit list type fixes the deck as ℕ. See Challenge.lean line 561 and RunGameZ/CertMisere94N.lean line 221."
     },
     {
       "claim_id": "misere_10_4_N_first_wins",
@@ -2206,7 +2507,8 @@
       "lean_statement_sha256": "e93ac5cd14ae71ef7414cb6e311b2d3a4a707937003182b45a50ca0da9c4af22",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.misere_10_4_N_first_wins uses RunGameZ.nat_misere_lift to establish a first-player win in misère (10,4) at the empty position. The explicit list type fixes the deck as ℕ. See Challenge.lean line 562 and RunGameZ/CertMisere94N.lean line 224."
     },
     {
       "claim_id": "misere_9_4_Z_winning_replies",
@@ -2216,7 +2518,9 @@
       "lean_statement_sha256": "9a4d29b654ec7b247f145e85206c452249c0c3169d02a375f248267446ba44d5",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.misere_9_4_Z_winning_replies_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.misere_9_4_Z_winning_replies_nonvacuous",
+      "justification": "RunGameZ.misere_9_4_Z_winning_replies gives loss at (9,4) for −6 through −1 and 1 through 3 and win on their complement among nonzero integer replies. See Challenge.lean line 563 and RunGameZ/CertSecondMoves94.lean line 347."
     },
     {
       "claim_id": "fin3_misere_3_3_le_20",
@@ -2226,7 +2530,8 @@
       "lean_statement_sha256": "490262e4ed0dea0697a679b79f8031a8b6d3a89c785077a987380e27669bb547",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.fin3_misere_3_3_le_20 lists the empty positions on Fin 1 through Fin 20 in order at (3,3). The three-valued predicates give DDDNNNNNNNNNNNNNNNNN, including draws at sizes 1, 2, 3. See Challenge.lean line 566 and RunGameZ/CertFin3_33.lean line 60."
     },
     {
       "claim_id": "fin3_misere_4_3_le_20",
@@ -2236,7 +2541,8 @@
       "lean_statement_sha256": "1f401056a33224e4de5145d0f93890c8b8badd22e3964d307b1f3a437e13c388",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.fin3_misere_4_3_le_20 lists the empty positions on Fin 1 through Fin 20 in order at (4,3). The three-valued predicates give DDDDPNNNNNNNNNNNNNNN, including draws at sizes 1, 2, 3, 4. See Challenge.lean line 568 and RunGameZ/CertFin3_43.lean line 136."
     },
     {
       "claim_id": "fin3_misere_5_3_le_20",
@@ -2246,7 +2552,8 @@
       "lean_statement_sha256": "29abbb637d1dd93a8bc35960ff15622912881672ef8483f63896da8ec568a64b",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.fin3_misere_5_3_le_20 lists the empty positions on Fin 1 through Fin 20 in order at (5,3). The three-valued predicates give DDDDDNPPPNNNNNNNNNNN, including draws at sizes 1, 2, 3, 4, 5. See Challenge.lean line 570 and RunGameZ/CertFin3_53.lean line 316."
     },
     {
       "claim_id": "fin3_misere_6_3_le_20",
@@ -2256,7 +2563,8 @@
       "lean_statement_sha256": "a6746bf72acff816a2328526cec67b2232b5e56016279a94dc48e4474643556f",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.fin3_misere_6_3_le_20 lists the empty positions on Fin 1 through Fin 20 in order at (6,3). The three-valued predicates give DDDDDDDNNNNNNNNNNNNN, including draws at sizes 1, 2, 3, 4, 5, 6, 7. See Challenge.lean line 572 and RunGameZ/CertFin3_63.lean line 364."
     },
     {
       "claim_id": "fin3_misere_7_3_le_20",
@@ -2266,7 +2574,8 @@
       "lean_statement_sha256": "63edeb7e0967ee3cc970825e3066e62b2ec086f6f9341fc403612e0c8d9ce694",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.fin3_misere_7_3_le_20 lists the empty positions on Fin 1 through Fin 20 in order at (7,3). The three-valued predicates give DDDDDDDDPNNNNNNNNNNN, including draws at sizes 1, 2, 3, 4, 5, 6, 7, 8. See Challenge.lean line 574 and RunGameZ/CertFin3_73.lean line 580."
     },
     {
       "claim_id": "fin3_misere_8_3_le_20",
@@ -2276,7 +2585,8 @@
       "lean_statement_sha256": "ae7b4e9d5fbf8a5f45b783483552544b4ec0e483078e9c635725d15a910e3a9a",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.fin3_misere_8_3_le_20 lists the empty positions on Fin 1 through Fin 20 in order at (8,3). The three-valued predicates give DDDDDDDDDNPPNNNNNNNN, including draws at sizes 1, 2, 3, 4, 5, 6, 7, 8, 9. See Challenge.lean line 576 and RunGameZ/CertFin3_83.lean line 708."
     },
     {
       "claim_id": "fin3_misere_9_3_le_20",
@@ -2286,7 +2596,8 @@
       "lean_statement_sha256": "8322d3e1c416cbca239d24936cb838169b14d8d12a4e76c0a61477b784bd5b91",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.fin3_misere_9_3_le_20 lists the empty positions on Fin 1 through Fin 20 in order at (9,3). The three-valued predicates give DDDDDDDDDDDNNNNNNNNN, including draws at sizes 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11. See Challenge.lean line 578 and RunGameZ/CertFin3_93.lean line 796."
     },
     {
       "claim_id": "fin3_misere_4_4_le_20",
@@ -2296,7 +2607,8 @@
       "lean_statement_sha256": "f2d7b1a3a2af6d8d50182f396def91dedb74d373472f113d106e1da5294b4fe7",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.fin3_misere_4_4_le_20 lists the empty positions on Fin 1 through Fin 20 in order at (4,4). The three-valued predicates give DDDDDNPNNNNNNNNNNNNN, including draws at sizes 1, 2, 3, 4, 5. See Challenge.lean line 580 and RunGameZ/CertFin3_44.lean line 316."
     },
     {
       "claim_id": "fin3_misere_5_4_le_20",
@@ -2306,7 +2618,8 @@
       "lean_statement_sha256": "24217c04ed496b8d6d2775e68dae8e3e73f114298bbdbe71b8c476dbe3d46add",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.fin3_misere_5_4_le_20 lists the empty positions on Fin 1 through Fin 20 in order at (5,4). The three-valued predicates give DDDDDDDNNNPNNNNNNNNN, including draws at sizes 1, 2, 3, 4, 5, 6, 7. See Challenge.lean line 582 and RunGameZ/CertFin3_54.lean line 169."
     },
     {
       "claim_id": "fin3_misere_6_4_le_20",
@@ -2316,7 +2629,8 @@
       "lean_statement_sha256": "c37234fe1436230d5b3493ba0332d2048c610a8db4c590569a0feb6c3900bec9",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.fin3_misere_6_4_le_20 lists the empty positions on Fin 1 through Fin 20 in order at (6,4). The three-valued predicates give DDDDDDDDDNPNPPNNNNNN, including draws at sizes 1, 2, 3, 4, 5, 6, 7, 8, 9. See Challenge.lean line 584 and RunGameZ/CertFin3_64.lean line 409."
     },
     {
       "claim_id": "fin3_misere_7_4_le_20",
@@ -2326,7 +2640,8 @@
       "lean_statement_sha256": "43b82a9d77cefafe8a5cea8e787b3bf315dc503e1622edde60ef2500677f8e5a",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.fin3_misere_7_4_le_20 lists the empty positions on Fin 1 through Fin 20 in order at (7,4). The three-valued predicates give DDDDDDDDDNPNNNNNNNNN, including draws at sizes 1, 2, 3, 4, 5, 6, 7, 8, 9. See Challenge.lean line 586 and RunGameZ/CertFin3_74.lean line 365."
     },
     {
       "claim_id": "fin3_misere_8_4_le_20",
@@ -2336,7 +2651,8 @@
       "lean_statement_sha256": "ad490306e5c9e38c4cada14be28c1aac243ea4d829cf3ac42df5bc297818fcd1",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.fin3_misere_8_4_le_20 lists the empty positions on Fin 1 through Fin 20 in order at (8,4). The three-valued predicates give DDDDDDDDDDDNNNDNNNNP, including draws at sizes 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 15. See Challenge.lean line 588 and RunGameZ/CertFin3_84.lean line 90."
     },
     {
       "claim_id": "fin3_misere_9_4_le_20",
@@ -2346,7 +2662,8 @@
       "lean_statement_sha256": "149cc67d9c0ced7ae43388ddf3316e1d29d65ed8a25e65234f151032435fbc8b",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.fin3_misere_9_4_le_20 lists the empty positions on Fin 1 through Fin 20 in order at (9,4). The three-valued predicates give DDDDDDDDDDDDDNPNPNND, including draws at sizes 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 20. See Challenge.lean line 590 and RunGameZ/CertFin3_94.lean line 150."
     },
     {
       "claim_id": "fin3_misere_5_5_le_20",
@@ -2356,7 +2673,8 @@
       "lean_statement_sha256": "16b72702f2b2e339649e1a6722a5be191bce7c60c18b6229f08e2f9c59f1dea4",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.fin3_misere_5_5_le_20 lists the empty positions on Fin 1 through Fin 20 in order at (5,5). The three-valued predicates give DDDDDDDDDDDNPNPNNNNN, including draws at sizes 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11. See Challenge.lean line 592 and RunGameZ/CertFin3_55.lean line 84."
     },
     {
       "claim_id": "fin3_misere_6_5_le_20",
@@ -2366,7 +2684,8 @@
       "lean_statement_sha256": "9f0ef19fc2d1c947415f5c84a752fa573ff2735deb6dd948ff6694872240ada4",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.fin3_misere_6_5_le_20 lists the empty positions on Fin 1 through Fin 20 in order at (6,5). The three-valued predicates give DDDDDDDDDDDNPNNNPNNN, including draws at sizes 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11. See Challenge.lean line 594 and RunGameZ/CertFin3_65.lean line 132."
     },
     {
       "claim_id": "fin3_misere_7_5_le_20",
@@ -2376,7 +2695,8 @@
       "lean_statement_sha256": "ab494c4d503bb69b984f3298c7cc811523ef104ba715a563dcc31bdc5b33f9db",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.fin3_misere_7_5_le_20 lists the empty positions on Fin 1 through Fin 20 in order at (7,5). The three-valued predicates give DDDDDDDDDDDNDNPNPNNP, including draws at sizes 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13. See Challenge.lean line 596 and RunGameZ/CertFin3_75.lean line 234."
     },
     {
       "claim_id": "prop_fin3_misere_table_le_20",
@@ -2386,7 +2706,8 @@
       "lean_statement_sha256": "76cdc0871c2cb7cf31968158d346b368df1fc68bf55db9eff36d109d3814a570",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.prop_fin3_misere_table_le_20 conjoins all 16 rows. Reading each explicit finite deck size from 1 through 20 gives the quoted vectors, including the draw at size 20 for (9,4). See Challenge.lean line 598 and RunGameZ/CertFin3Table20.lean line 31."
     },
     {
       "claim_id": "prop_grid_misere_d4_d5_99_of_101",
@@ -2396,7 +2717,8 @@
       "lean_statement_sha256": "4fc78048ec1c99d0069f7c37b7a34f293f609cc1203c52504ead09086e30b01a",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "witness_coverage": "inapplicable",
+      "justification": "RunGameZ.prop_grid_misere_d4_d5_99_of_101 gives the misère d = 4 sequences of eight wins on ℚ, NPPNNP on ℤ and NPNNNPN on ℕ starting at a = 4, and wins on all three decks at (5,5) and (6,5). See Challenge.lean line 615 and RunGameZ/PaperDraft6.lean line 45."
     },
     {
       "claim_id": "prop_second_moves_Z_4_to_9",
@@ -2406,66 +2728,61 @@
       "lean_statement_sha256": "c341dc763011f5881008fa6b2c9ad2d5815454e23f9b707a00921f0b898267fc",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RunGameZ.prop_second_moves_Z_4_to_9_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RunGameZ.prop_second_moves_Z_4_to_9_nonvacuous",
+      "justification": "RunGameZ.prop_second_moves_Z_4_to_9 quantifies over all nonzero integer replies. Loss after [0,x] occurs on the stated near sets for a = 5 and 9 and on both inclusive tails for a = 6. The complements and all replies at 4, 7 and 8 give wins. See Challenge.lean line 628 and RunGameZ/PaperDraft6.lean line 76."
     }
   ],
   "footgun_signoffs": [
     {
-      "kind": "nat_truncating_sub",
       "declaration": "RunGameZ.cap",
-      "justification": "All four arguments are natural. Exactly f+1<a and g+1<d give positive offsets a−f−1 and d−g−1, hence a binomial ≥2 before subtracting one. The other branch returns zero.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "RunGameZ.cap has no input hypotheses. In its binomial branch f + 1 < a and g + 1 < d give positive x = a − f − 1 and y = d − g − 1. Since 0 < x < x + y, the coefficient is at least two before subtracting one. The other branch returns zero."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "RunGameZ.cap1",
-      "justification": "The strict double guard makes both offsets positive. Twice the binomial is at least four before subtraction. If either guard fails the value is one.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "RunGameZ.cap1 tests both strict bounds before forming the differences. In that branch both arguments a − f − 1 and d − g − 1 are positive, so twice the binomial coefficient is at least four before subtracting one. The fallback is one."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "RunGameZ.cap1_ge_erdos_szekeres",
-      "justification": "For every a,d≥1 the natural predecessors are exact, including zero at equality. The product plus one is a lower bound on cap1 a d 0 0, with equality allowed.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "RunGameZ.cap1_ge_erdos_szekeres assumes a,d ≥ 1, so both predecessors in the size bound are exact. If either equals zero, both sides of the weak inequality equal one."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "RunGameZ.capSF",
-      "justification": "Under the two strict guards put u=a−1−f and v=d−1−g. Both are ≥1. Of all u-subsets of u+v points, those containing a fixed point and omitting a second form a proper subfamily of size C(u+v−2,u−1). The difference is ≥1 before subtracting one. The corner gives exact zero. Outside the guard the result is zero.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "RunGameZ.capSF uses x = a − 1 − f and y = d − 1 − g only in the branch where both are positive. Then x + y ≥ 2 and x ≥ 1. Pascal’s identity gives C(x+y,x) ≥ C(x+y−2,x−1) + 1, so neither outer subtraction underflows. At x = y = 1 the result is zero, as in the fallback branch."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "RunGameZ.erdos_szekeres_run",
-      "justification": "On any linear order both thresholds are ≥1. A duplicate-free list must have length strictly greater than the product of their exact predecessors. Equality is excluded.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "RunGameZ.erdos_szekeres_run takes positive a and d before subtracting one from each. The length strictly exceeds the product, including when the product is zero."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "RunGameZ.normalLoss_fin_iff_not_normalWin",
-      "justification": "For positive a,d and n≥(a−1)(d−1)+1, each duplicate-free nonterminal Fin n list has Loss iff it lacks Win. Both predecessors are exact and equality is included.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "RunGameZ.normalLoss_fin_iff_not_normalWin requires positive targets, so the Fin n size hypothesis uses their ordinary predecessors. Equality at the product plus one is allowed."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "RunGameZ.normal_fin_determinacy",
-      "justification": "Both positive thresholds give exact predecessors. Every n at or above product+1 and every duplicate-free nonterminal list on Fin n are covered by the normal Win or Loss disjunction.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "RunGameZ.normal_fin_determinacy assumes a,d ≥ 1 before taking predecessors in the bound on n. A target of one gives the intended threshold of one for a nonterminal row."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "RunGameZ.normal_fin_nil_determinacy",
-      "justification": "For a,d≥1 the predecessor product is exact. The inclusive size test is on n and both empty lists have type List (Fin n). The assertion is a disjunction.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "RunGameZ.normal_fin_nil_determinacy keeps both positivity hypotheses at the empty position. The threshold on n uses the exact differences even if one target is one."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "RunGameZ.normal_fintype_determinacy",
-      "justification": "For every finite linear order with card at least product+1, a,d≥1 make subtraction exact. Every duplicate-free nonterminal list gets the normal Win or Loss disjunction.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "RunGameZ.normal_fintype_determinacy has a,d ≥ 1, so the lower bound on the cardinality of the finite order uses ordinary differences. A zero factor gives a bound of one."
     }
   ],
   "omitted_internal_footgun_signoffs": 6,
-  "scope": "Statement fidelity for the 240 ledger claims and 16 definitions. Five headlines include the expanded Proposition 5 core with 99 of 101 grid cells. The earlier 93-cell core is supporting. Source types resolve the packet’s elided deck parameters. Checked all 139 public Sanity statements, including 96 mapped examples. No proof replay or independent reconstruction of the supplied full source digest. The two omitted integer cells and broader conjectures are outside these claims.",
-  "shipped_source_files": 733
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "external_hypotheses": [],
+  "open_problems": []
 }

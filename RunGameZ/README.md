@@ -44,7 +44,7 @@ For any linear order `[LinearOrder α]`, two players take turns appending an unu
 ## File Layout
 
 - `Challenge.lean` — Palomar Comparator challenge interface stating all `240` compared theorems (with intentional `sorry` placeholders).
-- `Solution.lean` — Palomar Comparator solution module importing `RunGameZ` and proving all `240` compared theorems with zero `sorry`.
+- `Solution.lean` publicly imports `RunGameZ.PaperDraft2` and `RunGameZ.PaperDraft6`, bringing in proofs of all 240 compared theorems without `sorry`.
 - `RunGameZ.lean` — Root library re-exporting all core, certificate, and paper-interface modules.
 - `RunGameZ/Defs.lean` — Faithful game rules on any linear order, card-label laws, Erdős–Szekeres, determinacy, Lemma S, smallest-card lifting on `ℕ`, and hand case `(3, 3)`.
 - `RunGameZ/DenseGame.lean` — Dense-order bisimulation, verified 20-node `ℚ` certificate `certQ_5_4`, `misere_5_4_Q_first_wins`, and `normal_6_5_Q_first_wins`.
