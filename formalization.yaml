@@ -30,9 +30,9 @@ sources:
   - title: "Monotonic Sequence Game on Z & N (Refutes Albert et al. 2009)"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/run-game-on-the-integers"
+    id: "https://doi.org/10.5281/zenodo.25154953"
     type: paper
-    location: "https://mathdiscoveries.org/results/run-game-on-the-integers"
+    location: "https://doi.org/10.5281/zenodo.25154953"
     relationship: formalizes
     author_endorsement: participated
     note: >-
@@ -52,6 +52,7 @@ sources:
       computational evidence by archived fingerprint-hashed C++ logs without collision checks in
       Section 4; Conjecture 6 (period-4 pattern on Z for a >= 12) remains open. Generated and
       checked by AI systems. No human mathematician has yet refereed the proof.
+      Companion page: https://mathdiscoveries.org/results/run-game-on-the-integers.
   - title: "Monotonic sequence games"
     authors:
       - "Michael H. Albert"
