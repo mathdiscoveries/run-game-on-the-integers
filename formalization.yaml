@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Monotonic Sequence Game on Z & N (Refutes Albert et al. 2009)"
+  name: "Winner reversals in the monotonic sequence game on ℚ, ℕ, ℤ"
   description: >-
     Formalizes the monotonic sequence game of Albert et al. (2009) on linear orders in pure-kernel
     Lean 4.35 + Mathlib (sorry-free library proofs, 0 native_decide, standard axioms). Using
@@ -27,7 +27,7 @@ classification:
   msc2020: ["91A46", "05A05", "06A05"]
 
 sources:
-  - title: "Monotonic Sequence Game on Z & N (Refutes Albert et al. 2009)"
+  - title: "Winner reversals in the monotonic sequence game on ℚ, ℕ, ℤ"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25154953"
