@@ -16,7 +16,7 @@ import Mathlib.Tactic
 /-!
 # Pure-Kernel Max-Lean Engines and Structural Theorems for `RunGameZ`
 
-Extends the audited core library (`RunGameZ/Defs.lean`, `DenseGame.lean`,
+Extends the core library (`RunGameZ/Defs.lean`, `DenseGame.lean`,
 `BlockGame.lean`) without modifying any existing file. All proofs use Lean 4's
 pure kernel (`0 sorry`, `0 native_decide`, standard 3 axioms only).
 
@@ -26,8 +26,8 @@ pure kernel (`0 sorry`, `0 native_decide`, standard 3 axioms only).
    Immediately gives `NormalWin 7 5 ([] : List ℕ)` from `NormalLoss 6 5 ([] : List ℕ)`
    and `NormalWin (2k+1) 3 ([] : List ℕ)` from `NormalLoss (2k) 3 ([] : List ℕ)`.
 2. **Analytic solution of `misere (k, 2)` and `normal (a, 3)` on `ℚ` and `ℤ`**:
-   For every `[LinearOrder α] [Nonempty α] [NoMinOrder α] [NoMaxOrder α]` and `a ≥ 3`,
-   `Odd a → NormalWin a 3 []` and `Even a → NormalLoss a 3 []`.
+   For every `[LinearOrder α] [Nonempty α] [NoMinOrder α] [NoMaxOrder α]`, `NormalWin a 3 []`
+   holds for odd `a ≥ 3` and `NormalLoss a 3 []` holds for even `a ≥ 2`.
 3. **Translation invariance on `ℤ` and two-move fiber realizations**:
    `misere_translate_int`, `misereWin_nil_iff_misereLoss_singleton_zero`,
    `matches_two_int_neg`, `matches_two_int_pos`.
@@ -1178,9 +1178,9 @@ theorem matchesHalfN_forward {a d : ℕ} (ha : 3 ≤ a) (_hd : 2 ≤ d)
     exact NormalWin.term y hy hty
 
 omit [NoMaxOrder α] in
-/-- Backward bisimulation for `SharpHalfN` (`3 ≤ a`, `2 ≤ d`): any legal safe move `(fg, bl, ab)` in
-`halfNSplits` is realized by a concrete card `v ∉ r` that does not terminate
-immediately and preserves `MatchesHalfN`. -/
+/-- Backward bisimulation for `SharpHalfN` (`3 ≤ a`, `2 ≤ d`) from a `MatchesHalfN` state: any split
+`(bl, ab)` in `halfNSplits` of a block present in `pos` at label `fg` is realized by a concrete card
+`v ∉ r` that does not terminate immediately and preserves `MatchesHalfN`. -/
 theorem matchesHalfN_backward {a d : ℕ} (ha : 3 ≤ a) (_hd : 2 ≤ d)
     {r : List α} {pos : BlockPos} (hm : MatchesHalfN a d r pos)
     {fg : ℕ × ℕ} {sz bl ab : BlockSize}

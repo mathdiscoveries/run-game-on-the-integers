@@ -22,9 +22,9 @@ public import RunGameZ.CertNormal65Fin
 Additive pure-kernel facade from the earlier Draft 2/3 edition bundling the initial
 93/101 Lean-proved core of current preprint Proposition 5 (numbered Proposition 2 in
 earlier drafts; `prop_grid_finite_lean_core`, later extended to 99/101 cells in
-`RunGameZ.PaperDraft6`: 93/101 extended outcome-grid cells, all-`ℤ` second-move
+`RunGameZ.PaperDraft6`). This module has 93/101 extended outcome-grid cells, all-`ℤ` second-move
 winning-reply classification for misère `(a, 4)` after opening `0` (`a = 4..8`), and exact large-finite-deck theorems
-`∀ n ≥ 34, MisereWin 5 4 (Fin n)` and `∀ n ≥ 55, MisereWin 6 4 (Fin n)`) alongside
+`∀ n ≥ 34, MisereWin 5 4 (Fin n)` and `∀ n ≥ 55, MisereWin 6 4 (Fin n)`, alongside
 the 4 complete pure-kernel main results (`albert_et_al_2009_refuted_full`,
 `thm_normal65_complete`, `thm_misere64_complete`, `prop_normal75_complete`).
 

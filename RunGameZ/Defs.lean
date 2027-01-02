@@ -40,9 +40,9 @@ linear order `α`:
   loser from any duplicate-free row `r` (`r.Nodup`) that is nonterminal for the reduced game
   `(a - 1, d - 1)` (`¬ IsTerminal (a - 1) (d - 1) r`); the empty-row specialization
   `normal_iff_misere_nil` states the equivalence from `[]`.
-- **Smallest-card lifting on `ℕ`** (`nat_misere_lift`, Albert et al. §4.1):
-  if Second Player wins misère `(a, d)` on `ℕ` (with `1 ≤ a`, `2 ≤ d`), then First Player
-  wins misère `(a + 1, d)` on `ℕ` by opening with `0`.
+- **Smallest-card lifting on `ℕ`** (`nat_misere_lift`, adapted from the finite normal-play
+  argument in Albert et al. §4.1): if Second Player wins misère `(a, d)` on `ℕ` (with `1 ≤ a`,
+  `2 ≤ d`), then First Player wins misère `(a + 1, d)` on `ℕ` by opening with `0`.
 - **Hand case `(3, 3)`**: First Player wins misère `(3, 3)` on `ℤ`
   (`misere_3_3_Z_first_wins`), after `[0, 1, -1]` every unused integer terminates
   (`misere_3_3_Z_0_1_neg1_all_term`), whereas `1/2` is safe on `ℚ`
@@ -825,7 +825,7 @@ theorem normal_iff_misere_nil [Nonempty α] [NoMinOrder α] [NoMaxOrder α]
 
 end GeneralOrder
 
-/-! ### Smallest-Card Lifting on `ℕ` (Albert et al. §4.1) -/
+/-! ### Smallest-Card Lifting on `ℕ` (adapted from finite normal play, Albert et al. §4.1) -/
 
 section NatLift
 
@@ -970,9 +970,9 @@ theorem misere_shift_zero_cons {a d : ℕ} (hd : 2 ≤ d) :
           exact ih x hx hnt)
       s hl
 
-/-- **Smallest-card lifting on `ℕ`** (Albert et al. 2009, §4.1):
-if Second Player wins misère `(a, d)` on `ℕ` (with `1 ≤ a`, `2 ≤ d`), then First Player
-wins misère `(a + 1, d)` on `ℕ` by opening with `0`. -/
+/-- **Smallest-card lifting on `ℕ`** (adapted from the finite normal-play argument in Albert et al.
+2009, §4.1): if Second Player wins misère `(a, d)` on `ℕ` (with `1 ≤ a`, `2 ≤ d`), then First
+Player wins misère `(a + 1, d)` on `ℕ` by opening with `0`. -/
 theorem nat_misere_lift {a d : ℕ} (ha : 1 ≤ a) (hd : 2 ≤ d)
     (hloss : MisereLoss a d ([] : List ℕ)) :
     MisereWin (a + 1) d ([] : List ℕ) := by

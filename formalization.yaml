@@ -42,7 +42,7 @@ sources:
       8 of 9 in the reported computational grid; complete all-Z second-move winning-reply
       classification for misere (a, 4) after opening 0 for a = 4..9; the complete 320-entry n <= 20
       three-valued misere finite-deck table Misere3Win/Misere3Loss/Misere3Draw, base-1
-      normal-play finite-deck stabilization at n >= cap1 a d 0 0, and exact large-finite-deck
+      normal-play finite-deck stabilization (a, d >= 1) at n >= cap1 a d 0 0, and exact large-finite-deck
       theorems Fin n for misere (5, 4) (n >= 34), misere (6, 4) (n >= 55), and normal (6, 5)
       (n >= 90, hence n >= 251); 240 compared theorems in this repository; 1,010 declarations
       explicitly listed in RunGameZ/Verify.lean axiom-checked). Only 2/101 grid cells remain
@@ -72,13 +72,18 @@ sources:
       normal_iff_misere_of_noMinMax (for 2 <= a, 2 <= d, and Nodup (a - 1, d - 1)-nonterminal
       rows) and normal_iff_misere_nil (for 2 <= a, 2 <= d) prove Lemma S (Proposition 7 and
       remark) on nonempty endpoint-free linear orders; nat_misere_lift and nat_normal_lift
-      (for 1 <= a, 2 <= d) adapt finite-deck smallest-card lifting (Section 4.1) to N;
+      (for 1 <= a, 2 <= d) adapt the finite normal-play smallest-card argument (Section 4.1) to
+      misere and normal play on N;
       BlockGame.lean (cap, cap_recurrence on live labels f + 1 < a and g + 1 < d,
       blockCert_sound for 1 <= a, 1 <= d) extends finite-chain gap capping (Proposition 6) to
       nonempty locally finite linear orders with infinite ends; and DenseGame.lean and
       MaxLeanKernel.lean reprove Q outcomes from Theorem 9 (e.g., normal_a_3_odd_win for odd
       a >= 3 and normal_a_3_even_loss for even a >= 2 on nonempty endpoint-free linear orders,
-      misere_5_4_Q_first_wins, normal_6_5_Q_first_wins). The main theorems
+      misere_5_4_Q_first_wins, normal_6_5_Q_first_wins). prop_fin3_misere_table_le_20 proves in
+      Lean all 320 entries of the misere outcome table that the paper computed and printed for the
+      decks 1..n with n = 1..20 and 16 pairs (a, d) (Section 4). normal_fin_ge_cap1_equiv (for
+      1 <= a, 1 <= d) proves for normal play that all decks Fin n with n at least the bound of
+      Proposition 6 at the empty board have the same outcome. The main theorems
       (albert_et_al_2009_refuted_full, thm_normal65_complete, thm_misere64_complete,
       prop_normal75_complete) refute its Section 6 expectation on N and Z.
   - title: "Computer-aided analysis of monotonic sequence games"
@@ -90,7 +95,7 @@ sources:
     type: paper
     location: "Atti Accad. Peloritana Pericolanti Cl. Sci. Fis. Mat. Nat. 61 (1983), 67-78"
     relationship: background
-    note: "Harary, Sagan, and West (1983) introduced the monotonic sequence game on finite decks (original journal host gated; bibliographic details verified via CORE abstract and Albert et al. 2009)."
+    note: "Harary, Sagan, and West (1983) introduced the monotonic sequence game on finite decks (the original was not read, because the journal host was gated; bibliographic details verified via CORE abstract and Albert et al. 2009)."
   - title: "On an Erdős–Szekeres game"
     authors:
       - "L. Pudwell"
@@ -106,12 +111,15 @@ sources:
     id: "https://www.numdam.org/item/CM_1935__2__463_0/"
     type: paper
     location: "Compositio Math. 2 (1935), 463-470"
-    relationship: formalizes
+    relationship: independently-proves
     note: >-
-      RunGameZ.erdos_szekeres_run formalizes the classical Erdős–Szekeres monotone subsequence
-      theorem (1935) for 1 <= a, 1 <= d, and any duplicate-free list r over a linear order
-      with (a - 1) * (d - 1) < r.length, serving as the termination and finite-deck
-      determinacy foundation.
+      RunGameZ.erdos_szekeres_run proves the classical Erdős–Szekeres monotone subsequence
+      theorem (1935) by another argument, for 1 <= a, 1 <= d, and any duplicate-free list r over
+      a linear order with (a - 1) * (d - 1) < r.length. The paper argues by induction on
+      end-points of monotone sets. The Lean proof is direct: if no run is completed, it injects
+      the row positions into the (a - 1) * (d - 1) pairs of increasing and decreasing subsequence
+      lengths (incEnd, decEnd). The theorem serves as the termination and finite-deck determinacy
+      foundation.
   - title: "A permutation avoidance game with reverse replies and monotone traps"
     authors:
       - "Henning Ulfarsson"
@@ -166,7 +174,7 @@ automation:
   notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "None on the 4 pure-kernel headline main results (Theorems 1, 2, 3 and Proposition 4). On Proposition 5 (cert_only with partial Lean core RunGameZ.prop_grid_finite_draft6_core), Lean certifies 99/101 grid cells (34/34 Q, 8 Lean-proved disagreements with Q, 8 of 9 in the reported computational grid), complete all-Z second-move winning replies for misere (a, 4) after opening 0 (a = 4..9), the complete 320-entry n <= 20 three-valued finite-deck misere table (Misere3Win/Misere3Loss/Misere3Draw), unconditional base-1 normal-play finite-deck stabilization (n >= cap1 a d 0 0; cap1 6 5 0 0 = 251), and large finite decks Fin n (n >= 34 for misere (5, 4), n >= 55 for misere (6, 4), and n >= 90, hence n >= 251, for normal (6, 5)); outside Lean, only 2/101 cells remain unformalized due to certificate scale: misere (10, 4) on Z is settled by full-state Python search (pruned P-only DAG has 324,524 P-nodes / 9,460,009 edges), and misere (11, 4) on Z (exact state search exceeded 45,408,256 states / 900.2s on a cloud VM) is supported as computational evidence by archived fingerprint-hashed C++ logs without collision checks; Conjecture 6 (a >= 12) remains open."
+  divergences: "None on the 4 pure-kernel headline main results (Theorems 1, 2, 3 and Proposition 4). On Proposition 5 (cert_only with partial Lean core RunGameZ.prop_grid_finite_draft6_core), Lean certifies 99/101 grid cells (34/34 Q, 8 Lean-proved disagreements with Q, 8 of 9 in the reported computational grid), complete all-Z second-move winning replies for misere (a, 4) after opening 0 (a = 4..9), the complete 320-entry n <= 20 three-valued finite-deck misere table (Misere3Win/Misere3Loss/Misere3Draw), unconditional base-1 normal-play finite-deck stabilization (a, d >= 1, n >= cap1 a d 0 0; cap1 6 5 0 0 = 251), and large finite decks Fin n (n >= 34 for misere (5, 4), n >= 55 for misere (6, 4), and n >= 90, hence n >= 251, for normal (6, 5)); outside Lean, only 2/101 cells remain unformalized due to certificate scale: misere (10, 4) on Z is settled by full-state Python search (pruned P-only DAG has 324,524 P-nodes / 9,460,009 edges), and misere (11, 4) on Z (exact state search exceeded 45,408,256 states / 900.2s on a cloud VM) is supported as computational evidence by archived fingerprint-hashed C++ logs without collision checks; Conjecture 6 (a >= 12) remains open."
 
 review:
   status: agent-reviewed

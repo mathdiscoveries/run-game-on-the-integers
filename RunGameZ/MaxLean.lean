@@ -34,7 +34,7 @@ main theorems (Theorems 1, 2, 3, and current preprint Proposition 4 — numbered
 in earlier drafts — all proved in pure-kernel Lean 4, zero `sorry` outside `Challenge.lean`,
 zero `native_decide`, standard 3 axioms only), plus **93/101** cells of current preprint
 Proposition 5's extended outcome grid (numbered Proposition 2 in earlier drafts; extended
-to 99/101 cells in `RunGameZ.PaperDraft6`: 100% of `ℚ` [34/34], 100% of `misere (a, 3)` [24/24],
+to 99/101 cells in `RunGameZ.PaperDraft6`; the 93 are 100% of `ℚ` [34/34] and `misere (a, 3)` [24/24],
 100% of `normal (a, 3)` [24/24], 100% of `normal (a, 4)` [15/15], 100% of `normal (a, 5)` [9/9],
 100% of `misere (5, 5)` [3/3], `misere (4..8, 4)` on `ℤ`, `misere (4..7, 4)` on `ℕ`, and
 `misere (6, 5)` on `ℚ`), complete all-`ℤ` second-move reply classifications for misère `(a, 4)` after opening `0` (`a = 4..8`),
@@ -171,8 +171,8 @@ theorem prop_second_moves_Z_4_to_8 (x : ℤ) (hx : x ≠ 0) :
 
 /-- **Eventual First-Player Wins on Large Finite Decks (`Fin n`)**:
 For all `n ≥ 34`, First Player wins misère `(5, 4)` on `Fin n`;
-for all `n ≥ 55`, First Player wins misère `(6, 4)` on `Fin n`
-(diverging from `ℤ` and `ℕ`, where both or `(5, 4)` are P-positions). -/
+for all `n ≥ 55`, First Player wins misère `(6, 4)` on `Fin n`.
+(On `ℤ` both pairs are P-positions. On `ℕ` only `(5, 4)` is a P-position.) -/
 theorem prop_finite_decks_misere_54_64 :
     (∀ n : ℕ, 34 ≤ n → MisereWin 5 4 ([] : List (Fin n))) ∧
     (∀ n : ℕ, 55 ≤ n → MisereWin 6 4 ([] : List (Fin n))) :=

@@ -10,8 +10,8 @@ public import RunGameZ.MaxLeanKernel
 /-!
 # Binary-Tree Shard Assembly Lemmas for `RunGameZ`
 
-Combines 2-way and 4-way independently checked `BinTree` shards in `O(1)` kernel steps
-without unfolding the shared `rootTable`.
+Combines 2-way, 4-way and 8-way `BinTree` shards, separately kernel-checked against the shared
+`rootTable`, in `O(1)` kernel steps without unfolding that table.
 -/
 
 @[expose] public section

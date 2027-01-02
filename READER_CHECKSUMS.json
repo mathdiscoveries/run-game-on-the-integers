@@ -4,28 +4,28 @@
   "files": [
     {
       "path": ".zenodo.json",
-      "source_sha256": "d36c21d0ec2174acfe80a70578de72acf235d7fad2162385d70901faf9aca80a",
+      "source_sha256": "56827b267a56a309874f346bf836bb827cfa40acd596fc7a7fd97669a77b52ec",
       "source_lines": 45,
-      "reader_sha256": "6f63d313289214d3391831dbb3d0781f89cea1848ce0d9a3f3a2ddb2b5b8b616",
+      "reader_sha256": "ff1113b4188b9ab3ba9cb03e5d5a31a1ceb46831bae491ad30e60b2941c6efd2",
       "reader_lines": 65,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "c7ee6bb55ba591b6ba57a6f48fc62adf92fd30b06c535ddf3c2dee4530e2f321",
+      "source_sha256": "ccb73a6384216120e88822e4d1ec4f14229dc7aa8a7afa35c4826fa2c6ee2e18",
       "source_lines": 31,
-      "reader_sha256": "a632b50425181615e00719bdd692c81255558e852f5f91f8f7b10ad787d4b3bb",
+      "reader_sha256": "beac53b5baea9614dbcfa82aa76b6868af5d79022624f1d29a74b893f380929d",
       "reader_lines": 33,
       "summary": "reader checksum note added"
     },
     {
       "path": "RunGameZ/BlockGame.lean",
-      "source_sha256": "6557b26d699fbe74a81126bc4891711345843fd4010f58a2c039de7ef88f12fc",
+      "source_sha256": "4fbd8b2c181262a039e046e725c26528d1bf2ea24009fef43840d50813929c79",
       "source_lines": 1661,
-      "reader_sha256": "6557b26d699fbe74a81126bc4891711345843fd4010f58a2c039de7ef88f12fc",
+      "reader_sha256": "4fbd8b2c181262a039e046e725c26528d1bf2ea24009fef43840d50813929c79",
       "reader_lines": 1661,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "751620cb8c4887f9265ebddf91833f40e61406904489d1b04f92a4c16692fb09",
+      "dossier_sha256": "6557b26d699fbe74a81126bc4891711345843fd4010f58a2c039de7ef88f12fc",
       "dossier_code_sha256": "f9e3d46045f9a3666f3c97a7905a0edad24b4129ee5b5211765c370f95896e58",
       "dossier_doc_slots": [
         [
@@ -200,6 +200,7 @@
         ]
       ],
       "dossier_sha256s": [
+        "6557b26d699fbe74a81126bc4891711345843fd4010f58a2c039de7ef88f12fc",
         "751620cb8c4887f9265ebddf91833f40e61406904489d1b04f92a4c16692fb09",
         "f06be7aa8ed49ab0e43d7d2a27f2411cbf9de25606eb8d3ebc3727e888372d30"
       ]
@@ -1440,12 +1441,12 @@
     },
     {
       "path": "RunGameZ/Defs.lean",
-      "source_sha256": "21b91a0a4a0107cd80adc9fd6adf0028c776e854899b7985ade5f87daf204f53",
+      "source_sha256": "c787f773a5d65d5031218f00e188c029632d985f6d3e31eb84dacd311ac76487",
       "source_lines": 1144,
-      "reader_sha256": "21b91a0a4a0107cd80adc9fd6adf0028c776e854899b7985ade5f87daf204f53",
+      "reader_sha256": "c787f773a5d65d5031218f00e188c029632d985f6d3e31eb84dacd311ac76487",
       "reader_lines": 1144,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "e13cabc028b0f7e15c98af78d7f56306d9289ec43efbadb2afc5a7b99a810d05",
+      "dossier_sha256": "21b91a0a4a0107cd80adc9fd6adf0028c776e854899b7985ade5f87daf204f53",
       "dossier_code_sha256": "1f2be2f8922092878a34dc9557314de7e60ad091ac25bb6965c4e132a9a57f3d",
       "dossier_doc_slots": [
         [
@@ -1605,6 +1606,7 @@
         ]
       ],
       "dossier_sha256s": [
+        "21b91a0a4a0107cd80adc9fd6adf0028c776e854899b7985ade5f87daf204f53",
         "e13cabc028b0f7e15c98af78d7f56306d9289ec43efbadb2afc5a7b99a810d05",
         "e9ebda2b4c69dfa0c38b490d580cce01c1703da88927b69cb300d655e7987854",
         "42d192dc5a547c034b3c01130007e33fcb515982273dc122dafaf9225208a981"
@@ -1957,12 +1959,12 @@
     },
     {
       "path": "RunGameZ/MaxLean.lean",
-      "source_sha256": "4efc4033b0155e0ca0a79fd3413f8332de0672689d72c529182b438d28ebdb8a",
+      "source_sha256": "5a91a4b76f235ae13eb8ac9ba758239896aa051aacc7ac76bb1f2bf1991e9daa",
       "source_lines": 181,
-      "reader_sha256": "4efc4033b0155e0ca0a79fd3413f8332de0672689d72c529182b438d28ebdb8a",
+      "reader_sha256": "5a91a4b76f235ae13eb8ac9ba758239896aa051aacc7ac76bb1f2bf1991e9daa",
       "reader_lines": 181,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "aae9139979d5f70e7abd2b6f772ddb44c3b656264af47f8542d4f156dd79877a",
+      "dossier_sha256": "4efc4033b0155e0ca0a79fd3413f8332de0672689d72c529182b438d28ebdb8a",
       "dossier_code_sha256": "096ccc9e29ddd47158b4bae5fdf0f8581104961aaefc7ebebb63ec90c2e7eda5",
       "dossier_doc_slots": [
         [
@@ -2012,18 +2014,19 @@
         ]
       ],
       "dossier_sha256s": [
+        "4efc4033b0155e0ca0a79fd3413f8332de0672689d72c529182b438d28ebdb8a",
         "aae9139979d5f70e7abd2b6f772ddb44c3b656264af47f8542d4f156dd79877a",
         "2f43e56457f48a1fa5304df936a5e650be4055b81b21465a03ed6859f0252cc7"
       ]
     },
     {
       "path": "RunGameZ/MaxLeanKernel.lean",
-      "source_sha256": "6e562deb88b01107ae71a62b8c606c9c2a18b6cc52269f5b796577e5f45442c4",
+      "source_sha256": "5e6e2984ef0148026c158e3f85ce9fb55f2c51039e00d26955d5112cd5507cdf",
       "source_lines": 1433,
-      "reader_sha256": "6e562deb88b01107ae71a62b8c606c9c2a18b6cc52269f5b796577e5f45442c4",
+      "reader_sha256": "5e6e2984ef0148026c158e3f85ce9fb55f2c51039e00d26955d5112cd5507cdf",
       "reader_lines": 1433,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "fc7a01dfa35584e90487455507de505d959a534663fdf1a0db094b019b1716ee",
+      "dossier_sha256": "6e562deb88b01107ae71a62b8c606c9c2a18b6cc52269f5b796577e5f45442c4",
       "dossier_code_sha256": "a8950e5a76e9fcb2ec063726da71432a2b40f8dff537aae105403b38aa38c5b9",
       "dossier_doc_slots": [
         [
@@ -2213,6 +2216,7 @@
         ]
       ],
       "dossier_sha256s": [
+        "6e562deb88b01107ae71a62b8c606c9c2a18b6cc52269f5b796577e5f45442c4",
         "fc7a01dfa35584e90487455507de505d959a534663fdf1a0db094b019b1716ee",
         "9b311ba4049d32fcbf31e648fa8890cd31d2b5d56b93ca660beea48aa1a66c0d"
       ]
@@ -2346,12 +2350,12 @@
     },
     {
       "path": "RunGameZ/PaperDraft2.lean",
-      "source_sha256": "ea469f855eda6cd65fd5b44c152aec4a4837afc04589af34cb51226d423e514a",
+      "source_sha256": "682e68a09098e31a033348a0eea4f3a01dd1e1613e525257432220c9910d472a",
       "source_lines": 100,
-      "reader_sha256": "ea469f855eda6cd65fd5b44c152aec4a4837afc04589af34cb51226d423e514a",
+      "reader_sha256": "682e68a09098e31a033348a0eea4f3a01dd1e1613e525257432220c9910d472a",
       "reader_lines": 100,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "f0725bffdf1e953ec0c15222f527c00f8371515385631c97bc78c066e8ac54bf",
+      "dossier_sha256": "ea469f855eda6cd65fd5b44c152aec4a4837afc04589af34cb51226d423e514a",
       "dossier_code_sha256": "c4e227c6cc4edad391389f40e0c6b336cda59b931a92ca8728b8b0615f90c6d4",
       "dossier_doc_slots": [
         [
@@ -2364,6 +2368,10 @@
           false,
           "decl_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "ea469f855eda6cd65fd5b44c152aec4a4837afc04589af34cb51226d423e514a",
+        "f0725bffdf1e953ec0c15222f527c00f8371515385631c97bc78c066e8ac54bf"
       ]
     },
     {
@@ -2400,12 +2408,12 @@
     },
     {
       "path": "RunGameZ/ShardHelpers.lean",
-      "source_sha256": "140887bf610f0de896ef13dfd30a2dd4e904ae4ffae94d3b88faf6b2bebea702",
+      "source_sha256": "c64f7f1e187b4129bcd8a2bd65af82ace683866a757299cc8c7cfaf7d8c0bab8",
       "source_lines": 93,
-      "reader_sha256": "140887bf610f0de896ef13dfd30a2dd4e904ae4ffae94d3b88faf6b2bebea702",
+      "reader_sha256": "c64f7f1e187b4129bcd8a2bd65af82ace683866a757299cc8c7cfaf7d8c0bab8",
       "reader_lines": 93,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "1846ac70cbf244c85f5a2780ab1769678588489a4178deb8cab8bdd8bdb691fe",
+      "dossier_sha256": "140887bf610f0de896ef13dfd30a2dd4e904ae4ffae94d3b88faf6b2bebea702",
       "dossier_code_sha256": "e67bbc8a542ac7895709b7944a3f7c04993fe86e480915766047419903c3dd8d",
       "dossier_doc_slots": [
         [
@@ -2413,16 +2421,20 @@
           false,
           "mod_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "140887bf610f0de896ef13dfd30a2dd4e904ae4ffae94d3b88faf6b2bebea702",
+        "1846ac70cbf244c85f5a2780ab1769678588489a4178deb8cab8bdd8bdb691fe"
       ]
     },
     {
       "path": "RunGameZ/SharpFinKernel.lean",
-      "source_sha256": "cb59d786c5228ee8dcef06377b3b6179149b94dc96c05c172bb2fd4904a63313",
+      "source_sha256": "02cf565030649af7ffe25ccf6e8e00ef8b95e092f1f49461e6746539f6e8a79e",
       "source_lines": 1583,
-      "reader_sha256": "cb59d786c5228ee8dcef06377b3b6179149b94dc96c05c172bb2fd4904a63313",
+      "reader_sha256": "02cf565030649af7ffe25ccf6e8e00ef8b95e092f1f49461e6746539f6e8a79e",
       "reader_lines": 1583,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "fe5b5d0e49349728497791d69c0c86d219fc934087b379fd258e1ebbb87e0c76",
+      "dossier_sha256": "cb59d786c5228ee8dcef06377b3b6179149b94dc96c05c172bb2fd4904a63313",
       "dossier_code_sha256": "2b1f8fb60f0eb3a0567ce541bbeb6c4506ed3026df5dc4ad22c94dbab0348375",
       "dossier_doc_slots": [
         [
@@ -2555,6 +2567,10 @@
           false,
           "mod_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "cb59d786c5228ee8dcef06377b3b6179149b94dc96c05c172bb2fd4904a63313",
+        "fe5b5d0e49349728497791d69c0c86d219fc934087b379fd258e1ebbb87e0c76"
       ]
     },
     {
@@ -2593,34 +2609,26 @@
     },
     {
       "path": "RunGameZ/fidelity.json",
-      "source_sha256": "19a0571cc6e183cb8349bf75015aad6c2ed7c8bd6a586bf64f0cb27c8cd32e31",
-      "source_lines": 2835,
-      "reader_sha256": "02c8a429b5e0f647e931952a0332a72268793d33a97353d3d4e37f5d14a8193f",
-      "reader_lines": 2788,
-      "summary": "standalone reader metadata export"
-    },
-    {
-      "path": "RunGameZ/receipt-draft2.json",
-      "source_sha256": "b4319d5e563bacf85ecb1d273c354a2fd09db2d388d605fc8b20505d36319ab3",
-      "source_lines": 14243,
-      "reader_sha256": "cbe36e1e066efde5ea781711928bd0ed5585cc4e65adaafebbbf5c02d83ae294",
-      "reader_lines": 13860,
+      "source_sha256": "217f1a9e5f5dfd92563381b845e11aecbfaef1d169e3d1a745a514ba9e28ae70",
+      "source_lines": 2840,
+      "reader_sha256": "1c88d25562309604395b8f866de5046058b5c1b3a91c90038bd4255dab0a498d",
+      "reader_lines": 2548,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "RunGameZ/receipt.json",
-      "source_sha256": "6d2f32afa3c828adf6d3bfec6572a4cf9d058ebf3377b8fbbcde96df7bfdae36",
-      "source_lines": 21924,
-      "reader_sha256": "872aab772b81ffecdd7bb366690959e73511b343d14e0c0f9f8ce653a940e689",
-      "reader_lines": 20787,
+      "source_sha256": "6da8e0722a890b3b9c354a72f28f6e71ed61398fa1e7f6a066c963f71a278aa0",
+      "source_lines": 21941,
+      "reader_sha256": "29e728632833cc95c1b1adc2eba2e8ca583540934606b337dd9e30bdcccc75b5",
+      "reader_lines": 20788,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "1944e843b0e8cad1bd865e1974aa2c8f63ef05f9eb58613df06717e802f528e6",
-      "source_lines": 1160,
-      "reader_sha256": "f2074c5183d55b120a12ddc7f12285b853a55062c2c85d1428b433b582b39f75",
-      "reader_lines": 1155,
+      "source_sha256": "41a84282d97ef5f6c5215384f4bc9e9c724a0559ae3badc8bde9ebeb5452e6aa",
+      "source_lines": 1168,
+      "reader_sha256": "679f4790f9d7ae9d407d7ee737b5378299564632c9feede11db6b14ff27c5405",
+      "reader_lines": 1163,
       "summary": "standalone reader metadata export"
     }
   ]

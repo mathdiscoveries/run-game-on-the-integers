@@ -1258,9 +1258,9 @@ theorem matchesSharpFin_forward {a d : ℕ} (ha : 3 ≤ a) (hd : 3 ≤ d)
           List.mem_range]
         exact ⟨i', hi', rfl⟩
 
-/-- Backward bisimulation for `SharpFin` (`3 ≤ a`, `3 ≤ d`): any legal safe move `(fg, bl, ab)` in
-`sfSplits` is realized by a concrete card `v ∉ r` that does not terminate immediately and preserves
-`MatchesSharpFin`. -/
+/-- Backward bisimulation for `SharpFin` (`3 ≤ a`, `3 ≤ d`) from a `MatchesSharpFin` position: any
+split `(bl, ab)` in `sfSplits` of a block present in `pos` at label `fg` is realized by a concrete
+card `v ∉ r` that does not terminate immediately and preserves `MatchesSharpFin`. -/
 theorem matchesSharpFin_backward {a d : ℕ} (_ha : 3 ≤ a) (_hd : 3 ≤ d)
     {r : List α} {pos : SFPos} (hm : MatchesSharpFin a d r pos)
     {fg : ℕ × ℕ} {s bl ab : ℕ}

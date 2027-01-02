@@ -30,11 +30,11 @@ Key components:
   `splits`, `stepBlock`, `allBlockMoves`, `BlockCert`, `checkBlockCert`.
 - `SizeMatches` and `Matches`: exact relational invariant connecting a concrete
   row `r : List α` to its canonical `BlockPos`, proved closed under disjoint unions
-  (`SizeMatches.union`) and under both forward (every card `v ∈ Fiber r f g`) and
-  backward (every abstract split `(bl, ab) ∈ splits ...`) transitions
-  (`matches_append_forward`, `matches_append_backward`).
-- `blockCert_sound`: pure-kernel soundness of any verified `BlockCert`, proved by
-  Erdős–Szekeres strong induction.
+  (`SizeMatches.union`), under each safe append of an unused card to a nonterminal row, the new
+  row being nonterminal too (`matches_append_forward`), and under each admissible split of a
+  block present in the position matched by a nonterminal row (`matches_append_backward`).
+- `blockCert_sound`: pure-kernel soundness of any verified `BlockCert` (`1 ≤ a`, `1 ≤ d`,
+  nonterminal `Nodup` rows), proved by Erdős–Szekeres strong induction.
 - `matches_nil_int` and `matches_nil_nat`: initial empty-row realizations (for `2 ≤ a`,
   `2 ≤ d`) on `ℤ` (`[((0, 0), .bothInf)]`) and `ℕ` (`[((0, 0), .highInf)]`).
 -/
@@ -808,8 +808,8 @@ theorem sizeMatches_cap_fin {c : ℕ} {S : Set α} (hfin : S.Finite) (hc : 1 ≤
     rw [hmin]
     exact SizeMatches.fin (k + 1) (by omega) (by omega) hfin hk
 
-/-- Forward split lemma: any card `v ∈ S` induces a split `(bl, ab) ∈ splits cL cR sz`
-matching `{u ∈ S | u < v}` (when `1 ≤ cL`) and `{u ∈ S | v < u}` (when `1 ≤ cR`). -/
+/-- Forward split lemma, for `S` matching `sz` at cap `cL + cR + 1`: any `v ∈ S` induces a split in
+`splits cL cR sz` matching `{u ∈ S | u < v}` (when `1 ≤ cL`) and `{u ∈ S | v < u}` (when `1 ≤ cR`). -/
 theorem SizeMatches.split_of_mem {cL cR : ℕ} {S : Set α} {sz : BlockSize} {v : α}
     (h : SizeMatches (cL + cR + 1) S (some sz)) (hv : v ∈ S) :
     ∃ p ∈ splits cL cR sz,
@@ -887,8 +887,8 @@ theorem SizeMatches.split_of_mem {cL cR : ℕ} {S : Set α} {sz : BlockSize} {v 
       obtain ⟨x, hxS, hxB⟩ := hna (max B v)
       exact ⟨x, ⟨hxS, lt_of_le_of_lt (le_max_right _ _) hxB⟩, lt_of_le_of_lt (le_max_left _ _) hxB⟩
 
-/-- Backward split lemma: every abstract split `(bl, ab) ∈ splits cL cR sz` is realized
-by a concrete card `v ∈ S`. -/
+/-- Backward split lemma, for `S` matching `sz` at cap `cL + cR + 1`: every abstract split
+`(bl, ab) ∈ splits cL cR sz` is realized by a concrete card `v ∈ S`. -/
 theorem SizeMatches.exists_split [Nonempty α] {cL cR : ℕ} {S : Set α} {sz : BlockSize}
     {bl ab : BlockSize} (h : SizeMatches (cL + cR + 1) S (some sz))
     (hmem : (bl, ab) ∈ splits cL cR sz) :
@@ -1411,8 +1411,8 @@ theorem matches_stepBlock {a d : ℕ} {r : List α} {pos : BlockPos} {fg : ℕ �
             simp only [hfg'_eq, ↓reduceIte]; exact hu_fib
     rwa [hfiber_eq] at hmain
 
-/-- Forward bisimulation: every safe concrete move `v ∉ r` leads to a position in
-`allBlockMoves a d pos`. -/
+/-- Forward bisimulation from a nonterminal row `r` matching `pos`: every safe concrete move
+`v ∉ r` (`r ++ [v]` nonterminal) leads to a matching position in `allBlockMoves a d pos`. -/
 theorem matches_append_forward {a d : ℕ} {r : List α} {pos : BlockPos} {v : α}
     (hm : Matches a d r pos) (hnt : ¬ IsTerminal a d r) (hv : v ∉ r)
     (hnt' : ¬ IsTerminal a d (r ++ [v])) :
@@ -1439,8 +1439,8 @@ theorem matches_append_forward {a d : ℕ} {r : List α} {pos : BlockPos} {v : �
   simp only [allBlockMoves, List.mem_flatMap, List.mem_map]
   exact ⟨(fg, sz), hmem_pos, (bl, ab), hsp, rfl⟩
 
-/-- Backward bisimulation: any abstract block move `(fg, bl, ab)` is realized by a safe
-concrete card `v ∉ r`. -/
+/-- Backward bisimulation from a nonterminal row `r` matching `pos`: every admissible split
+`(bl, ab)` of a block present in `pos` at label `fg` is realized by a safe concrete card `v ∉ r`. -/
 theorem matches_append_backward [Nonempty α] {a d : ℕ} {r : List α} {pos : BlockPos}
     {fg : ℕ × ℕ} {sz bl ab : BlockSize}
     (hm : Matches a d r pos) (hnt : ¬ IsTerminal a d r)
